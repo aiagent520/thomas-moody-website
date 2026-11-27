@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parkoo — Software &amp; Data Science — Thomas Moody</title>
+<meta name="description" content="Parkoo: a free theme-park trip planner, and the forecasting research behind it — a paper on forecasting under heterogeneous data availability, open code, and a 4.7M-reading dataset.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="parkoo">
+
+<header class="banner">
+  <div class="wrap-wide">
+    <nav class="banner-nav">
+      <a href="index.html" class="nm" style="color:var(--ink-dark)">Thomas Moody</a>
+      <span class="links">
+        <a href="ftc.html">FTC</a>
+        <a href="research.html">Robotics Research</a>
+        <a href="parkoo.html" class="here">Parkoo</a>
+        <a href="mailto:thomas.moody678@gmail.com">Contact</a>
+      </span>
+    </nav>
+    <div class="banner-head">
+      <div class="kicker">Software &amp; data science</div>
+      <h1>Parkoo</h1>
+      <p class="sub">A free theme-park trip planner at <a href="https://parkoo.io" target="_blank" rel="noopener">parkoo.io</a>, and the forecasting research behind it — including the production model that lost to a naive baseline, and the paper that came out of asking why.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p class="lede">Visiting Universal Orlando was my dream for years, and it took our family about two years to save for the trip. When we finally got there, we stood in line three hours for a ride that was a ten-minute walk-on that same night. The fix existed — Express Passes — but they would have cost our family another $1,233. We'd stayed off-site to save $50 a night, then learned on-site guests get an extra early-entry hour and skip the shuttle; our "savings" were an illusion.</p>
+    <p class="lede">The planning knowledge existed. It just wasn't equally available to everyone — scattered, confusing, or behind paywalls. And it was fundamentally a data problem: wait times follow patterns (school calendars, weather, holidays, day of week), and trip costs are a combinatorial optimization problem — exactly what computers are good at and humans are bad at. So I built the knowledge into a free app.</p>
+
+    <div class="resources">
+      <a href="https://parkoo.io" target="_blank" rel="noopener">parkoo.io</a>
+      <a href="assets/paper/forecasting-theme-park-wait-times.pdf">Paper (PDF)</a>
+      <a href="https://github.com/aiagent520/Forecasting-Theme-Park" target="_blank" rel="noopener">Code &amp; saved forecasts — GitHub</a>
+      <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time" target="_blank" rel="noopener">4.7M-reading dataset — Hugging Face</a>
+      <a href="https://www.youtube.com/watch?v=sWHZ3sNZmp8" target="_blank" rel="noopener">Demo video</a>
+    </div>
+
+    <h2 class="part">The app</h2>
+    <p class="part-sub">What Parkoo does and how it's built. Submitted to the 2026 Congressional App Challenge (OR-01).</p>
+
+    <details class="sec" id="what-it-does" open>
+      <summary><span class="no">01</span> What Parkoo does <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>Parkoo helps families plan affordable, low-stress theme park vacations using machine learning and optimization. The difference between a good plan and a bad one can be up to $1,300 and four hours a day standing in lines. Four main parts:</p>
+        <ul>
+          <li><strong>Wait-time forecasts.</strong> 47+ million wait-time samples spanning two years, from polling park APIs every 5 minutes plus a backfilled archive. Forecasts for every ride: 15-minute intervals for today, hourly up to 60 days out. Parkoo also surfaces each park's most frequently broken-down rides and the times of day they're most likely to go down.</li>
+          <li><strong>Crowd calendar.</strong> A 1–10 crowd level for every day of the next several months, so families can pick cheaper, quieter dates before booking flights.</li>
+          <li><strong>Trip optimizer.</strong> Enter dates, party, and budget; the app evaluates 440+ configurations — hotel tier, ticket type, Express Pass strategy, park-per-day allocation — and returns two or three Pareto-optimal options with itemized costs. It answers real money questions: does a $340/night hotel with free Express Passes actually beat buying $330-per-person passes separately?</li>
+          <li><strong>Day planner.</strong> Sequences rides to minimize total waiting, accounting for walk times, rope-drop dynamics, dining breaks, and each traveler's height and thrill preferences. Drag-and-drop to adjust and re-optimize.</li>
+        </ul>
+        <div class="fig-grid">
+          <figure class="fig"><img src="assets/parkoo/wait-times.png" alt="Parkoo wait-time forecast screen" loading="lazy"><figcaption>Ride-level wait forecasts through the day.</figcaption></figure>
+          <figure class="fig"><img src="assets/parkoo/crowd-calendar.png" alt="Parkoo crowd calendar" loading="lazy"><figcaption>Crowd calendar — pick the date before you book the flight.</figcaption></figure>
+          <figure class="fig"><img src="assets/parkoo/express-pass-roi.png" alt="Express Pass ROI analysis" loading="lazy"><figcaption>Is Express Pass worth it? Itemized, per party.</figcaption></figure>
+          <figure class="fig"><img src="assets/parkoo/forecast-downtime.png" alt="Forecast and ride downtime view" loading="lazy"><figcaption>Forecasts plus breakdown-prone rides and when they go down.</figcaption></figure>
+        </div>
+        <p>Stack: Next.js/React/TypeScript on the web, a React Native iOS app, a Python ML pipeline, and PostgreSQL (12+ tables). The production server doesn't have enough RAM for training, so models train on my laptop and a sync system ships outputs to production. Everything is free to use.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="data">
+      <summary><span class="no">02</span> Getting the data, and keeping it alive <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>Park APIs only report <em>current</em> waits — no history. Forecasting needs years of it. So in March 2026 I stood up a pipeline polling park APIs every five minutes, and backfilled two years of daily history from a third-party archive. Keeping it alive is its own job: APIs rename fields without warning, services go down, schemas drift.</p>
+        <p>Running a live product with real users forced me to engineer for failure. If the pipeline dies, should the app serve yesterday's forecast or nothing? (Yesterday's forecast.) I built monitoring and fallbacks for everything. A prototype you can demo is a small fraction of the work of a product that runs every day for real families.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="model">
+      <summary><span class="no">03</span> The model that embarrassed me <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>My first baseline — simple moving averages — handled "average" days but missed every spike: only 30% of forecasts within 10 minutes of the actual wait. Classic ML (XGBoost, LightGBM) topped out below 60%. Deep learning (LSTM, TimeGPT) matched the trees but was far harder to train, and ensembling just averaged their weaknesses.</p>
+        <p>After a month of reading papers, I redesigned it as a <strong>three-layer system</strong>: Layer 1, an XGBoost model predicting each ride's daily average from calendar, school-break (20 feeder markets), event, and weather features; Layer 2 decomposes that into hourly patterns from 30-day rolling history; Layer 3 compares live data against expectations and corrects the rest of today's forecast in real time — catching ride breakdowns and surprise crowds. Production accuracy: more than 85% of forecasts within 10 minutes.</p>
+        <p>One bug worth confessing: I originally trained on <em>actual</em> weather. But at prediction time you only have <em>forecast</em> weather. That's data leakage, and fixing it changed the accuracy story. I learned honest validation not from a course but because I needed the forecasts to actually be right.</p>
+        <p>Then came the real embarrassment: when I later evaluated that whole production system under an honest rolling-origin protocol, it <strong>lost to a seasonal naive baseline</strong>. How could adding more data make predictions worse? Was it the model or the data? I investigated them separately — and what started as "find the best model" grew into the seven controlled research questions that became the paper below.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="new-park">
+      <summary><span class="no">04</span> The new park problem <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>Epic Universe opened in 2025 with three months of history versus two years for the established parks — too little to learn seasonality from. My production fix: impute its missing history from the established parks' seasonal curves, plus a newness-decay multiplier for the fading "new park hype."</p>
+        <p>The research version of this question (cold start: pool across parks, or trust two weeks of own history, or hand it to a zero-shot foundation model?) turned out to have a surprising answer — see the paper's findings below.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="optimization">
+      <summary><span class="no">05</span> Optimization at scale <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>The trip optimizer evaluates 440+ configurations — hotel × tickets × Express Pass × park allocation — in seconds, using Pareto-frontier extraction to surface only non-dominated options. Showing a family three good options beats showing them 440 scored ones.</p>
+        <p>The day planner is a constraint-satisfaction problem: ride order, walk times, height restrictions, dining, rope drop. It took many iterations to make it both fast and realistic — "realistic" being the harder half.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="relaunch">
+      <summary><span class="no">06</span> The relaunch: engineers want accuracy, users want answers <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>Parkoo launched in July 2026 and got fewer than 10 users a week at first. We interviewed about ten people, and the major feedback was blunt: it looks complicated, it needs too many clicks, it's intimidating.</p>
+        <p>At the beginning I had a lot of variables for users to customize — multiple hotel rooms, fast or slow dining, and more. Those choices were overwhelming; lots of people don't even think about them. So I cut the customization way down and made the landing page mimic something users already know: booking a flight. Enter the party, enter the dates, run the optimization — with sensible default assumptions for everything else. The outcome-first features ("how am I going to survive the line," "how much can I save") got used a lot. Users roughly doubled after the change, to 800+, with steady new signups and no advertising — and the ready-made plans draw about twice the users of the custom planner.</p>
+        <p>The lesson I keep relearning: as an engineer I want everything as accurate as possible; in real life, users want the answer with minimum effort and the least cognitive load. "This saves you $142 and two hours" connects with a parent far better than "forecast accuracy." If people have to work hard to use the thing, it defeats the purpose of automating the task. That's true for trip planners, and it will be true for home robots.</p>
+      </div>
+    </details>
+
+    <h2 class="part" id="paper">The paper</h2>
+    <p class="part-sub"><em>Forecasting Theme Park Wait Times under Heterogeneous Data Availability</em> — submitted to the International Journal of Forecasting, October 2026. <a href="assets/paper/forecasting-theme-park-wait-times.pdf">Full PDF</a> · <a href="https://github.com/aiagent520/Forecasting-Theme-Park" target="_blank" rel="noopener">code</a> · <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time" target="_blank" rel="noopener">dataset</a>.</p>
+
+    <details class="sec" id="abstract">
+      <summary><span class="no">07</span> Abstract (the problem in full) <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>When we set out to build parkoo.io, no fine-grained historical data existed to train on, so we stood up our own pipeline polling the parks' posted waits every five minutes. The catch: a seasonal forecasting model really wants a year or more of history, and waiting a year was not an option. This is one of the most common binds in applied forecasting — you have weeks of data at the grain you actually need. We did find a third-party archive with two years of <em>daily average</em> waits, but it reported levels 2.2–2.6× higher than our own readings for the same rides, and the two sources never overlapped by even one day. One park (Epic Universe) had opened so recently that all of its history was unrepresentative, and two (Japan, Hollywood) had no long history at all — a natural experiment with three data-availability regimes: rich-but-incompatible history, cold start, and fine-data-only.</p>
+        <p>That product bind is a general research problem: <strong>how do you forecast with a short stream of recent, accurate data plus a long history that is at the wrong grain and needs adjustment — and how much recent data do you need before the adjusted history makes forecasts more reliable rather than less?</strong> Across ~1,600 rolling-origin evaluations of 80 ride series we find: (1) naively splicing the old history into training data is worse than throwing it away, while a single hindsight-free level ratio applied <em>to the data</em> makes the same history the best asset we have; (2) post-hoc calibration layers — the standard industrial fix, evaluated up to a fully-built 3-layer system — are bias correction, not accuracy boosters: on clean data they strictly hurt; (3) the answer to "how much recent data" is about eight weeks — and past that point the old history's value <em>grows</em> as clean data accumulates, the opposite of the usual intuition; (4) with the data held fixed, the model-class ranking flips by lead time and regime: neural models win the 1-hour nowcast, a feature-based gradient-boosted tree wins multi-day leads wherever history exists, and a zero-shot foundation model (Chronos-Bolt) wins the cold-start park — two weeks of context puts it within a hair of its ceiling.</p>
+        <p>Each leg of (4) <em>confirms</em> established results rather than overturning them — and that agreement is a feature, not a limitation: a protocol that reproduces the known results earns trust for the new ones, (1)–(3), which run against standard practice. Every headline claim is backed with Diebold–Mariano tests and multiple-comparison best sets, the full 3-layer system a product team would naturally build first is included (it cannot beat a naive weekly baseline), and the results distill into a deployment recipe — the recipe our own app now follows.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="setup">
+      <summary><span class="no">08</span> The setup: three regimes, six questions <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>The data situation, per park:</p>
+        <table>
+          <tr><th>Regime</th><th>Parks</th><th>Long coarse history</th><th>Short fine stream</th></tr>
+          <tr><td><strong>A — rich</strong></td><td>Islands of Adventure, Universal Studios Florida</td><td>~2 years of daily averages</td><td>~6.5 months of 5-min data</td></tr>
+          <tr><td><strong>B — cold start</strong></td><td>Epic Universe (opened May 2025)</td><td>~10 months, all from the chaotic opening year</td><td>~6.5 months</td></tr>
+          <tr><td><strong>C — fine only</strong></td><td>Universal Studios Japan, Universal Studios Hollywood</td><td>none</td><td>~6.5 months</td></tr>
+        </table>
+        <p>Two catches turn this from an inconvenience into a research question: the two sources never overlap by a single day, and they don't measure the same thing — the archive's levels are 2.2–2.6× higher for the same rides. Heterogeneous data availability, we learned, includes heterogeneous <em>measurement semantics</em>.</p>
+        <p>The experiments vary one axis at a time:</p>
+        <ul>
+          <li><strong>Q1/Q2 — same model, different data.</strong> Six ways of combining the coarse and fine sources.</li>
+          <li><strong>Q2 (architecture arm) — same data, different architecture.</strong> Do post-hoc calibration layers add accuracy, or just correct bias? (A full 3-layer system is one of the tested candidates.)</li>
+          <li><strong>Q3 — over time.</strong> When does accumulated clean data make the old history worthless? (Spoiler: it doesn't — it makes it more valuable.)</li>
+          <li><strong>Q4 — cold start.</strong> Pool across parks, or rely on the new park's own two weeks?</li>
+          <li><strong>Q5 — same data, different model class.</strong> Statistical baselines vs. global boosted tree vs. trained neural nets (N-HiTS, PatchTST) vs. zero-shot Chronos-Bolt.</li>
+          <li><strong>Q6 — same everything, different features.</strong> Which covariates matter at which lead time.</li>
+        </ul>
+        <p>Protocol, following the M-competitions playbook: rolling-origin backtesting (no single train/test split), MASE within horizon buckets, Diebold–Mariano tests with small-sample corrections, multiple-comparisons-with-the-best rank analysis, 80 ride-level series, horizons to 112 days, 161,264 ride-hours of evaluation mass.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="findings">
+      <summary><span class="no">09</span> Findings <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p><strong>Fix the data, not the architecture.</strong> A single hindsight-free level ratio applied to the coarse rows <em>before training</em> beats both dropping the history and training on the splice then correcting afterwards — and it wins on robustness: when the history is unrepresentative, the model can learn to ignore rescaled rows, while a multiplicative correction layer cannot.</p>
+        <p><strong>Old history is a complement to clean data, not a substitute.</strong> Its value <em>grows</em> as the clean window grows (crossover around eight weeks), while cross-series pooling is the opposite — its value dies as clean data accumulates.</p>
+        <p><strong>Model class matters most exactly where data is worst.</strong> With rich history everything ties; in the cold-start regime a zero-shot foundation model wins every horizon bucket, reaching within 0.03 MASE of full-context accuracy with just two weeks of data.</p>
+        <p><strong>Calibration is damage control, not a booster.</strong> Post-hoc calibration reduced bias but could hurt accuracy — it only pays when the base model is biased.</p>
+        <p><strong>Uncertainty comes almost for free.</strong> The same tree with a quantile objective matches the point model at the median, undercovers uniformly (~69% vs. 80% nominal), and is fixed by one global widening constant.</p>
+        <p><strong>Daily history didn't improve hourly forecasts</strong> within a one-week horizon, except possibly around major holidays. And covariate effort belongs in school/event calendars, not weather, for daily-grain targets.</p>
+        <div class="fig-grid">
+          <figure class="fig"><img src="assets/figures/fig_q2_grain.png" alt="Q2: rescaling the archive vs splicing vs dropping" loading="lazy"><figcaption>Q2 — Rescale the archive in the data: better than splicing it raw or dropping it.</figcaption></figure>
+          <figure class="fig"><img src="assets/figures/fig_q3_crossover.png" alt="Q3: value of old history as clean data accumulates" loading="lazy"><figcaption>Q3 — The crossover: old history turns reliably positive around eight weeks of clean data, then keeps gaining.</figcaption></figure>
+          <figure class="fig"><img src="assets/figures/fig_q4_chronos.png" alt="Q4: Chronos-Bolt context curve for cold start" loading="lazy"><figcaption>Q4 — Cold start: two weeks of context puts zero-shot Chronos-Bolt within a hair of its ceiling.</figcaption></figure>
+          <figure class="fig"><img src="assets/figures/fig_q5_models.png" alt="Q5: model class ranking by lead time and regime" loading="lazy"><figcaption>Q5 — The model-class ranking flips by lead time and regime; "which model" is a data-availability question.</figcaption></figure>
+          <figure class="fig"><img src="assets/figures/fig_q6_covariates.png" alt="Q6: covariate value by lead time" loading="lazy"><figcaption>Q6 — Covariates: school and event calendars carry the signal; weather (even as an oracle) doesn't, at daily grain.</figcaption></figure>
+          <figure class="fig"><img src="assets/figures/fig_coverage.png" alt="Data coverage across regimes" loading="lazy"><figcaption>The natural experiment: data coverage across the three regimes.</figcaption></figure>
+        </div>
+      </div>
+    </details>
+
+    <details class="sec" id="recipe">
+      <summary><span class="no">10</span> What we'd tell a team in the same situation <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>The deployment recipe that falls out of Q1–Q6 — the one Parkoo itself now runs:</p>
+        <ol>
+          <li><strong>Day 1 of a new venue: use a zero-shot foundation model.</strong> It needs ~2 weeks of context to reach its ceiling and beats everything trained in the cold-start regime.</li>
+          <li><strong>Once a few weeks of clean data exist,</strong> switch multi-day leads to a global feature-based GBM; keep the foundation model (or a trained neural net) for the nowcast if the last hour matters to your product.</li>
+          <li><strong>Never splice level-incompatible history into training data raw</strong> — it's worse than deleting it. Estimate one hindsight-free level ratio per series and rescale the old rows <em>before</em> training.</li>
+          <li><strong>Don't bolt calibration layers onto an unbiased model</strong> — they only pay for themselves when the base is biased, and then only as damage control.</li>
+          <li><strong>Don't rush the old archive into a small fine dataset.</strong> At two weeks the archive hurt in every bucket; the mix only turns reliably positive around eight weeks. The archive's value grows as your clean window grows — revisit it, don't retire it.</li>
+          <li><strong>Spend covariate effort on school/event calendars, not weather,</strong> for daily-grain targets.</li>
+          <li><strong>Ship quantiles:</strong> same model, quantile objective, one global widening constant tuned on a holdout — bands at no accuracy cost.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="sec" id="limitations">
+      <summary><span class="no">11</span> Limitations, stated plainly <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <ul>
+          <li><strong>Regimes are confounded with parks.</strong> The cold-start regime <em>is</em> Epic Universe (one park, 12 series). The findings replicate internally, but a second cold-start venue would make them much stronger.</li>
+          <li><strong>No full annual cycle at fine grain.</strong> The 6.5-month window means hourly claims stop at 7-day leads, and the fine data contains no Christmas.</li>
+          <li><strong>80 series is small</strong> next to M5's 30k; the compensation is evaluation mass (161k ride-hours) and significance testing, not breadth.</li>
+          <li><strong>One company, one domain.</strong> The level-incompatibility mechanism is generic, but it's demonstrated in theme parks only — generalization is asserted, not demonstrated.</li>
+          <li><strong>Tuning parity, not tuning effort:</strong> no model got a hyperparameter search. A fair fight, but not a leaderboard — a tuned PatchTST might close the multi-day gap.</li>
+          <li><strong>Weather's null is an oracle bound at daily grain</strong> — it doesn't rule out value for intraday targets with real forecast-API inputs.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec" id="repro">
+      <summary><span class="no">12</span> Reproducibility and open materials <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>Every table and figure in the paper is recomputed from saved per-forecast parquet files by scripts — no hand-copied numbers. Released: the code (harness, baselines, protocol constants, all runners), the raw 5-minute readings, curated hourly/daily ground truth, covariates, the frozen rolling-origin protocol, and the saved forecasts of every method evaluated — so any reported number and significance test can be recomputed without re-running a single model.</p>
+        <p>One honest exclusion: the third-party coarse archive's values (Queue-Times.com daily averages), whose terms permit attribution but not redistribution. The release ships the derived per-series level ratios, coverage counts, and an id crosswalk instead, and the datasheet documents the gap. Everything fine-data-only is reproducible end-to-end; the coarse-using experiments are re-scorable and auditable from the saved forecasts, but not re-trainable from scratch.</p>
+        <p><a href="https://github.com/aiagent520/Forecasting-Theme-Park" target="_blank" rel="noopener">Code &amp; saved forecasts on GitHub</a> · <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time" target="_blank" rel="noopener">Dataset on Hugging Face</a></p>
+      </div>
+    </details>
+
+    <h2 class="part" id="journal">Journal</h2>
+    <p class="part-sub">Dated entries, newest first.</p>
+    <div class="journal" id="journal-body"><p class="note">Loading journal…</p></div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <a href="index.html">← Home</a>
+      <a href="https://parkoo.io" target="_blank" rel="noopener">parkoo.io</a>
+      <a href="mailto:thomas.moody678@gmail.com">thomas.moody678@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+fetch('logs/parkoo.md').then(r => r.ok ? r.text() : Promise.reject())
+  .then(t => { document.getElementById('journal-body').innerHTML = marked.parse(t); })
+  .catch(() => { document.getElementById('journal-body').innerHTML =
+    '<p class="note">Couldn\'t load the journal. <a href="logs/parkoo.md">Open the raw file</a>.</p>'; });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FTC — Thomas Moody</title>
+<meta name="description" content="FTC design notes: intentional CAD, physics in mechanism design, controlled shooter experiments, the spindexer decision, pit repairs at Worlds, and a student-run team with no coach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="ftc">
+
+<header class="banner">
+  <div class="wrap-wide">
+    <nav class="banner-nav">
+      <a href="index.html" class="nm" style="color:var(--ink-dark)">Thomas Moody</a>
+      <span class="links">
+        <a href="ftc.html" class="here">FTC</a>
+        <a href="research.html">Robotics Research</a>
+        <a href="parkoo.html">Parkoo</a>
+        <a href="mailto:thomas.moody678@gmail.com">Contact</a>
+      </span>
+    </nav>
+    <div class="banner-head">
+      <div class="kicker">Competition robotics</div>
+      <h1>FTC</h1>
+      <p class="sub">Design notes from three FIRST Tech Challenge teams: 12599 Overcharged (lead design engineer, pit crew lead), 36596 Horizon (co-founder, student-run), and 7100 (mentor). Written for other FTC students — especially designers.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p class="lede">Most of what I know about engineering I learned by designing FTC mechanisms, testing them, and being wrong about them in specific, recoverable ways. This page collects the design thinking I'd want to hand to another FTC student: how to CAD intentionally, how to use physics you already know, how to run an actual experiment on a mechanism, and how to decide when a mechanism that works shouldn't be on the robot.</p>
+
+    <div class="facts">
+      <div class="t">The record, for context</div>
+      <ul>
+        <li><strong>Team 12599 Overcharged</strong> (2025–26): FIRST World Championship Division Semifinalist, 3rd Place Think Award; Oregon State Championship Winning Alliance, 3rd Place Inspire Award.</li>
+        <li><strong>Team 36596 Horizon</strong> (2026–27, ongoing): student-run team I co-founded; No. 1 OPR in Oregon as of November 2026; 401 points in a full-rules <em>practice</em> match with Team RevAmped (the official record at the time was 256 — ours doesn't count because it wasn't a sanctioned pairing).</li>
+        <li><strong>Team 7100</strong> (ongoing): mentor to about ten students, mostly freshmen and sophomores, 5–10 hours a week.</li>
+      </ul>
+    </div>
+
+    <h2 class="part">Design notes</h2>
+    <p class="part-sub">Short sections — open the ones you want. Lightly edited from dictated notes, so it reads the way I actually talk about this.</p>
+
+    <details class="sec" id="intentional-cad">
+      <summary><span class="no">01</span> Intentional CAD: every constraint should connect to the real world <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>When people make a master sketch, a lot of the time they just want it to go from unconstrained to fully constrained — but they don't do it systematically. They'll use fix constraints, which cause random, sometimes unwanted geometry, or they apply random dimensions to random things. They're rushing to get the sketch black, and they're not thinking about what the dimensions or constraints mean in the real world.</p>
+        <p>So the challenge I give (and give myself): for every constraint you make, ask where it connects to the real world. If there are two rollers on each side of a ball, how does the distance between the rollers connect to the real world? It's the ball diameter minus the compression on the ball. If you put a random number in, you've also chosen a random compression — you just don't know it yet.</p>
+        <p>Intentional constraints also make iteration much better. When the master sketch is composed of meaningful relationships, the geometry is accessible — you know what's happening inside the sketch and which dimension to change. The alternative is throwing a bunch of constraints together into a <strong>constraint soup</strong> and getting a random result you then have to reverse-engineer.</p>
+        <p>Why do people CAD this way? I think they don't yet have enough real-world design experience to know which constraints represent the important factors in a design. But the best way to learn which factors matter is to think deeply about what's going to happen physically — and making intentional constraints is exactly that practice.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="copying">
+      <summary><span class="no">02</span> On copying elite teams <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>A lot of less experienced teams look up to elite teams and copy design choices from them without thinking through the pros and cons. I get why: it's a peace-of-mind thing and a thinking shortcut — the design is proven to work. And coming up with your own design choices is hard when you haven't been exposed to many ideas yet.</p>
+        <p>Copying elite teams is actually fine <em>if you understand what went into their decisions</em>. But those decisions were made for that team's specific robot and strategy. They are not always applicable to a different robot, and they can be worse than a different solution for your situation. Before you copy, understand the decision. And remember that copying doesn't develop independent thinking the way practicing independent thinking does.</p>
+        <p>I later realized this is the same rule I use for reading research papers: what did they do, why did they do it that way, what limits did they have, and why does their solution fit their situation but maybe not mine.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="physics-ramp">
+      <summary><span class="no">03</span> Physics in design: the curved ramp and the undershooter <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>You can use physics you already have. When our team was designing an intake–transfer–shooter system, thinking about how force relates to acceleration led to a concrete change: instead of a sharp angle where the intake ramp meets the floor, use a curve. With a sharp angle the ball's direction changes near-instantaneously — the parts flex to reflect it, and a lot of energy is lost in the bounce. Along a curve the acceleration happens gradually, so less energy is lost. That one change made our intake very fast — probably the fastest of the three Lincoln teams when collecting straight on.</p>
+        <p>Same idea in the undershooter: it didn't have enough contact time on the ball. The fix was to raise the main roller higher above the shooter's base plate so the arc the ball travels gets longer. You find that fix by asking how the height of the roller relates to the arc — a thirty-second physics thought, not a week of trial and error.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="backboard">
+      <summary><span class="no">04</span> Where does a ball actually roll on a curved backboard? <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>My shooter design used an arced backboard and a roller: the ball travels between them at a consistent velocity and shoots out at the end of the arc. The backboard also curves <em>around</em> the ball to lock it in place side-to-side. That raised a question that mattered for the design: since the backboard wraps the ball, which part of the ball's surface is actually rolling against it?</p>
+        <p>Think of the ball as slices. Each slice has a different diameter, and each one is in contact with a different part of the curved backboard. They can't all roll without slipping — different diameters mean different surface speeds, so if they all gripped, they'd fight each other and lock up.</p>
+        <p>Friction is proportional to normal force, and the normal force gets funneled to the very back point of the ball, opposite the roller. So the edge slices carry almost no normal force and almost no friction — effectively all the friction is concentrated along the central back line of contact.</p>
+        <p>That answer was useful: it told me where to place grip tape and where to place smooth Teflon tape so the friction would be consistent, which made the shooting consistent.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="compression">
+      <summary><span class="no">05</span> Tuning roller compression with an actual experiment <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>One variable dominated shooting consistency: how much the roller compresses the ball. Too little, and the roller can't grip the ball consistently. Too much, and the ball loses too much velocity to compression resistance — and during rapid fire the motor can't recover its speed between shots, so later shots miss.</p>
+        <p>So I ran it as an experiment, the way you'd design a physics lab. Swept variable: compression. Dependent variable: consistency of three shots, measured as the average variation in landing position. Controlled: shooter speed and rotational inertia. Then I fit a quadratic to the data and read off the minimum — the compression with the lowest predicted inconsistency.</p>
+        <p>We used that value in every shooter we built for the rest of the season, and it worked very well. The general lesson: when one variable obviously drives performance, sweep it and fit a curve. It's faster than vibes, and you end up with a number you can defend.</p>
+        <p>Related result from the same season's controlled comparisons: adding a counter-roller took far-zone accuracy from about 60% to 85%.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="spindexer">
+      <summary><span class="no">06</span> The spindexer: the best mechanism I argued against using <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>The game rewarded scoring balls in a color pattern, so I designed a turntable transfer — a spindexer — that could sort them. I built several versions, one with a lifter, one with a kicker, and built the whole transfer around it. It sorted the balls. It worked.</p>
+        <p>I still recommended we not use it. Even if the mechanism sorts perfectly, the driver has to count colors while intaking and drive to different places to collect the right combination of three balls. That takes extra turns, slows our cycles, and can slow down our alliance partner too. The extra points from scoring patterns were worth less than the time lost. (It also jammed in 4 of 20 test runs versus 0 of 20 for the straight transfer — but that wasn't the deciding reason.)</p>
+        <p>I had spent a lot of time on that mechanism, and that is kind of the point: how well a mechanism performs its own task is not a good measure of how much it improves the robot. Complexity that wins one sub-task can lose the match. You have to score the design against the game, the driver, and the alliance — not against the mechanism's own spec sheet.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="pit-crew">
+      <summary><span class="no">07</span> Pit crew at Worlds: fix the design, not just the part <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>At the World Championship you usually have about two hours between matches to fix whatever broke. Three repairs from that week, each of which ended in a design change rather than just a replacement:</p>
+        <ul>
+          <li><strong>Broken chain.</strong> A collision snapped the drive chain. I fixed the chain — and added a protection bumper on that side so the same collision couldn't do it again.</li>
+          <li><strong>Random disconnects.</strong> We had a severe disconnect issue after collisions. We went through every electrical line to find which port was dropping, traced it to the DC connector, and secured it so it couldn't shake loose when the robot got hit.</li>
+          <li><strong>Broken intake front.</strong> Instead of reprinting the same part, I asked why it kept breaking: the geometry had a weak connection between the two side panels, with sharp corners that concentrated stress. I removed the pattern and the sharp corners and made it flat. It stopped breaking.</li>
+        </ul>
+        <p>A mechanism that survives collisions and can be repaired fast is often worth more than one that's slightly faster under ideal conditions. If you only replace the part, you've scheduled the next failure.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="horizon">
+      <summary><span class="no">08</span> Horizon: a team without a coach, on purpose <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>This fall, three of us founded Team 36596 Horizon, where the engineering and the organization are entirely student-led. Our only adult is one student's parent, who files paperwork and takes no role in coaching or organizing. The team has grown to about seven students, each responsible for a different area, and we're recruiting sophomores and freshmen so the structure can survive after the founders graduate.</p>
+        <p>It's an experiment, and I want to be honest about what's proven and what isn't. What we've shown so far: students can build a competitive robot in this environment — as of November we have the top OPR in Oregon, and we scored 401 points in a full-rules practice match with Team RevAmped. What we <em>haven't</em> shown yet: whether knowledge actually passes from one generation of students to the next without a coach. We won't know for a couple of years.</p>
+        <p>Why it matters: access to experienced mentors depends heavily on where you live and what your team can afford. At Worlds you notice that match results sometimes track the quality of hired mentorship as much as student ability. We'd rather the competition measure students' engineering. We're also experimenting with remote contribution — a student alone in a rural area who's really good at design or programming could join an existing team remotely and have teammates implement and iterate with them. If that works, it opens elite-level competition to students who don't have an established team nearby.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="mentoring">
+      <summary><span class="no">09</span> Why I mentor <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>In seventh grade I was on an FTC team where I didn't really get to do anything. There weren't good opportunities to prove myself, the work wasn't distributed well, and I mostly stood around doing nothing. I ended up loving design anyway — but I think about how many kids with real talent or passion would have just left.</p>
+        <p>The team I mentor, 7100, is a lot of students' first experience with robotics and with being on a competitive team. Just because someone doesn't design well right now doesn't mean they'll always be a bad designer — usually they just haven't been exposed to best practices or to enough ideas to generate their own. My goal is that everyone gets to actually design things and find out what they're capable of, instead of watching someone more experienced do everything.</p>
+        <p>One outcome I'm proud of: a student who started with a straight ramp and fairly random compressions and wedges redesigned their intake transfer with a curved ramp and properly-biasing wedges, mounted the motors in a creative way that fit their specific layout, tested it — and it worked a lot better. The point isn't that robot. The point is that next season they can look at a completely different problem and know how to approach it.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="hole-resize">
+      <summary><span class="no">10</span> Hole Resize: a FeatureScript for a tedious CAD step <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>A small tool I published for Onshape. The problem: threaded holes and through holes get stacked on top of each other, and threaded holes have to be smaller than through holes — so you can't just extrude one hole through both parts. Normally you make a new sketch, redefine the circles at a new diameter, and extrude again. With an 8×8 hole pattern, selecting and redefining every hole is genuinely tedious — up to a minute per stack.</p>
+        <p>Hole Resize copies existing holes on a face, switches the diameter, and extrudes into the new part — all the holes on the face at once. It also handles the mixed-materials case: a 3D-printed part might need a 4.3&nbsp;mm through hole where aluminum needs 4.0&nbsp;mm, because prints shrink as they cool. The step went from about a minute to about five seconds.</p>
+        <p>If your team CADs in Onshape, this is the kind of thing worth scripting: not glamorous, used constantly.</p>
+      </div>
+    </details>
+
+    <h2 class="part" id="journal">Journal</h2>
+    <p class="part-sub">Dated entries, newest first. This grows during the season.</p>
+    <div class="journal" id="journal-body"><p class="note">Loading journal…</p></div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <a href="index.html">← Home</a>
+      <a href="https://www.youtube.com/watch?v=R7aMMV7TSXI" target="_blank" rel="noopener">FTC robot video</a>
+      <a href="mailto:thomas.moody678@gmail.com">thomas.moody678@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+fetch('logs/ftc.md').then(r => r.ok ? r.text() : Promise.reject())
+  .then(t => { document.getElementById('journal-body').innerHTML = marked.parse(t); })
+  .catch(() => { document.getElementById('journal-body').innerHTML =
+    '<p class="note">Couldn\'t load the journal. <a href="logs/ftc.md">Open the raw file</a>.</p>'; });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotics Research — Thomas Moody</title>
+<meta name="description" content="Autonomous shelving research: an empirical force model of gap creation in compressed object arrays, a single end effector that creates a gap and inserts an object, and a measured-force feasibility check. Full proposal posted in sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="research">
+
+<header class="banner">
+  <div class="wrap-wide">
+    <nav class="banner-nav">
+      <a href="index.html" class="nm" style="color:var(--ink-dark)">Thomas Moody</a>
+      <span class="links">
+        <a href="ftc.html">FTC</a>
+        <a href="research.html" class="here">Robotics Research</a>
+        <a href="parkoo.html">Parkoo</a>
+        <a href="mailto:thomas.moody678@gmail.com">Contact</a>
+      </span>
+    </nav>
+    <div class="banner-head">
+      <div class="kicker">Independent research — autonomous shelving</div>
+      <h1>Robotics Research</h1>
+      <p class="sub">One mechanism that opens a gap between tightly packed books and inserts a new one — and an empirical force model that lets the robot decide <em>before it pushes</em> whether the insertion is possible.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p class="lede">The observation driving the whole project: two gaps of the same size can require very different forces to open, depending on friction and how tightly the row is packed. Geometry alone can't tell a robot whether continuing is feasible — force measured during the initial spread might. So instead of assuming the contact physics, I'm measuring it: how spreading force scales with compression preload, friction, object count, and object compliance.</p>
+    <p class="note"><strong>Status (November 2026):</strong> benchtop apparatus built; first round of force-versus-gap data collected while varying preload (with weights) and friction (with interchangeable cover surfaces); not yet analyzed. Everything below the abstract is a research <em>plan</em> — the force curve and feasibility boundary are hypotheses and objectives, not findings.</p>
+
+    <h2 class="part" id="proposal">The proposal</h2>
+    <p class="part-sub">The full working draft (<em>Coupled Gap Creation and Insertion for Autonomous Shelving of Objects in Compressed Arrays</em>), broken into sections so you can read just the part you need.</p>
+
+    <details class="sec" id="abstract" open>
+      <summary><span class="no">00</span> Abstract <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>Robots are increasingly asked to organize unstructured human environments — homes, warehouses, and retail shelves — where the available space rarely matches the object being placed. Reliable placement therefore requires the robot first to create space and then to insert the object. This project develops an empirical force model of gap creation in compressed object arrays — measuring how spreading force scales with compression, friction, object count, and object compliance — together with a validated feasibility threshold. Building on this model: an end-effector mechanism that both creates a gap and inserts an object, a physics-grounded feasibility algorithm that aborts impossible inserts or inserts predicted to cause damage, and an end-to-end system that validates all three on real hardware. The system is characterized across the range from rigid to deformable objects and from loosely held to tightly compressed arrays, using a library book-shelving task as the primary testbed.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="motivation">
+      <summary><span class="no">01</span> Background and motivation <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>When a robot organizes objects, it runs into a recurring problem: the available space does not neatly fit the item being placed. To truly organize, it must be able to <em>create</em> space for a new object before placing it. That reduces the core competency to a two-stage requirement: create space → move the object in.</p>
+        <p>This isn't hypothetical. In Amazon's recent stow system, a specialized robot achieved human-comparable rates but still reported a residual defect category in which an item, during insertion, contacts a neighboring object and is damaged — most notably books, whose pages fold backward on contact. The wider literature and commercial landscape largely <em>avoid</em> the tight-insertion problem rather than solving it: automated storage-and-retrieval systems move entire bins to a human, or store items in uncompressed bins, sidestepping insertion between compressed neighbors. That positions gap creation in compressed arrays as a genuine, underexplored research gap.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="architectures">
+      <summary><span class="no">02</span> Two architectures, two sequencing strategies <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <h4>Hardware: who creates the space?</h4>
+        <ul>
+          <li><strong>Two-device systems.</strong> Two manipulators work independently — one creates the space while the other inserts. This is the two-hand coordination of general-purpose humanoids and of Motoda et al.'s bimanual shelf work.</li>
+          <li><strong>Single-system mechanisms.</strong> One device both creates the space and inserts. Amazon's stow end-effector is the clearest industrial instance. This is the architecture I pursue: one end effector that creates the gap and inserts the object, tightly coupled — because the tool is already at the gap once the gap exists, insertion follows immediately, without a second device or a separate approach motion.</li>
+        </ul>
+        <h4>Sequencing: when do you commit?</h4>
+        <ul>
+          <li><strong>Create-and-push simultaneously.</strong> The inserted object itself wedges the space open as it enters. Risk: the object gets driven into a space that never becomes sufficient — the damage and jamming failure mode reported in industrial stow.</li>
+          <li><strong>Create → evaluate feasibility → insert.</strong> Open the space first, measure the gap, evaluate feasibility, and only then insert. Recent planning work moves in this direction, but from assumed geometry or assumed contact stiffness — not measured force.</li>
+        </ul>
+        <p>I argue the second sequencing is superior: it prevents forcing an object into insufficient space (the dominant cause of damage), it lets the robot abandon infeasible attempts instead of jamming, and — when one mechanism handles both functions — the gap only needs to be found once, with the tool already positioned when insertion begins. The combination of a single-system mechanism with create→evaluate→insert sequencing is, to my knowledge, not yet characterized in the literature.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="related">
+      <summary><span class="no">03</span> Related work, and how it informs the method <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p><strong>Shelf manipulation and collapse prediction (Motoda et al.).</strong> The closest prior work — the only prior system targeting shelf replenishment with a real robot. Their 2022 system detects the arrangement from a depth image, predicts where objects would collapse, and inserts using a bimanual robot. Crucially, it doesn't solve packed-space creation: it only inserts where excess space already exists or can be opened by relocating whole objects without forcing them together — the authors restrict manipulation specifically to avoid object-contact, and state the method requires minimum free space and breaks down in narrow, dense shelves. The decisive difference is the basis for the decision: their system reasons from a vision-predicted collapse map; it performs no force measurement and builds no physics model of spreading. That is exactly where this project begins. Their reported success rates (68% overall, dropping to 30% in dense scenes) are also a concrete baseline a force-grounded method can be compared against.</p>
+        <p><strong>Pushing and singulation.</strong> Well-studied, but in the inverse direction: clearing or repositioning objects to <em>extract</em> a target, not to create space to <em>insert</em> one — and contact is usually learned around rather than modeled.</p>
+        <p><strong>Insertion that assumes a gap.</strong> Dong &amp; Rodriguez's tactile dense box-packing requires a pre-existing gap. My mechanism targets the missing step: creating the gap such methods assume.</p>
+        <p><strong>Compliant hardware traditions.</strong> From the Remote Center of Compliance and the peg-in-hole literature: a passive elastic element that lets contact forces guide a part into place. That principle is behind my thin (~1&nbsp;mm) compliant lead-in tip, which bends to seat itself into the seam between two books — except the target is not a fixed machined hole but a gap between movable, compressed neighbors that is being formed as we go. From Fin Ray–effect grippers: structural compliance for adaptive contact, applied here not as fingers that close around an object but as a flat lead-in that guides the spreading plates in behind it. In both traditions compliance tolerates uncertainty; the contribution here is not the compliance but the measured physics of the gap it helps open.</p>
+        <p><strong>Recent planning/optimization approaches.</strong> Lin et al. formulate bookshelf insertion as a mixed-integer program — purely geometric: rigid rectangles, no contact forces, no compression, no friction. Yang &amp; Campolo's HapticRRT is the closest work to model spreading, but it <em>assumes</em> a smooth analytical contact-stiffness function because the planner needs a differentiable potential. That assumption is precisely what this study tests: do real compressed arrays behave as such models presume, and where does the assumption break?</p>
+        <p><strong>Summary of the gap.</strong> Prior work either avoids the problem (ASRS, Motoda), learns around the contact (pushing/RL), assumes the gap exists (Dong), treats insertion as pure geometry (Lin), assumes the stiffness rather than measuring it (Yang), or solves the inverse extraction task (Ren). What's missing — and what this project is — is a measured, physics-grounded model of gap creation in compressed arrays, realized by a single compliant end effector under a feasibility check, validated on real hardware.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="contributions">
+      <summary><span class="no">04</span> Contributions <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <ol>
+          <li><strong>An empirical force model.</strong> A measured force–displacement characterization of gap creation in compressed arrays — spreading force vs. compression preload, inter-object friction, object count, and compliance — with a validated feasibility threshold. The core scientific contribution: prior planning work assumes this physics rather than measuring it.</li>
+          <li><strong>A single-end-effector mechanism.</strong> One tool that both creates the gap and inserts the object, integrating what existing systems split across two devices. The coupling is expected to reduce cycle time — a benefit tested directly, not assumed.</li>
+          <li><strong>A physics-grounded feasibility algorithm.</strong> Evaluates whether an insertion is feasible <em>before</em> committing, derived from the measured model — so infeasible attempts are abandoned rather than forced.</li>
+          <li><strong>End-to-end validation on real hardware.</strong> An integrated detect → create → insert system on a library book-shelving task, with force, damage, and feasibility measurements — validation of the three contributions, not a contribution in itself.</li>
+        </ol>
+        <p>Framing note: rather than a few discrete categories ("loose vs. tight"), the problem is framed in the continuous physical variables that actually govern it. Compression preload is the single most important variable; collapsing it into a category would throw away exactly the information the study exists to find. One distinction does stay categorical: whether force transmits <em>predictably</em> through the row (rigid regime) or degrades as neighbors conform around the spreader (compliant regime). Finding where the system crosses that boundary is one aim of the study.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="variables">
+      <summary><span class="no">05</span> The variables: how each is set, measured, and used <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <table>
+          <tr><th>Variable</th><th>How it's set / measured on the rig</th><th>Role</th></tr>
+          <tr><td><strong>Compression preload</strong> (N) — the primary swept variable</td><td>Weights set a known preload on the row; a load cell reads it before each run. On a real shelf, estimated by a light pre-probe.</td><td>Independent variable in the force model; input to the feasibility algorithm.</td></tr>
+          <tr><td><strong>Friction coefficient µ</strong></td><td>Set by physically swapping cover materials (glossy, matte, cloth); measured once per pair with a tilt test or load-cell drag.</td><td>Independent variable; feasibility input.</td></tr>
+          <tr><td><strong>Number of objects n</strong></td><td>Counted — books displaced on each side of the insertion point.</td><td>Force-chain scaling down the row.</td></tr>
+          <tr><td><strong>Object compliance</strong></td><td>Swap rigid boxes / hardcovers / paperbacks / magazines; each characterized once (force per mm of deflection).</td><td>Determines the force-transmission regime — where the model is expected to hold.</td></tr>
+          <tr><td><strong>Gap width</strong></td><td>Commanded by a linear actuator; its encoder reports position throughout the trial, timestamped with force.</td><td>Displacement axis of the force–displacement curve.</td></tr>
+          <tr><td><strong>Damage tolerance</strong></td><td>Measured beforehand: press slowly until the object creases.</td><td>Constraint in the feasibility algorithm.</td></tr>
+          <tr><td><strong>Spreading force vs. gap</strong> — the main measured response</td><td>Load cells under the spreading plates, ~500&nbsp;Hz, timestamped with the encoder.</td><td>What the force model is fitted to; peak force feeds the feasibility algorithm.</td></tr>
+          <tr><td><strong>Force-transmission regime</strong></td><td>No separate sensor: repeat each configuration 10–15× and inspect the scatter — tight scatter = rigid regime, wide = compliant.</td><td>Decides whether the force model applies.</td></tr>
+          <tr><td><strong>Damage</strong> (yes/no)</td><td>Photo + inspection after each trial.</td><td>Outcome metric; labels trials for the feasibility confusion matrix.</td></tr>
+          <tr><td><strong>Feasibility</strong></td><td>Computed, not sensed: peak force vs. stored damage limit and actuator maximum.</td><td>Output — mapped as a surface over the swept variables.</td></tr>
+        </table>
+        <p>Each trial's log: the settings (compression, µ, n, object type), a synchronized time series of force and gap width, a post-trial damage record, and a computed feasible/infeasible label.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="metrics">
+      <summary><span class="no">06</span> What gets measured <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <h4>Performance and timing</h4>
+        <ul>
+          <li><strong>Detection-to-insertion speed</strong> — how fast the border between two books can be found and the spreader positioned.</li>
+          <li><strong>Spreading time / insertion time / total cycle time</strong> — including the direct comparison of coupled single-tool vs. a two-stage baseline.</li>
+          <li><strong>Infeasibility-identification rate</strong> — fraction of attempts correctly abandoned instead of forced. Important honesty rule: this must be reported alongside the <em>false-abort rate</em> (attempts abandoned that would have succeeded), or the system can score perfectly by never inserting.</li>
+          <li><strong>Damage rate and success rate.</strong></li>
+        </ul>
+        <h4>Scientific metrics (testing the physical claims)</h4>
+        <ul>
+          <li>Spreading force vs. gap width — the core force–displacement relationship missing from prior work.</li>
+          <li>Force vs. compression preload (primary), vs. number of objects (force chain), vs. measured friction.</li>
+          <li>The force-transmission regime boundary — where predictable propagation gives way to absorption.</li>
+          <li><strong>The feasibility threshold</strong> — not a single number but a boundary on the response surface: the combination of compression, friction, object count, and compliance beyond which the required force exceeds what the mechanism can apply or the objects can tolerate. Locating that boundary is the central scientific object of the study.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="sec" id="references">
+      <summary><span class="no">07</span> References <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <ol>
+          <li>N. Hudson, J. Hooks, R. Warrier, et al., "Stow: Robotic Packing of Items into Fabric Pods," Amazon Robotics, arXiv:2505.04572, 2025.</li>
+          <li>K. Motoda et al., "Bimanual Shelf Picking Planner Based on Collapse Prediction," IEEE CASE, 2021.</li>
+          <li>K. Motoda et al., "Shelf Replenishment Based on Object Arrangement Detection and Collapse Prediction for Bimanual Manipulation," Robotics (MDPI) 11(5), 2022.</li>
+          <li>M. Dogar and S. Srinivasa, "A Framework for Push-Grasping in Clutter," RSS, 2011.</li>
+          <li>Jiang et al., "Learning to Singulate Objects in Packed Environments," ISRR, 2024.</li>
+          <li>T. Stüber, C. Houseago, S. Hauser, "Let's Push Things Forward: A Survey on Robot Pushing," Frontiers in Robotics and AI, 2020.</li>
+          <li>S. Dong and A. Rodriguez, "Tactile-Based Insertion for Dense Box-Packing," IROS, 2019.</li>
+          <li>C. Xydas and I. Kao, "Modeling of Contact Mechanics and Friction Limit Surfaces for Soft Fingers," IJRR, 1999.</li>
+          <li>W. Crooks et al., "Fin Ray Effect Inspired Soft Robotic Gripper," Frontiers in Robotics and AI, 2016.</li>
+          <li>X. Yang et al., "A 3D-Printed Fin Ray Effect Inspired Soft Robotic Gripper with Force Feedback," Micromachines, 2021.</li>
+          <li>X. Zhou et al., "Library On-Shelf Book Segmentation and Recognition Based on Deep Visual Features," Information Processing &amp; Management, 2022.</li>
+          <li>X. Lin, G. I. Fernandez, D. W. Hong, "Benchmark Results for Bookshelf Organization Problem as Mixed Integer Nonlinear Program…," arXiv:2208.13158, 2022.</li>
+          <li>X. Lin et al., "Evaluating Data-driven Performances of Mixed Integer Bilinear Formulations for Book Placement Planning," arXiv:2406.04616, 2024.</li>
+          <li>L. Yang, H.-T. Nguyen, D. Yu, C. Lv, D. Campolo, "Haptic Rapidly-Exploring Random Trees (HapticRRT)," arXiv:2506.00351, 2025.</li>
+          <li>K. Ren, G. Wang, A. S. Morgan, K. Hang, "Collision-inclusive Manipulation Planning for Occluded Object Grasping via Compliant Robot Motions," arXiv:2412.06983, 2024.</li>
+          <li>D. E. Whitney, "Quasi-Static Assembly of Compliantly Supported Rigid Parts," ASME J. Dyn. Sys., Meas., Control 104(1), 1982 (Remote Center of Compliance).</li>
+        </ol>
+      </div>
+    </details>
+
+    <h2 class="part">What building it taught me</h2>
+    <p class="part-sub">Lessons from the hardware itself — the parts a proposal doesn't capture.</p>
+
+    <details class="sec" id="torque">
+      <summary><span class="no">08</span> The torque-to-weight problem, discovered the hard way <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>I first wondered about this reading a paper — why are all the current humanoid robots doing lightweight activities instead of heavy work? It turns out it's genuinely difficult for a humanoid's arm to produce enough torque for heavy lifting without the arm itself becoming heavy. That's one reason I chose a specialized mechanism instead of two arms.</p>
+        <p>Then I hit the same problem at my own scale. The actuators have to sit at the back of the inserter, not the front — so they're spreading a tightly packed row at the end of a lever arm. I needed four large servos to get enough torque. Bigger actuators add weight, which demands more torque: the same loop that makes humanoid arms hard, and why so many humanoid demos are light-duty. Batteries make it worse — heavy, short-lasting power cells add weight that demands more actuation that demands more battery.</p>
+        <p>Improving a robot's intelligence is only part of the problem. For many manipulation tasks, what's missing is actuators that approach the effectiveness of human muscle — enough torque without too much weight. That's a research direction I want to pursue beyond this project.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="sensing">
+      <summary><span class="no">09</span> Measuring force from a bending plate <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>The spreading plates flex when supported from one end. So I'm trying to measure force deep between two books while my own instrument deforms — the measuring device is part of the system being measured. I've been through several types of force sensors trying to get a reading I trust.</p>
+        <p>This also changed how I think about the feasibility criterion. For rigid objects like books, I now suspect the practical stopping point isn't where the <em>books</em> get damaged (spreading against a book's surface rarely damages it) — it's where the force pattern changes and further spreading risks bending the tool excessively. If that holds up in the data, the tool's own deflection becomes the feasibility signal. That's a hypothesis to test, not a result.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="build-first">
+      <summary><span class="no">10</span> Hardware research means building before measuring <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>In my forecasting project, the data was already flowing — the pipeline collected it every five minutes whether I was ready or not. Here, I had to build the machine <em>and</em> the test bench before a single data point existed. Months of investment before any measurement. That cost structure changes how you plan: every design decision on the bench is also a bet about what will matter in the data you haven't seen yet.</p>
+        <p>It also sharpened how I read papers: what did they do, why that way, what limitations did they have, what's newly possible (e.g., because of AI), and why does their solution fit their situation but not mine? Example: Amazon's stow system achieves its accuracy with an industrial-grade heavyweight arm. That solution doesn't transfer to home manipulation — which is exactly the constraint this project lives under.</p>
+      </div>
+    </details>
+
+    <h2 class="part" id="journal">Journal</h2>
+    <p class="part-sub">Dated entries, newest first. Data analysis is next — results will land here before they land anywhere else.</p>
+    <div class="journal" id="journal-body"><p class="note">Loading journal…</p></div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <a href="index.html">← Home</a>
+      <a href="mailto:thomas.moody678@gmail.com">thomas.moody678@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+fetch('logs/research.md').then(r => r.ok ? r.text() : Promise.reject())
+  .then(t => { document.getElementById('journal-body').innerHTML = marked.parse(t); })
+  .catch(() => { document.getElementById('journal-body').innerHTML =
+    '<p class="note">Couldn\'t load the journal. <a href="logs/research.md">Open the raw file</a>.</p>'; });
+</script>
+
+</body>
+</html>

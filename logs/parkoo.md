@@ -1,6 +1,6 @@
 # Parkoo — Build & Research Log
 
-> **Why this exists:** it took my family about two years to save for a Universal Orlando trip — including money I made mowing lawns. We waited three hours for a ride that was a ten-minute walk-on that same night, and Express Passes would have cost another $1,233. The planning knowledge existed; it just wasn't equally available to everyone. So I built it into a free app: [parkoo.io](https://parkoo.io).
+> **Why this exists:** it took my family about two years to save for a Universal Orlando trip. We waited three hours for a ride that was a ten-minute walk-on that same night, and Express Passes would have cost another $1,233. The planning knowledge existed; it just wasn't equally available to everyone. So I built it into a free app: [parkoo.io](https://parkoo.io).
 
 ## November 2026
 

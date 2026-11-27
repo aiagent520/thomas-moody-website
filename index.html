@@ -1,405 +1,85 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thomas Moody — Work</title>
-<meta name="description" content="Thomas Moody — robotics, research, and software. FTC World Championship robotics, autonomous shelving research, and Parkoo, a theme-park trip optimizer in production.">
+<title>Thomas Moody — FTC, Robotics Research, Parkoo</title>
+<meta name="description" content="An open project journal: FTC robotics, research on autonomous shelving, and Parkoo — a free theme-park trip planner with a forecasting paper, open code, and an open dataset.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a1626;
-    --bg-2:#0f2138;
-    --panel:#13294a;
-    --ink:#e9f0fb;
-    --muted:#8aa6cc;
-    --faint:#5a6f93;
-    --line:rgba(120,170,230,.16);
-    --line-2:rgba(120,170,230,.30);
-    --accent:#34e0cf;
-    --grid:24px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;
-    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:var(--grid) var(--grid);}
-  a{color:inherit;text-decoration:none;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  .disp{font-family:'Bricolage Grotesque',sans-serif;}
-  .wrap{max-width:1280px;margin:0 auto;padding:0 34px;}
-  .mlabel{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
-
-  /* ===== TOP BAR ===== */
-  .topbar{position:sticky;top:0;z-index:60;background:rgba(10,22,38,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-  .topbar-in{display:flex;align-items:center;justify-content:space-between;height:62px;}
-  .id{display:flex;flex-direction:column;line-height:1.05;}
-  .id .nm{font-weight:700;font-size:17px;letter-spacing:-.01em;}
-  .id .role{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px;}
-  .topnav{display:flex;align-items:center;gap:26px;}
-  .topnav a{font-size:14px;color:var(--muted);transition:.18s;}
-  .topnav a:hover{color:var(--ink);}
-  .topnav .av-contact{border:1px solid var(--line-2);color:var(--ink);padding:7px 15px;border-radius:30px;font-size:13px;}
-  .topnav .av-contact:hover{background:var(--ink);color:var(--bg);}
-  @media(max-width:780px){.topnav a:not(.av-contact){display:none;}}
-
-  /* ===== INTRO LINE ===== */
-  .intro{padding:42px 0 26px;}
-  .intro h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(23px,3vw,37px);line-height:1.08;letter-spacing:-.02em;color:var(--ink);max-width:22ch;text-wrap:balance;}
-  .intro .by{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
-  .intro .by::before{content:"";width:30px;height:1px;background:var(--accent);display:inline-block;}
-
-  /* ===== GATEWAY (3 doors) ===== */
-  .gateway{display:flex;gap:6px;height:74vh;min-height:540px;margin:8px 0 4px;}
-  .door{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:6px;
-    transition:flex-grow .55s cubic-bezier(.22,.61,.18,1);display:block;background:var(--panel);--acc:var(--accent);}
-  .door::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--acc);z-index:4;
-    box-shadow:0 0 22px 1px var(--acc);opacity:.92;}
-  .gateway:hover .door{flex-grow:.82;}
-  .gateway .door:hover{flex-grow:1.85;}
-  .door .ph{position:absolute;inset:0;}
-  .door .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(1.18) contrast(1.03) brightness(.86);
-    transform:scale(1.03);transition:filter .5s,transform .9s cubic-bezier(.22,.61,.18,1);}
-  .door:hover .ph img{filter:saturate(1.28) contrast(1.04) brightness(1);transform:scale(1.0);}
-  .door .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,28,.5) 0%,rgba(7,16,28,0) 30%,rgba(7,16,28,.15) 52%,rgba(7,16,28,.9) 100%);}
-  .door .top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;}
-  .door .ix{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;color:var(--ink);}
-  .door .ix .ac{color:var(--acc);}
-  .door .kind{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,243,239,.7);
-    border:1px solid var(--line-2);padding:5px 9px;border-radius:20px;white-space:nowrap;}
-  .door .body{position:absolute;left:0;right:0;bottom:0;padding:24px 22px 26px;}
-  .door .ey{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:10px;font-weight:500;}
-  .door h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(23px,2.1vw,33px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance;}
-  .door .teaser{color:rgba(244,243,239,.82);font-size:15px;margin-top:12px;max-width:36ch;
-    opacity:0;max-height:0;transform:translateY(8px);overflow:hidden;transition:.45s ease;}
-  .door:hover .teaser{opacity:1;max-height:120px;transform:translateY(0);}
-  .door .go{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(8px);transition:.45s ease .05s;}
-  .door:hover .go{opacity:1;transform:translateY(0);}
-  .door .go .arr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#0a1626;font-size:13px;}
-  .door .chips{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap;}
-  .door .chip{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--ink);
-    background:rgba(7,16,28,.45);border:1px solid var(--line-2);padding:4px 9px;border-radius:20px;backdrop-filter:blur(4px);}
-  .door .chip:first-child{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 55%,transparent);}
-  @media(max-width:820px){
-    .gateway{flex-direction:column;height:auto;gap:10px;}
-    .door{flex:none;height:58vh;min-height:360px;}
-    .door .teaser,.door .go{opacity:1;max-height:none;transform:none;}
-    .gateway:hover .door,.gateway .door:hover{flex-grow:0;}
-    .door .ph img{filter:grayscale(.25) brightness(.66);}
-  }
-
-  /* ===== CASE SECTIONS ===== */
-  .case{padding:88px 0;border-top:1px solid var(--line);scroll-margin-top:70px;--acc:var(--accent);}
-  .case-head{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
-  .case-head .ix{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc);}
-  .case-head .rule{flex:1;height:1px;background:var(--line);}
-  .case h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5.2vw,64px);line-height:1;letter-spacing:-.025em;max-width:18ch;text-wrap:balance;}
-  .case .lead{color:var(--muted);font-size:19px;margin-top:18px;max-width:60ch;}
-  .case .lead b{color:var(--ink);font-weight:600;}
-
-  .metrics{display:flex;gap:30px;flex-wrap:wrap;margin-top:26px;}
-  .metric .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:34px;letter-spacing:-.02em;}
-  .metric .n .ac{color:var(--acc);}
-  .metric .l{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
-
-  .case-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;margin-top:46px;align-items:start;}
-  @media(max-width:860px){.case-grid{grid-template-columns:1fr;gap:32px;}}
-
-  .outline{border-top:1px solid var(--line);}
-  .row{display:grid;grid-template-columns:30px 150px 1fr;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);transition:.2s;}
-  .row:hover{background:rgba(244,243,239,.02);}
-  .row .rx{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);}
-  .row .rk{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);}
-  .row .rv{color:var(--ink);font-size:16px;}
-  .row .rv .stub{color:var(--muted);}
-  @media(max-width:520px){.row{grid-template-columns:24px 1fr;}.row .rk{grid-column:2;}.row .rv{grid-column:2;}}
-
-  .case-media{display:grid;gap:14px;}
-  .shot{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);}
-  .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.02);transition:.4s;}
-  .shot:hover img{filter:saturate(1.25);transform:scale(1.02);}
-  .shot .cap{position:absolute;left:0;bottom:0;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.04em;
-    color:var(--muted);background:rgba(10,22,38,.85);padding:6px 11px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-top-right-radius:6px;}
-
-  .deeplink{display:inline-flex;align-items:center;gap:11px;margin-top:30px;font-size:15px;font-weight:600;color:var(--ink);
-    border-bottom:2px solid var(--acc);padding-bottom:4px;transition:.2s;}
-  .deeplink:hover{gap:16px;}
-  .deeplink .arr{color:var(--acc);}
-
-  /* ===== CURRENT STRIP ===== */
-  .current{border-top:1px solid var(--line);padding:30px 0;}
-  .current-in{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between;}
-  .current .left{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
-  .live{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
-  .live .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(52,224,207,.5);}50%{opacity:.7;box-shadow:0 0 0 6px rgba(52,224,207,0);}}
-  .current h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;}
-  .current p{color:var(--muted);font-size:15px;max-width:48ch;}
-  .current a.j{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);
-    border:1px solid var(--line-2);padding:10px 16px;border-radius:30px;transition:.2s;white-space:nowrap;}
-  .current a.j:hover{background:var(--ink);color:var(--bg);}
-
-  /* ===== ABOUT ===== */
-  .about{border-top:1px solid var(--line);padding:64px 0;}
-  .about-in{display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start;max-width:920px;}
-  @media(max-width:560px){.about-in{grid-template-columns:1fr;}}
-  .about .pf{width:96px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--line);}
-  .about .pf img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1);}
-  .about .mlabel{margin-bottom:12px;}
-  .about p{font-size:18px;color:var(--ink);max-width:62ch;}
-  .about p .stub{color:var(--muted);}
-  .about .facts{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
-  .about .facts b{color:var(--ink);font-weight:500;}
-  .about .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
-  .about .tags span{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 11px;}
-
-  /* ===== RESOURCES + FAMILY ===== */
-  .strip{border-top:1px solid var(--line);padding:64px 0;}
-  .strip-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;}
-  .strip-head h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.01em;}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:54px;}
-  @media(max-width:820px){.two{grid-template-columns:1fr;gap:34px;}}
-  .two h4{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
-  .list .li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);}
-  .list .li:first-child{border-top:1px solid var(--line);}
-  .list .t{font-size:16px;}
-  .list .d{font-size:13px;color:var(--muted);}
-  .list .a{font-family:'JetBrains Mono',monospace;color:var(--faint);font-size:13px;}
-  .list .li:hover .a{color:var(--accent);}
-
-  /* ===== CONTACT ===== */
-  .contact{border-top:1px solid var(--line);padding:84px 0 30px;}
-  .contact h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,6vw,72px);line-height:.98;letter-spacing:-.025em;max-width:14ch;}
-  .contact h2 .ac{color:var(--accent);}
-  .contact .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;}
-  .contact .links a{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:30px;padding:11px 18px;font-size:14px;transition:.2s;}
-  .contact .links a:hover{background:var(--ink);color:var(--bg);}
-  .contact .links a .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
-  .contact .links a:hover .k{color:var(--bg);}
-
-  footer{border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
-    font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--faint);}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap topbar-in">
-    <a class="id" href="#top">
+<header class="banner">
+  <div class="wrap-wide">
+    <nav class="banner-nav">
       <span class="nm">Thomas Moody</span>
-      <span class="role">Builder · Robotics &amp; Software</span>
-    </a>
-    <nav class="topnav">
-      <a href="#ftc">FTC</a>
-      <a href="#research">Research</a>
-      <a href="#optimizer">Parkoo</a>
-      <a href="#about">About</a>
-      <a href="#resources">Resources</a>
-      <a href="#contact" class="av-contact">Contact</a>
+      <span class="links">
+        <a href="ftc.html">FTC</a>
+        <a href="research.html">Robotics Research</a>
+        <a href="parkoo.html">Parkoo</a>
+        <a href="mailto:thomas.moody678@gmail.com">Contact</a>
+      </span>
     </nav>
+    <div class="banner-head">
+      <div class="kicker">Open project journal</div>
+      <h1>I build robots and software, and I write down what actually happened.</h1>
+      <p class="sub">I'm a high-school junior in Portland, Oregon. This site is not a highlight reel — it's the working notes from three ongoing projects: what I tried, what failed, what the data said, and what I'd tell someone doing the same thing. If any of it saves you a dead end, it did its job.</p>
+    </div>
   </div>
-</div>
+</header>
 
-<a id="top"></a>
-<main class="wrap">
-
-  <div class="intro">
-    <h1>“What I cannot create, I do not understand.”</h1>
-    <span class="by mono">Richard Feynman</span>
+<main>
+  <div class="wrap-wide">
+    <div class="cards">
+      <a class="card" href="ftc.html" style="--card-acc:#0e8d84;">
+        <div class="k">Competition robotics</div>
+        <h3>FTC</h3>
+        <p>Design notes from three teams: intentional CAD and why "constraint soup" fails, a shooter tuned by regression, the mechanism I built and then argued against using, pit repairs at Worlds, and a student-run team with no coach.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="research.html" style="--card-acc:#b06a10;">
+        <div class="k">Independent research</div>
+        <h3>Robotics Research</h3>
+        <p>Autonomous shelving: one end effector that opens a gap between tightly packed books and inserts a new one — and a force model that decides, before pushing, whether the insertion is possible. Full proposal posted, section by section.</p>
+        <span class="go">Read →</span>
+      </a>
+      <a class="card" href="parkoo.html" style="--card-acc:#c43f63;">
+        <div class="k">Software &amp; data science</div>
+        <h3>Parkoo</h3>
+        <p>A free theme-park trip planner at parkoo.io, and the forecasting research behind it — including the production model that lost to a naive baseline, the paper that came out of investigating why, open code, and a 4.7M-reading dataset.</p>
+        <span class="go">Read →</span>
+      </a>
+    </div>
   </div>
 
-  <!-- ===== GATEWAY ===== -->
-  <section class="gateway" aria-label="Featured work">
+  <div class="wrap">
+    <h2 class="part">Why a journal</h2>
+    <p>Most project write-ups show the final version and skip the part that would actually help you: the wrong first design, the experiment that contradicted the plan, the bug that inflated the accuracy numbers. Those are the parts I needed when I was starting, so those are the parts I post. Each project page has an introduction, the material broken into short sections you can open as needed, and a dated journal that grows as the work does.</p>
 
-    <a class="door" href="#ftc" style="--acc:#34e0cf;">
-      <div class="ph"><img src="https://picsum.photos/seed/tm-ftc/900/1200" alt=""></div>
-      <div class="scrim"></div>
-      <div class="top"><span class="ix mono"><span class="ac">01</span> / 03</span><span class="kind">Competition Robotics</span></div>
-      <div class="body">
-        <div class="ey">FIRST Tech Challenge</div>
-        <h2>From a sketch to the Worlds floor</h2>
-        <p class="teaser">Lead design engineer on a World Championship division semifinalist, co-founder of a student-run team now ranked No. 1 in Oregon — and every failure that taught me something along the way.</p>
-        <div class="chips"><span class="chip">FTC Worlds</span><span class="chip">4 awards</span><span class="chip">CAD · Java</span></div>
-        <span class="go">Open the build <span class="arr">→</span></span>
-      </div>
-    </a>
-
-    <a class="door" href="#research" style="--acc:#ffb44d;">
-      <div class="ph"><img src="https://picsum.photos/seed/tm-research/900/1200" alt=""></div>
-      <div class="scrim"></div>
-      <div class="top"><span class="ix mono"><span class="ac">02</span> / 03</span><span class="kind">Independent Research</span></div>
-      <div class="body">
-        <div class="ey">Robotics Research</div>
-        <h2>The robot on my bench right now</h2>
-        <p class="teaser">A robot that makes room on a full bookshelf — opens a gap between tightly packed books and slides a new one in. Designed end to end and documented as I go.</p>
-        <div class="chips"><span class="chip">Solo build</span><span class="chip">Force-controlled</span><span class="chip">In progress</span></div>
-        <span class="go">See the research <span class="arr">→</span></span>
-      </div>
-    </a>
-
-    <a class="door" href="#optimizer" style="--acc:#ff6a8b;">
-      <div class="ph"><img src="https://picsum.photos/seed/tm-park/900/1200" alt=""></div>
-      <div class="scrim"></div>
-      <div class="top"><span class="ix mono"><span class="ac">03</span> / 03</span><span class="kind">Software · In Production</span></div>
-      <div class="body">
-        <div class="ey">Parkoo — Theme Park Optimizer</div>
-        <h2>Plan the perfect park day</h2>
-        <p class="teaser">A free trip planner for theme parks, shipped to real users. Wait-time forecasting, trip-cost optimization, 47 million data points — and a research paper that came out of it.</p>
-        <div class="chips"><span class="chip">Live · parkoo.io</span><span class="chip">800+ users</span><span class="chip">ML · Optimization</span></div>
-        <span class="go">How I shipped it <span class="arr">→</span></span>
-      </div>
-    </a>
-
-  </section>
+    <h2 class="part">Open materials</h2>
+    <div class="resources">
+      <a href="assets/paper/forecasting-theme-park-wait-times.pdf">Forecasting paper (PDF)</a>
+      <a href="https://github.com/aiagent520/Forecasting-Theme-Park" target="_blank" rel="noopener">Paper code on GitHub</a>
+      <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time" target="_blank" rel="noopener">Dataset on Hugging Face</a>
+      <a href="research.html#proposal">Shelving research proposal</a>
+      <a href="https://parkoo.io" target="_blank" rel="noopener">parkoo.io</a>
+    </div>
+  </div>
 </main>
 
-<!-- ===== CASE: FTC ===== -->
-<section class="case" id="ftc" style="--acc:#34e0cf;"><div class="wrap">
-  <div class="case-head"><span class="ix mono">01</span><span class="mlabel">Competition Robotics — FIRST Tech Challenge</span><span class="rule"></span></div>
-  <h2>From a sketch to the Worlds floor.</h2>
-  <p class="lead"><b>Last season I was lead design engineer and pit crew lead on Team 12599 Overcharged — World Championship Division Semifinalist.</b> This season, three of us started Team 36596 Horizon, a fully student-run team with no adult coach, currently No. 1 in Oregon and No. 3 worldwide. I also mentor Team 7100 at my school, so a first season in robotics doesn't have to mean standing around doing nothing — like mine did.</p>
-  <div class="metrics">
-    <div class="metric"><div class="n"><span class="ac">4</span>×</div><div class="l">Awards / advancements</div></div>
-    <div class="metric"><div class="n">401</div><div class="l">Points, full-rules practice match</div></div>
-    <div class="metric"><div class="n">Worlds</div><div class="l">Division Semifinalist</div></div>
-  </div>
-  <div class="case-grid">
-    <div class="outline">
-      <div class="row"><span class="rx mono">a</span><span class="rk">What I built</span><span class="rv">Shooter and transfer systems, end to end. A counter-roller shooter took our far-zone accuracy from 60% to 85%. This season on Horizon: a dual-intake architecture and a locking "flower" intake that raised intake success from about 50% to 100% under repeated collisions.</span></div>
-      <div class="row"><span class="rx mono">b</span><span class="rk">How I designed it</span><span class="rv">Every constraint in CAD has to connect to the real world — roller gap equals ball diameter minus compression, never a random number. I swept compression while holding shooter speed constant and used quadratic regression to find the setting with the lowest shot variation. We used that value all season.</span></div>
-      <div class="row"><span class="rx mono">c</span><span class="rk">Strategy</span><span class="rv">The most creative mechanism I built — a turntable "spindexer" that sorted balls by color — is one I argued against using. It sorted perfectly, but it slowed our cycles and our alliance partner. How well a mechanism performs its own task is not a good measure of how much it improves the robot.</span></div>
-      <div class="row"><span class="rx mono">d</span><span class="rk">Worlds prep</span><span class="rv">A three-stage testing process: optimize each component alone, test mechanisms for accuracy and reliability, then full-robot trials swapping one mechanism at a time under real driving. The turntable jammed in 4 of 20 runs; the straight transfer, 0 of 20. We took the straight transfer.</span></div>
-      <div class="row"><span class="rx mono">e</span><span class="rk">Troubleshooting</span><span class="rv">As pit crew lead at Worlds: a collision broke the chain — repaired it and added a bumper. Repeated disconnections — traced to a loose DC connector and secured it. A broken intake front — redesigned the geometry instead of reprinting the same weak part. We recovered from a five-match losing streak to reach the Division Semifinals.</span></div>
-    </div>
-    <div class="case-media">
-      <div class="shot" style="aspect-ratio:4/3;"><img src="https://picsum.photos/seed/tm-ftc-a/800/600" alt=""><span class="cap mono">robot_v3.jpg — replace with real photo</span></div>
-      <div class="shot" style="aspect-ratio:16/9;"><img src="https://picsum.photos/seed/tm-ftc-b/800/450" alt=""><span class="cap mono">competition_pit.jpg — replace with real photo</span></div>
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <a href="mailto:thomas.moody678@gmail.com">thomas.moody678@gmail.com</a>
+      <a href="https://www.youtube.com/watch?v=R7aMMV7TSXI" target="_blank" rel="noopener">FTC robot video</a>
+      <a href="https://www.youtube.com/watch?v=sWHZ3sNZmp8" target="_blank" rel="noopener">Parkoo demo video</a>
+      <span>Portland, OR</span>
     </div>
   </div>
-  <a class="deeplink" href="journal.html?log=ftc">Follow the season log <span class="arr mono">→</span></a>
-</div></section>
-
-<!-- ===== CASE: RESEARCH ===== -->
-<section class="case" id="research" style="--acc:#ffb44d;"><div class="wrap">
-  <div class="case-head"><span class="ix mono">02</span><span class="mlabel">Robotics Research — Independent Build</span><span class="rule"></span></div>
-  <h2>The robot on my bench right now.</h2>
-  <p class="lead"><b>An autonomous shelving robot: it opens a gap between tightly packed books and inserts a new one.</b> Two gaps of the same size can need very different forces depending on friction and how tightly the row is packed — so I'm building an empirical force model of gap creation, so a robot can decide <i>before</i> it pushes whether an insertion is even possible.</p>
-  <div class="metrics">
-    <div class="metric"><div class="n"><span class="ac">1</span>mm</div><div class="l">Compliant lead-in tip</div></div>
-    <div class="metric"><div class="n">3</div><div class="l">Stages: open · evaluate · insert</div></div>
-    <div class="metric"><div class="n">Open</div><div class="l">Build log status</div></div>
-  </div>
-  <div class="case-grid">
-    <div class="outline">
-      <div class="row"><span class="rx mono">a</span><span class="rk">The idea</span><span class="rv">A warehouse can throw a heavy industrial arm at this problem; a home can't. Some approaches ram the object itself into the row and risk damage; others need two arms and the space for both. I'm testing a single integrated mechanism that creates the space and does the insertion.</span></div>
-      <div class="row"><span class="rx mono">b</span><span class="rk">Architecture</span><span class="rv">A thin compliant tip finds the seam between two books, spreading plates behind it open the gap — driven by four large servos, mounted on a repurposed FTC drivetrain. The test bench measures force-displacement curves, with weights to vary preload and interchangeable surfaces to vary friction.</span></div>
-      <div class="row"><span class="rx mono">c</span><span class="rk">What I'm learning</span><span class="rv">Torque-to-weight is the whole game: bigger actuators add weight, which demands more torque, which demands bigger actuators. Also: measuring force deep between two books while your own plate is bending is its own research problem. First force-vs-gap data collected November 2026 — analysis is next.</span></div>
-    </div>
-    <div class="case-media">
-      <div class="shot" style="aspect-ratio:5/4;"><img src="https://picsum.photos/seed/tm-res-a/800/640" alt=""><span class="cap mono">bench_build.jpg — replace with real photo</span></div>
-      <div class="shot" style="aspect-ratio:16/9;"><img src="https://picsum.photos/seed/tm-res-b/800/450" alt=""><span class="cap mono">end_effector.jpg — replace with real photo</span></div>
-    </div>
-  </div>
-  <a class="deeplink" href="journal.html?log=research">Follow the research log <span class="arr mono">→</span></a>
-</div></section>
-
-<!-- ===== CASE: PARKOO ===== -->
-<section class="case" id="optimizer" style="--acc:#ff6a8b;"><div class="wrap">
-  <div class="case-head"><span class="ix mono">03</span><span class="mlabel">Parkoo — Software · In Production</span><span class="rule"></span></div>
-  <h2>Plan the perfect park day.</h2>
-  <p class="lead"><b>It took my family two years to save for one Universal Orlando trip — then we stood three hours in a line that was a ten-minute walk-on that night.</b> <a href="https://parkoo.io" style="border-bottom:1px solid var(--acc);">Parkoo</a> is the free planner I built so other families don't have to learn that the hard way: wait-time forecasts, a crowd calendar, a trip-cost optimizer and a day planner.</p>
-  <div class="metrics">
-    <div class="metric"><div class="n"><span class="ac">800</span>+</div><div class="l">Users in production</div></div>
-    <div class="metric"><div class="n">47<span class="ac">M</span></div><div class="l">Wait-time samples</div></div>
-    <div class="metric"><div class="n">$142</div><div class="l">Avg. saved per trip</div></div>
-  </div>
-  <div class="case-grid">
-    <div class="outline">
-      <div class="row"><span class="rx mono">a</span><span class="rk">What it does</span><span class="rv">Forecasts the wait for every ride — over 85% land within 10 minutes of the actual wait. The trip optimizer evaluates 440+ configurations (hotel tier, tickets, Express Pass strategy) and returns the Pareto-best plans with itemized costs. Plans save families an average of $142 per trip and 2.3 hours of line time per day.</span></div>
-      <div class="row"><span class="rx mono">b</span><span class="rk">Architecture</span><span class="rv">Next.js/React web app and a React Native iOS app, backed by a Python ML pipeline and PostgreSQL. A server polls park APIs every five minutes; a three-layer forecast (XGBoost daily baseline → hourly curve → live correction) catches ride breakdowns and surprise crowds in real time.</span></div>
-      <div class="row"><span class="rx mono">c</span><span class="rk">To production</span><span class="rv">Launched July 2026; 500+ users within two months, no advertising. Then I interviewed about ten users and learned the app looked intimidating. I hid the expert options, made the landing page work like booking a flight, and added ready-made plans. Users roughly doubled.</span></div>
-      <div class="row"><span class="rx mono">d</span><span class="rk">Hardest problem</span><span class="rv">The historical data was biased — 2.2–2.6× higher than freshly collected five-minute data — and simply feeding it to the models made forecasts <i>worse</i> than a seasonal naive baseline. Plus a subtle leakage bug: training on actual weather when you only have forecast weather at prediction time.</span></div>
-      <div class="row"><span class="rx mono">e</span><span class="rk">From app to paper</span><span class="rv">Figuring out <i>why</i> my model lost to a naive baseline grew into seven controlled research questions and a paper — "Forecasting Theme Park Wait Times under Heterogeneous Data Availability" — under review at the International Journal of Forecasting. The <a href="https://github.com/aiagent520/Forecasting-Theme-Park" style="border-bottom:1px solid var(--acc);">code</a> and the <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time" style="border-bottom:1px solid var(--acc);">4.7M-reading benchmark dataset</a> are open. Parkoo now runs the winning configuration.</span></div>
-    </div>
-    <div class="case-media">
-      <div class="shot" style="aspect-ratio:4/3;"><img src="https://picsum.photos/seed/tm-opt-a/800/600" alt=""><span class="cap mono">app_screen_01.png — replace with real screenshot</span></div>
-      <div class="shot" style="aspect-ratio:16/9;"><img src="https://picsum.photos/seed/tm-opt-b/800/450" alt=""><span class="cap mono">forecast_layers.png — replace with real diagram</span></div>
-    </div>
-  </div>
-  <a class="deeplink" href="journal.html?log=parkoo">Read the build &amp; research log <span class="arr mono">→</span></a>
-</div></section>
-
-<!-- ===== CURRENT ===== -->
-<section class="current" id="current"><div class="wrap current-in">
-  <div class="left">
-    <span class="live"><span class="pulse"></span>Currently building</span>
-    <div>
-      <h3>FTC 36596 Horizon — 2026–27 season</h3>
-      <p>A student-run team with no adult coach, documented as the season happens. No. 1 OPR in Oregon as of November; 401 points in a full-rules practice match with Team RevAmped.</p>
-    </div>
-  </div>
-  <a class="j" href="journal.html?log=ftc">Season journal →</a>
-</div></section>
-
-<!-- ===== ABOUT ===== -->
-<section class="about" id="about"><div class="wrap about-in">
-  <div class="pf"><img src="https://picsum.photos/seed/tm-face/200/200" alt=""></div>
-  <div>
-    <div class="mlabel">About</div>
-    <p>I'm Thomas — I build robots and ship software, and I learn the most when I'm making something that doesn't work yet. The tasks I most want robots to take over are the everyday ones: putting away laundry, washing dishes, putting things back where they belong. Everything on this site is a step toward that.</p>
-    <div class="facts">
-      <span><b>Lincoln High School</b> · Junior, ’28</span>
-      <span><b>Based in</b> Portland, Oregon</span>
-      <span><b>Focus</b> Robotics · Mechanical Engineering · ML</span>
-    </div>
-    <div class="tags"><span>Onshape CAD</span><span>Java</span><span>Python</span><span>Machine learning</span><span>Force-controlled manipulation</span><span>Optimization</span><span>3D printing</span></div>
-  </div>
-</div></section>
-
-<!-- ===== RESOURCES & CLASSES ===== -->
-<section class="strip" id="resources"><div class="wrap">
-  <div class="strip-head"><span class="ix mono" style="color:var(--accent);font-size:13px;">+</span><h3>Resources &amp; Classes</h3></div>
-  <div class="two">
-    <div>
-      <h4>Resources I lean on</h4>
-      <div class="list">
-        <div class="li"><div><div class="t">The M forecasting competitions (M4–M6)</div><div class="d">when my own ideas plateaued, I read what the best forecasters publish — and built from there</div></div><a class="a" href="https://en.wikipedia.org/wiki/Makridakis_Competitions">↗</a></div>
-        <div class="li"><div><div class="t">Onshape</div><div class="d">where all my robots start — I published a "Hole Resize" FeatureScript that turns a minute of CAD cleanup into five seconds</div></div><a class="a" href="https://www.onshape.com">↗</a></div>
-        <div class="li"><div><div class="t">arXiv — robotics &amp; forecasting papers</div><div class="d">how I learned that the frontier is readable, even in high school</div></div><a class="a" href="https://arxiv.org">↗</a></div>
-        <div class="li"><div><div class="t">Theme park wait-time APIs</div><div class="d">the raw material behind 47 million samples, polled every five minutes</div></div><div class="a">↗</div></div>
-      </div>
-    </div>
-    <div>
-      <h4>Classes that mattered</h4>
-      <div class="list">
-        <div class="li"><div><div class="t">IB HL Physics</div><div class="d">how to design an experiment to find an optimal value — it's how I tuned our shooter</div></div><div class="a">+</div></div>
-        <div class="li"><div><div class="t">IB HL Mathematics: Analysis &amp; Approaches</div><div class="d">regression and modeling I actually use — a year ahead of schedule</div></div><div class="a">+</div></div>
-        <div class="li"><div><div class="t">AP Computer Science A</div><div class="d">the Java under every FTC robot I've programmed</div></div><div class="a">+</div></div>
-        <div class="li"><div><div class="t">Electronic Engineering — Johns Hopkins CTY</div><div class="d">what's actually happening between the battery and the servo</div></div><div class="a">+</div></div>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<!-- ===== CONTACT ===== -->
-<section class="contact" id="contact"><div class="wrap">
-  <div class="mlabel" style="margin-bottom:16px;">Get in touch</div>
-  <h2>Building something <span class="ac">hard?</span> Let's talk.</h2>
-  <div class="links">
-    <a href="mailto:thomas.moody678@gmail.com"><span class="k">Email</span> thomas.moody678@gmail.com</a>
-    <a href="https://parkoo.io"><span class="k">Parkoo</span> parkoo.io</a>
-    <a href="https://github.com/aiagent520/Forecasting-Theme-Park"><span class="k">GitHub</span> forecasting paper</a>
-    <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time"><span class="k">Dataset</span> Hugging Face</a>
-    <a href="https://www.youtube.com/watch?v=R7aMMV7TSXI"><span class="k">YouTube</span> FTC robot</a>
-    <a href="https://www.youtube.com/watch?v=sWHZ3sNZmp8"><span class="k">YouTube</span> Parkoo demo</a>
-  </div>
-</div></section>
-
-<footer class="wrap">
-  <div>© 2026 Thomas Moody</div>
-  <div>“What I cannot create, I do not understand.” — R. Feynman</div>
 </footer>
 
-</body></html>
+</body>
+</html>
