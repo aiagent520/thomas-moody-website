@@ -321,7 +321,7 @@
       <div class="row"><span class="rx mono">b</span><span class="rk">Architecture</span><span class="rv">Next.js/React web app and a React Native iOS app, backed by a Python ML pipeline and PostgreSQL. A server polls park APIs every five minutes; a three-layer forecast (XGBoost daily baseline → hourly curve → live correction) catches ride breakdowns and surprise crowds in real time.</span></div>
       <div class="row"><span class="rx mono">c</span><span class="rk">To production</span><span class="rv">Launched July 2026; 500+ users within two months, no advertising. Then I interviewed about ten users and learned the app looked intimidating. I hid the expert options, made the landing page work like booking a flight, and added ready-made plans. Users roughly doubled.</span></div>
       <div class="row"><span class="rx mono">d</span><span class="rk">Hardest problem</span><span class="rv">The historical data was biased — 2.2–2.6× higher than freshly collected five-minute data — and simply feeding it to the models made forecasts <i>worse</i> than a seasonal naive baseline. Plus a subtle leakage bug: training on actual weather when you only have forecast weather at prediction time.</span></div>
-      <div class="row"><span class="rx mono">e</span><span class="rk">From app to paper</span><span class="rv">Figuring out <i>why</i> my model lost to a naive baseline grew into seven controlled research questions and a paper — "Forecasting Theme Park Wait Times under Heterogeneous Data Availability" — posted on arXiv and under review at the International Journal of Forecasting. Parkoo now runs the winning configuration.</span></div>
+      <div class="row"><span class="rx mono">e</span><span class="rk">From app to paper</span><span class="rv">Figuring out <i>why</i> my model lost to a naive baseline grew into seven controlled research questions and a paper — "Forecasting Theme Park Wait Times under Heterogeneous Data Availability" — under review at the International Journal of Forecasting. The <a href="https://github.com/aiagent520/Forecasting-Theme-Park" style="border-bottom:1px solid var(--acc);">code</a> and the <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time" style="border-bottom:1px solid var(--acc);">4.7M-reading benchmark dataset</a> are open. Parkoo now runs the winning configuration.</span></div>
     </div>
     <div class="case-media">
       <div class="shot" style="aspect-ratio:4/3;"><img src="https://picsum.photos/seed/tm-opt-a/800/600" alt=""><span class="cap mono">app_screen_01.png — replace with real screenshot</span></div>
@@ -390,6 +390,8 @@
   <div class="links">
     <a href="mailto:thomas.moody678@gmail.com"><span class="k">Email</span> thomas.moody678@gmail.com</a>
     <a href="https://parkoo.io"><span class="k">Parkoo</span> parkoo.io</a>
+    <a href="https://github.com/aiagent520/Forecasting-Theme-Park"><span class="k">GitHub</span> forecasting paper</a>
+    <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time"><span class="k">Dataset</span> Hugging Face</a>
     <a href="https://www.youtube.com/watch?v=R7aMMV7TSXI"><span class="k">YouTube</span> FTC robot</a>
     <a href="https://www.youtube.com/watch?v=sWHZ3sNZmp8"><span class="k">YouTube</span> Parkoo demo</a>
   </div>

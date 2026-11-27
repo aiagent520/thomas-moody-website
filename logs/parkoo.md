@@ -12,7 +12,7 @@ Parkoo now runs the **best-performing forecasting configuration from my paper**.
 
 ### Paper submitted
 
-Submitted *"Forecasting Theme Park Wait Times under Heterogeneous Data Availability"* to the **International Journal of Forecasting** (posted on arXiv). Also submitted Parkoo to the **2026 Congressional App Challenge** (OR-01).
+Submitted *"Forecasting Theme Park Wait Times under Heterogeneous Data Availability"* to the **International Journal of Forecasting**. Also submitted Parkoo to the **2026 Congressional App Challenge** (OR-01).
 
 What the paper found, briefly:
 
@@ -22,7 +22,10 @@ What the paper found, briefly:
 4. Best model class depends on the horizon: neural/foundation models for one-hour nowcasts, gradient-boosted trees for multi-day forecasts, zero-shot Chronos-Bolt for cold starts (within 0.03 MASE of full-context accuracy with two weeks of data).
 5. Daily history didn't improve hourly forecasts within a one-week horizon, except possibly around major holidays.
 
-Evaluation followed the M-competitions playbook: rolling-origin backtesting, MASE by horizon bucket, Diebold–Mariano tests, 80 ride-level series × 20 origins, horizons to 112 days. The 4.7-million-reading benchmark dataset, saved forecasts and evaluation code are released on GitHub and Hugging Face.
+Evaluation followed the M-competitions playbook: rolling-origin backtesting, MASE by horizon bucket, Diebold–Mariano tests, 80 ride-level series × 20 origins, horizons to 112 days. Everything is open:
+
+- **Code & saved forecasts:** [github.com/aiagent520/Forecasting-Theme-Park](https://github.com/aiagent520/Forecasting-Theme-Park)
+- **4.7M-reading benchmark dataset:** [huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time](https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time)
 
 ## Fall 2026
 
