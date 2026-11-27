@@ -63,16 +63,17 @@
     transform:scale(1.03);transition:filter .5s,transform .9s cubic-bezier(.22,.61,.18,1);}
   .door:hover .ph img{filter:saturate(1.28) contrast(1.04) brightness(1);transform:scale(1.0);}
   .door .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,28,.5) 0%,rgba(7,16,28,0) 30%,rgba(7,16,28,.15) 52%,rgba(7,16,28,.9) 100%);}
-  .door .body{position:absolute;left:0;right:0;bottom:0;padding:24px 22px 26px;}
+  .door .body{position:absolute;left:0;right:0;bottom:0;padding:24px 22px 15px;}
   .door .when{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--acc);filter:brightness(1.5);margin-top:13px;white-space:nowrap;}
   .door h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(20px,1.8vw,29px);line-height:1.02;letter-spacing:-.02em;white-space:nowrap;}
   .door .teaser{color:rgba(244,243,239,.82);font-size:15px;margin-top:12px;max-width:36ch;
     opacity:0;max-height:0;transform:translateY(8px);overflow:hidden;transition:.45s ease;}
   .door:hover .teaser{opacity:1;max-height:120px;transform:translateY(0);}
-  .door .go{display:inline-flex;align-items:center;gap:9px;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:0;transform:translateY(8px);transition:.45s ease .05s;}
-  .door:hover .go{opacity:1;transform:translateY(0);}
+  .door .go{display:inline-flex;align-items:center;gap:9px;margin-top:0;font-family:'JetBrains Mono',monospace;font-size:12px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:0;max-height:0;overflow:hidden;
+    transform:translateY(8px);transition:.45s ease .05s;}
+  .door:hover .go{opacity:1;max-height:40px;margin-top:14px;transform:translateY(0);}
   .door .go .arr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#0a1626;font-size:13px;}
   .door .chips{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap;height:28px;overflow:hidden;align-content:flex-start;}
   .door .chip{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--ink);
@@ -82,6 +83,7 @@
     .gateway{flex-direction:column;height:auto;gap:10px;}
     .door{flex:none;height:58vh;min-height:360px;}
     .door .teaser,.door .go{opacity:1;max-height:none;transform:none;}
+    .door .go{margin-top:14px;}
     .door .chips{height:auto;}
     .gateway:hover .door,.gateway .door:hover{flex-grow:0;}
     .door .ph img{filter:grayscale(.25) brightness(.66);}
