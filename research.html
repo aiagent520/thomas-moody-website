@@ -34,7 +34,27 @@
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap layout">
+
+    <nav class="toc" aria-label="On this page">
+      <div class="toc-t">On this page</div>
+      <a class="grp" href="#proposal">The proposal</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#motivation">Background &amp; motivation</a>
+      <a href="#architectures">Two architectures</a>
+      <a href="#related">Related work</a>
+      <a href="#contributions">Contributions</a>
+      <a href="#variables">The variables</a>
+      <a href="#metrics">What gets measured</a>
+      <a href="#references">References</a>
+      <a class="grp" href="#lessons">What building it taught me</a>
+      <a href="#torque">The torque-to-weight problem</a>
+      <a href="#sensing">Force from a bending plate</a>
+      <a href="#build-first">Build before measuring</a>
+      <a class="grp" href="#journal">Journal</a>
+    </nav>
+
+    <div class="content">
 
     <p class="lede">The observation driving the whole project: two gaps of the same size can require very different forces to open, depending on friction and how tightly the row is packed. Geometry alone can't tell a robot whether continuing is feasible — force measured during the initial spread might. So instead of assuming the contact physics, I'm measuring it: how spreading force scales with compression preload, friction, object count, and object compliance.</p>
     <p class="note"><strong>Status (November 2026):</strong> benchtop apparatus built; first round of force-versus-gap data collected while varying preload (with weights) and friction (with interchangeable cover surfaces); not yet analyzed. Everything below the abstract is a research <em>plan</em> — the force curve and feasibility boundary are hypotheses and objectives, not findings.</p>
@@ -163,7 +183,7 @@
       </div>
     </details>
 
-    <h2 class="part">What building it taught me</h2>
+    <h2 class="part" id="lessons">What building it taught me</h2>
     <p class="part-sub">Lessons from the hardware itself — the parts a proposal doesn't capture.</p>
 
     <details class="sec" id="torque">
@@ -195,6 +215,7 @@
     <p class="part-sub">Dated entries, newest first. Data analysis is next — results will land here before they land anywhere else.</p>
     <div class="journal" id="journal-body"><p class="note">Loading journal…</p></div>
 
+    </div>
   </div>
 </main>
 
@@ -207,6 +228,7 @@
   </div>
 </footer>
 
+<script src="toc.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
 fetch('logs/research.md').then(r => r.ok ? r.text() : Promise.reject())

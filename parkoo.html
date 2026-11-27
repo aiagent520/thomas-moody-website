@@ -34,7 +34,28 @@
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap layout">
+
+    <nav class="toc" aria-label="On this page">
+      <div class="toc-t">On this page</div>
+      <a class="grp" href="#app">The app</a>
+      <a href="#what-it-does">What Parkoo does</a>
+      <a href="#data">Getting the data</a>
+      <a href="#model">The model that embarrassed me</a>
+      <a href="#new-park">The new park problem</a>
+      <a href="#optimization">Optimization at scale</a>
+      <a href="#relaunch">The relaunch</a>
+      <a class="grp" href="#paper">The paper</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#setup">Three regimes, six questions</a>
+      <a href="#findings">Findings</a>
+      <a href="#recipe">Advice for teams like ours</a>
+      <a href="#limitations">Limitations</a>
+      <a href="#repro">Reproducibility</a>
+      <a class="grp" href="#journal">Journal</a>
+    </nav>
+
+    <div class="content">
 
     <p class="lede">Visiting Universal Orlando was my dream for years, and it took our family about two years to save for the trip. When we finally got there, we stood in line three hours for a ride that was a ten-minute walk-on that same night. The fix existed — Express Passes — but they would have cost our family another $1,233. We'd stayed off-site to save $50 a night, then learned on-site guests get an extra early-entry hour and skip the shuttle; our "savings" were an illusion.</p>
     <p class="lede">The planning knowledge existed. It just wasn't equally available to everyone — scattered, confusing, or behind paywalls. And it was fundamentally a data problem: wait times follow patterns (school calendars, weather, holidays, day of week), and trip costs are a combinatorial optimization problem — exactly what computers are good at and humans are bad at. So I built the knowledge into a free app.</p>
@@ -47,7 +68,7 @@
       <a href="https://www.youtube.com/watch?v=sWHZ3sNZmp8" target="_blank" rel="noopener">Demo video</a>
     </div>
 
-    <h2 class="part">The app</h2>
+    <h2 class="part" id="app">The app</h2>
     <p class="part-sub">What Parkoo does and how it's built. Submitted to the 2026 Congressional App Challenge (OR-01).</p>
 
     <details class="sec" id="what-it-does" open>
@@ -212,6 +233,7 @@
     <p class="part-sub">Dated entries, newest first.</p>
     <div class="journal" id="journal-body"><p class="note">Loading journal…</p></div>
 
+    </div>
   </div>
 </main>
 
@@ -225,6 +247,7 @@
   </div>
 </footer>
 
+<script src="toc.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
 fetch('logs/parkoo.md').then(r => r.ok ? r.text() : Promise.reject())

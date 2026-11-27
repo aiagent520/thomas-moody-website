@@ -34,7 +34,25 @@
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap layout">
+
+    <nav class="toc" aria-label="On this page">
+      <div class="toc-t">On this page</div>
+      <a class="grp" href="#notes">Design notes</a>
+      <a href="#intentional-cad">Intentional CAD</a>
+      <a href="#copying">On copying elite teams</a>
+      <a href="#physics-ramp">Physics in design</a>
+      <a href="#backboard">The curved backboard</a>
+      <a href="#compression">Roller compression</a>
+      <a href="#spindexer">The spindexer</a>
+      <a href="#pit-crew">Pit crew at Worlds</a>
+      <a href="#horizon">Horizon: no coach, on purpose</a>
+      <a href="#mentoring">Why I mentor</a>
+      <a href="#hole-resize">Hole Resize FeatureScript</a>
+      <a class="grp" href="#journal">Journal</a>
+    </nav>
+
+    <div class="content">
 
     <p class="lede">Most of what I know about engineering I learned by designing FTC mechanisms, testing them, and being wrong about them in specific, recoverable ways. This page collects the design thinking I'd want to hand to another FTC student: how to CAD intentionally, how to use physics you already know, how to run an actual experiment on a mechanism, and how to decide when a mechanism that works shouldn't be on the robot.</p>
 
@@ -47,7 +65,7 @@
       </ul>
     </div>
 
-    <h2 class="part">Design notes</h2>
+    <h2 class="part" id="notes">Design notes</h2>
     <p class="part-sub">Short sections — open the ones you want. Lightly edited from dictated notes, so it reads the way I actually talk about this.</p>
 
     <details class="sec" id="intentional-cad">
@@ -150,6 +168,7 @@
     <p class="part-sub">Dated entries, newest first. This grows during the season.</p>
     <div class="journal" id="journal-body"><p class="note">Loading journal…</p></div>
 
+    </div>
   </div>
 </main>
 
@@ -163,6 +182,7 @@
   </div>
 </footer>
 
+<script src="toc.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
 fetch('logs/ftc.md').then(r => r.ok ? r.text() : Promise.reject())
