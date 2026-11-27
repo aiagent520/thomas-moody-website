@@ -1,0 +1,6 @@
+# Private source materials — never publish
+*.docx
+Thomas person website – Thomas Moody.html
+
+# OS noise
+.DS_Store
