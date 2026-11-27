@@ -41,9 +41,7 @@ All images are currently placeholders (picsum.photos). Drop real photos into `as
 
 ## Still TODO (placeholders on purpose)
 
-- Real email address in the Contact section (`thomas@placeholder.com`)
 - GitHub/LinkedIn links if wanted
-- Family sites section (three "coming soon" cards)
 - Real photos: robot, pit, bench, end effector, Parkoo screenshots, profile photo
 
 ## Previewing locally
