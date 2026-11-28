@@ -127,58 +127,7 @@
     <!-- ===== PROJECT 01: AUTONOMOUS SHELVING ===== -->
     <a class="card" href="research-shelving.html" data-acc="amber" style="--acc:#f2a93b;">
       <div class="pic">
-        <svg viewBox="0 0 800 600" role="img" aria-label="Illustration of a row of tightly packed books with a gripper opening a gap to insert one more" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="g1" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(120,160,220,.14)" stroke-width="1"></path></pattern>
-          </defs>
-          <rect width="800" height="600" fill="#132339"></rect>
-          <rect width="800" height="600" fill="url(#g1)"></rect>
-          <!-- shelf -->
-          <rect x="60" y="470" width="680" height="16" rx="3" fill="#2a3b57"></rect>
-          <rect x="60" y="486" width="680" height="6" fill="#1a2940"></rect>
-          <!-- books left -->
-          <g>
-            <rect x="80" y="230" width="52" height="240" rx="3" fill="#3a4e70"></rect>
-            <rect x="136" y="250" width="44" height="220" rx="3" fill="#4c6388"></rect>
-            <rect x="184" y="215" width="58" height="255" rx="3" fill="#2f4262"></rect>
-            <rect x="246" y="260" width="40" height="210" rx="3" fill="#5a729a"></rect>
-            <rect x="290" y="238" width="50" height="232" rx="3" fill="#3a4e70"></rect>
-            <!-- spine lines -->
-            <rect x="96" y="260" width="20" height="4" fill="#aebdd6" opacity=".6"></rect>
-            <rect x="198" y="245" width="30" height="4" fill="#aebdd6" opacity=".6"></rect>
-            <rect x="302" y="268" width="26" height="4" fill="#aebdd6" opacity=".6"></rect>
-          </g>
-          <!-- gap -->
-          <rect x="344" y="200" width="96" height="270" fill="#0f1b2e" opacity=".55"></rect>
-          <!-- books right -->
-          <g>
-            <rect x="444" y="244" width="48" height="226" rx="3" fill="#4c6388"></rect>
-            <rect x="496" y="222" width="56" height="248" rx="3" fill="#2f4262"></rect>
-            <rect x="556" y="256" width="42" height="214" rx="3" fill="#5a729a"></rect>
-            <rect x="602" y="236" width="54" height="234" rx="3" fill="#3a4e70"></rect>
-            <rect x="660" y="250" width="50" height="220" rx="3" fill="#4c6388"></rect>
-            <rect x="508" y="252" width="30" height="4" fill="#aebdd6" opacity=".6"></rect>
-            <rect x="614" y="266" width="28" height="4" fill="#aebdd6" opacity=".6"></rect>
-          </g>
-          <!-- spreader plates -->
-          <rect x="340" y="210" width="10" height="250" rx="2" fill="#f2a93b"></rect>
-          <rect x="434" y="210" width="10" height="250" rx="2" fill="#f2a93b"></rect>
-          <!-- force arrows -->
-          <g stroke="#f2a93b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M392 330 H352"></path><path d="M364 318 L352 330 L364 342"></path>
-            <path d="M392 330 H432"></path><path d="M420 318 L432 330 L420 342"></path>
-          </g>
-          <!-- arm from above -->
-          <rect x="384" y="60" width="16" height="150" rx="4" fill="#aebdd6"></rect>
-          <rect x="334" y="196" width="116" height="16" rx="4" fill="#dbe6f6"></rect>
-          <!-- incoming book -->
-          <rect x="370" y="80" width="44" height="120" rx="3" fill="#f2a93b" opacity=".25" stroke="#f2a93b" stroke-width="3" stroke-dasharray="8 8"></rect>
-          <!-- readout -->
-          <g font-family="JetBrains Mono, monospace" font-size="18" fill="#f2a93b">
-            <text x="520" y="110">F(gap) = ?</text>
-            <text x="520" y="140" fill="#aebdd6" font-size="14">preload · friction · n · compliance</text>
-          </g>
-        </svg>
+        <img src="assets/research/card-shelving.jpg" alt="Live camera feed from the shelving robot: computer vision outlines each book border in green and marks the target insertion gap with a red line" loading="lazy">
         <span class="num mono"><b>01</b> / 02</span>
         <span class="status mono">Hardware · in progress</span>
       </div>
@@ -194,54 +143,7 @@
     <!-- ===== PROJECT 02: POSTURE PERFECTOR ===== -->
     <a class="card" href="research-posture.html" data-acc="teal" style="--acc:#2bb3a4;">
       <div class="pic">
-        <svg viewBox="0 0 800 600" role="img" aria-label="Illustration of a back-worn wearable frame aligned along a spine" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="g2" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(120,160,220,.14)" stroke-width="1"></path></pattern>
-          </defs>
-          <rect width="800" height="600" fill="#132339"></rect>
-          <rect width="800" height="600" fill="url(#g2)"></rect>
-          <!-- torso silhouette -->
-          <path d="M400 70 c-70 0 -120 50 -130 120 l-30 250 c-6 50 40 90 160 90 s166 -40 160 -90 l-30 -250 c-10 -70 -60 -120 -130 -120z" fill="#1d3050"></path>
-          <!-- head -->
-          <circle cx="400" cy="48" r="34" fill="#2a3b57"></circle>
-          <!-- spine curve (slouched, faint) -->
-          <path d="M400 95 c30 70 -40 150 -10 240 c20 60 -10 120 -20 180" fill="none" stroke="#5a729a" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 12" opacity=".7"></path>
-          <!-- spine corrected -->
-          <path d="M400 95 v420" fill="none" stroke="#aebdd6" stroke-width="8" stroke-linecap="round"></path>
-          <!-- vertebrae -->
-          <g fill="#dbe6f6">
-            <circle cx="400" cy="140" r="7"></circle><circle cx="400" cy="190" r="7"></circle><circle cx="400" cy="240" r="7"></circle>
-            <circle cx="400" cy="290" r="7"></circle><circle cx="400" cy="340" r="7"></circle><circle cx="400" cy="390" r="7"></circle><circle cx="400" cy="440" r="7"></circle>
-          </g>
-          <!-- frame -->
-          <g fill="none" stroke="#2bb3a4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M340 130 v330"></path><path d="M460 130 v330"></path>
-            <path d="M340 200 H460"></path><path d="M340 330 H460"></path><path d="M340 460 H460"></path>
-          </g>
-          <!-- shoulder straps -->
-          <g fill="none" stroke="#2bb3a4" stroke-width="8" stroke-linecap="round" opacity=".85">
-            <path d="M340 130 c-40 -30 -60 -60 -50 -90"></path><path d="M460 130 c40 -30 60 -60 50 -90"></path>
-          </g>
-          <!-- actuators -->
-          <g fill="#2bb3a4">
-            <rect x="320" y="250" width="40" height="60" rx="8"></rect>
-            <rect x="440" y="250" width="40" height="60" rx="8"></rect>
-          </g>
-          <g fill="#0f1b2e"><circle cx="340" cy="280" r="8"></circle><circle cx="460" cy="280" r="8"></circle></g>
-          <!-- sensor dots -->
-          <g fill="#f2a93b"><circle cx="400" cy="200" r="6"></circle><circle cx="400" cy="330" r="6"></circle><circle cx="400" cy="460" r="6"></circle></g>
-          <!-- angle readout -->
-          <g font-family="JetBrains Mono, monospace" fill="#2bb3a4" font-size="18">
-            <text x="540" y="110">θ = 4.2°</text>
-            <text x="540" y="140" fill="#aebdd6" font-size="14">IMU · release latency</text>
-          </g>
-          <g font-family="JetBrains Mono, monospace" fill="#5a729a" font-size="14">
-            <text x="110" y="540">slouched</text>
-            <text x="110" y="520" fill="#dbe6f6">corrected</text>
-          </g>
-          <line x1="80" y1="515" x2="100" y2="515" stroke="#aebdd6" stroke-width="6" stroke-linecap="round"></line>
-          <line x1="80" y1="535" x2="100" y2="535" stroke="#5a729a" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 8"></line>
-        </svg>
+        <img src="assets/research/card-posture.jpg" alt="Left: a person hunched over a laptop; right: a person wearing a back-worn exoskeleton — the posture problem and the wearable concept" loading="lazy">
         <span class="num mono"><b>02</b> / 02</span>
         <span class="status mono">Simulation stage</span>
       </div>
