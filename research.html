@@ -51,6 +51,7 @@
       <a href="#torque">The torque-to-weight problem</a>
       <a href="#sensing">Force from a bending plate</a>
       <a href="#build-first">Build before measuring</a>
+      <a href="#cv-borders">CV: finding book borders</a>
       <a class="grp" href="#journal">Journal</a>
     </nav>
 
@@ -208,6 +209,18 @@
       <div class="sec-body">
         <p>In my forecasting project, the data was already flowing — the pipeline collected it every five minutes whether I was ready or not. Here, I had to build the machine <em>and</em> the test bench before a single data point existed. Months of investment before any measurement. That cost structure changes how you plan: every design decision on the bench is also a bet about what will matter in the data you haven't seen yet.</p>
         <p>It also sharpened how I read papers: what did they do, why that way, what limitations did they have, what's newly possible (e.g., because of AI), and why does their solution fit their situation but not mine? Example: Amazon's stow system achieves its accuracy with an industrial-grade heavyweight arm. That solution doesn't transfer to home manipulation — which is exactly the constraint this project lives under.</p>
+      </div>
+    </details>
+
+    <details class="sec" id="cv-borders">
+      <summary><span class="no">11</span> Using computer vision to find book borders <span class="tick">+</span></summary>
+      <div class="sec-body">
+        <p>Before the spreader can open a gap, the robot has to know where one book ends and the next begins. The detection runs on the robot's Raspberry Pi 5 and streams to a local web page, so I can watch what the robot sees from any device on the network.</p>
+        <figure class="fig">
+          <video src="assets/research/cv-borders.mp4" controls playsinline preload="metadata"></video>
+          <figcaption>Live border detection on my bookshelf: each detected spine is outlined, the shelf line is fitted, and a target slot is highlighted with its lean angle (here +17°). The camera streams at 30 fps while detection runs at ~10 fps, about 96 ms per frame.</figcaption>
+        </figure>
+        <p>This is the "detect" half of the detect → create → insert pipeline — it positions the spreader at the right border before any force is applied. The detection-to-insertion speed metric in the proposal starts here.</p>
       </div>
     </details>
 

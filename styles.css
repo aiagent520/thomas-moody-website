@@ -131,7 +131,7 @@ details.sec[open] summary{border-bottom:1px solid var(--line);}
 /* figures */
 figure.fig{margin:18px 0;border:1px solid var(--line);border-radius:10px;background:#fff;
   overflow:hidden;}
-figure.fig img{width:100%;display:block;}
+figure.fig img,figure.fig video{width:100%;display:block;}
 figure.fig figcaption{font-size:13.5px;color:var(--muted);padding:10px 14px;
   border-top:1px solid var(--line);}
 .fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
