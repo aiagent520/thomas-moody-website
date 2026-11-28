@@ -97,57 +97,6 @@
     .door .ph img{filter:grayscale(.25) brightness(.66);}
   }
 
-  /* ===== CASE SECTIONS ===== */
-  .case{padding:88px 0;border-top:1px solid var(--line);scroll-margin-top:70px;--acc:var(--accent);}
-  .case-head{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
-  .case-head .ix{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--acc);}
-  .case-head .rule{flex:1;height:1px;background:var(--line);}
-  .case h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,5.2vw,64px);line-height:1;letter-spacing:-.025em;max-width:18ch;text-wrap:balance;}
-  .case .lead{color:var(--muted);font-size:19px;margin-top:18px;max-width:60ch;}
-  .case .lead b{color:var(--ink);font-weight:600;}
-
-  .metrics{display:flex;gap:30px;flex-wrap:wrap;margin-top:26px;}
-  .metric .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:34px;letter-spacing:-.02em;}
-  .metric .n .ac{color:var(--acc);}
-  .metric .l{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
-
-  .case-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;margin-top:46px;align-items:start;}
-  @media(max-width:860px){.case-grid{grid-template-columns:1fr;gap:32px;}}
-
-  .outline{border-top:1px solid var(--line);}
-  .row{display:grid;grid-template-columns:30px 150px 1fr;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);transition:.2s;}
-  .row:hover{background:rgba(244,243,239,.02);}
-  .row .rx{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint);}
-  .row .rk{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);}
-  .row .rv{color:var(--ink);font-size:16px;}
-  .row .rv .stub{color:var(--muted);}
-  @media(max-width:520px){.row{grid-template-columns:24px 1fr;}.row .rk{grid-column:2;}.row .rv{grid-column:2;}}
-
-  .case-media{display:grid;gap:14px;}
-  .shot{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);}
-  .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.02);transition:.4s;}
-  .shot:hover img{filter:saturate(1.25);transform:scale(1.02);}
-  .shot .cap{position:absolute;left:0;bottom:0;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.04em;
-    color:var(--muted);background:rgba(10,22,38,.85);padding:6px 11px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-top-right-radius:6px;}
-
-  .deeplink{display:inline-flex;align-items:center;gap:11px;margin-top:30px;font-size:15px;font-weight:600;color:var(--ink);
-    border-bottom:2px solid var(--acc);padding-bottom:4px;transition:.2s;}
-  .deeplink:hover{gap:16px;}
-  .deeplink .arr{color:var(--acc);}
-
-  /* ===== CURRENT STRIP ===== */
-  .current{border-top:1px solid var(--line);padding:30px 0;}
-  .current-in{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between;}
-  .current .left{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
-  .live{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
-  .live .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(52,224,207,.5);}50%{opacity:.7;box-shadow:0 0 0 6px rgba(52,224,207,0);}}
-  .current h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em;}
-  .current p{color:var(--muted);font-size:15px;max-width:48ch;}
-  .current a.j{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);
-    border:1px solid var(--line-2);padding:10px 16px;border-radius:30px;transition:.2s;white-space:nowrap;}
-  .current a.j:hover{background:var(--ink);color:var(--bg);}
-
   /* ===== ABOUT ===== */
   .about{border-top:1px solid var(--line);padding:64px 0;}
   .about-in{display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start;max-width:920px;}
@@ -176,16 +125,6 @@
   .list .a{font-family:'JetBrains Mono',monospace;color:var(--faint);font-size:13px;}
   .list .li:hover .a{color:var(--accent);}
 
-  /* ===== CONTACT ===== */
-  .contact{border-top:1px solid var(--line);padding:84px 0 30px;}
-  .contact h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,6vw,72px);line-height:.98;letter-spacing:-.025em;max-width:14ch;}
-  .contact h2 .ac{color:var(--accent);}
-  .contact .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;}
-  .contact .links a{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:30px;padding:11px 18px;font-size:14px;transition:.2s;}
-  .contact .links a:hover{background:var(--ink);color:var(--bg);}
-  .contact .links a .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
-  .contact .links a:hover .k{color:var(--bg);}
-
   footer{border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
     font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--faint);}
 </style>
@@ -204,7 +143,7 @@
       <a href="parkoo.html">Parkoo</a>
       <a href="#about">About</a>
       <a href="#resources">Resources</a>
-      <a href="#contact" class="av-contact">Contact</a>
+      <a href="mailto:thomas.moody678@gmail.com" class="av-contact">Contact</a>
     </nav>
   </div>
 </div>
@@ -259,94 +198,6 @@
   </section>
 </main>
 
-<!-- ===== CASE: FTC ===== -->
-<section class="case" id="ftc" style="--acc:#34e0cf;"><div class="wrap">
-  <div class="case-head"><span class="ix mono">01</span><span class="mlabel">FIRST Tech Challenge — Teams 12599 · 36596 · 7100</span><span class="rule"></span></div>
-  <h2>FTC</h2>
-  <p class="lead"><b>Last season I was lead design engineer and pit crew lead on Team 12599 Overcharged — World Championship Division Semifinalist.</b> This season, three of us started Team 36596 Horizon, a fully student-run team with no adult coach, currently No. 1 in Oregon and No. 3 worldwide. I also mentor Team 7100 at my school, so a first season in robotics doesn't have to mean standing around doing nothing — like mine did.</p>
-  <div class="metrics">
-    <div class="metric"><div class="n"><span class="ac">4</span>×</div><div class="l">Awards / advancements</div></div>
-    <div class="metric"><div class="n">401</div><div class="l">Points, full-rules practice match</div></div>
-    <div class="metric"><div class="n">Worlds</div><div class="l">Division Semifinalist</div></div>
-  </div>
-  <div class="case-grid">
-    <div class="outline">
-      <div class="row"><span class="rx mono">a</span><span class="rk">What I built</span><span class="rv">Shooter and transfer systems, end to end. A counter-roller shooter took our far-zone accuracy from 60% to 85%. This season on Horizon: a dual-intake architecture and a locking "flower" intake that raised intake success from about 50% to 100% under repeated collisions.</span></div>
-      <div class="row"><span class="rx mono">b</span><span class="rk">How I designed it</span><span class="rv">Every constraint in CAD has to connect to the real world — roller gap equals ball diameter minus compression, never a random number. I swept compression while holding shooter speed constant and used quadratic regression to find the setting with the lowest shot variation. We used that value all season.</span></div>
-      <div class="row"><span class="rx mono">c</span><span class="rk">Strategy</span><span class="rv">The most creative mechanism I built — a turntable "spindexer" that sorted balls by color — is one I argued against using. It sorted perfectly, but it slowed our cycles and our alliance partner. How well a mechanism performs its own task is not a good measure of how much it improves the robot.</span></div>
-      <div class="row"><span class="rx mono">d</span><span class="rk">Worlds prep</span><span class="rv">A three-stage testing process: optimize each component alone, test mechanisms for accuracy and reliability, then full-robot trials swapping one mechanism at a time under real driving. The turntable jammed in 4 of 20 runs; the straight transfer, 0 of 20. We took the straight transfer.</span></div>
-      <div class="row"><span class="rx mono">e</span><span class="rk">Troubleshooting</span><span class="rv">As pit crew lead at Worlds: a collision broke the chain — repaired it and added a bumper. Repeated disconnections — traced to a loose DC connector and secured it. A broken intake front — redesigned the geometry instead of reprinting the same weak part. We recovered from a five-match losing streak to reach the Division Semifinals.</span></div>
-    </div>
-    <div class="case-media">
-      <div class="shot" style="aspect-ratio:4/3;"><img src="assets/ftc/robot.jpg" alt="Team 36596 Horizon competition robot"><span class="cap mono">36596 Horizon — competition robot</span></div>
-      <div class="shot" style="aspect-ratio:16/9;"><img src="https://picsum.photos/seed/tm-ftc-b/800/450" alt=""><span class="cap mono">competition_pit.jpg — replace with real photo</span></div>
-    </div>
-  </div>
-  <a class="deeplink" href="ftc.html">Full design notes &amp; season journal <span class="arr mono">→</span></a>
-</div></section>
-
-<!-- ===== CASE: RESEARCH ===== -->
-<section class="case" id="research" style="--acc:#ffb44d;"><div class="wrap">
-  <div class="case-head"><span class="ix mono">02</span><span class="mlabel">Autonomous shelving — on my bench right now</span><span class="rule"></span></div>
-  <h2>Robotics Research</h2>
-  <p class="lead"><b>An autonomous shelving robot: it opens a gap between tightly packed books and inserts a new one.</b> Two gaps of the same size can need very different forces depending on friction and how tightly the row is packed — so I'm building an empirical force model of gap creation, so a robot can decide <i>before</i> it pushes whether an insertion is even possible.</p>
-  <div class="metrics">
-    <div class="metric"><div class="n"><span class="ac">1</span>mm</div><div class="l">Compliant lead-in tip</div></div>
-    <div class="metric"><div class="n">3</div><div class="l">Stages: open · evaluate · insert</div></div>
-    <div class="metric"><div class="n">Open</div><div class="l">Build log status</div></div>
-  </div>
-  <div class="case-grid">
-    <div class="outline">
-      <div class="row"><span class="rx mono">a</span><span class="rk">The idea</span><span class="rv">A warehouse can throw a heavy industrial arm at this problem; a home can't. Some approaches ram the object itself into the row and risk damage; others need two arms and the space for both. I'm testing a single integrated mechanism that creates the space and does the insertion.</span></div>
-      <div class="row"><span class="rx mono">b</span><span class="rk">Architecture</span><span class="rv">A thin compliant tip finds the seam between two books, spreading plates behind it open the gap — driven by four large servos, mounted on a repurposed FTC drivetrain. The test bench measures force-displacement curves, with weights to vary preload and interchangeable surfaces to vary friction.</span></div>
-      <div class="row"><span class="rx mono">c</span><span class="rk">What I'm learning</span><span class="rv">Torque-to-weight is the whole game: bigger actuators add weight, which demands more torque, which demands bigger actuators. Also: measuring force deep between two books while your own plate is bending is its own research problem. First force-vs-gap data collected November 2026 — analysis is next.</span></div>
-    </div>
-    <div class="case-media">
-      <div class="shot" style="aspect-ratio:5/4;"><img src="assets/research/bench.jpg" alt="Shelving robot and test bench"><span class="cap mono">shelving robot — bench build</span></div>
-      <div class="shot" style="aspect-ratio:16/9;"><img src="https://picsum.photos/seed/tm-res-b/800/450" alt=""><span class="cap mono">end_effector.jpg — replace with real photo</span></div>
-    </div>
-  </div>
-  <a class="deeplink" href="research-shelving.html">Full proposal &amp; research journal <span class="arr mono">→</span></a>
-</div></section>
-
-<!-- ===== CASE: PARKOO ===== -->
-<section class="case" id="optimizer" style="--acc:#ff6a8b;"><div class="wrap">
-  <div class="case-head"><span class="ix mono">03</span><span class="mlabel">Software &amp; data science — live at parkoo.io</span><span class="rule"></span></div>
-  <h2>Parkoo</h2>
-  <p class="lead"><b>It took my family two years to save for one Universal Orlando trip — then we stood three hours in a line that was a ten-minute walk-on that night.</b> <a href="https://parkoo.io" style="border-bottom:1px solid var(--acc);">Parkoo</a> is the free planner I built so other families don't have to learn that the hard way: wait-time forecasts, a crowd calendar, a trip-cost optimizer and a day planner.</p>
-  <div class="metrics">
-    <div class="metric"><div class="n"><span class="ac">800</span>+</div><div class="l">Users in production</div></div>
-    <div class="metric"><div class="n">47<span class="ac">M</span></div><div class="l">Wait-time samples</div></div>
-    <div class="metric"><div class="n">$142</div><div class="l">Avg. saved per trip</div></div>
-  </div>
-  <div class="case-grid">
-    <div class="outline">
-      <div class="row"><span class="rx mono">a</span><span class="rk">What it does</span><span class="rv">Forecasts the wait for every ride — over 85% land within 10 minutes of the actual wait. The trip optimizer evaluates 440+ configurations (hotel tier, tickets, Express Pass strategy) and returns the Pareto-best plans with itemized costs. Plans save families an average of $142 per trip and 2.3 hours of line time per day.</span></div>
-      <div class="row"><span class="rx mono">b</span><span class="rk">Architecture</span><span class="rv">Next.js/React web app and a React Native iOS app, backed by a Python ML pipeline and PostgreSQL. A server polls park APIs every five minutes; a three-layer forecast (XGBoost daily baseline → hourly curve → live correction) catches ride breakdowns and surprise crowds in real time.</span></div>
-      <div class="row"><span class="rx mono">c</span><span class="rk">To production</span><span class="rv">Launched July 2026; 500+ users within two months, no advertising. Then I interviewed about ten users and learned the app looked intimidating. I hid the expert options, made the landing page work like booking a flight, and added ready-made plans. Users roughly doubled.</span></div>
-      <div class="row"><span class="rx mono">d</span><span class="rk">Hardest problem</span><span class="rv">The historical data was biased — 2.2–2.6× higher than freshly collected five-minute data — and simply feeding it to the models made forecasts <i>worse</i> than a seasonal naive baseline. Plus a subtle leakage bug: training on actual weather when you only have forecast weather at prediction time.</span></div>
-      <div class="row"><span class="rx mono">e</span><span class="rk">From app to paper</span><span class="rv">Figuring out <i>why</i> my model lost to a naive baseline grew into seven controlled research questions and a paper — "Forecasting Theme Park Wait Times under Heterogeneous Data Availability" — under review at the International Journal of Forecasting. The <a href="https://github.com/aiagent520/Forecasting-Theme-Park" style="border-bottom:1px solid var(--acc);">code</a> and the <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time" style="border-bottom:1px solid var(--acc);">4.7M-reading benchmark dataset</a> are open. Parkoo now runs the winning configuration.</span></div>
-    </div>
-    <div class="case-media">
-      <div class="shot" style="aspect-ratio:4/3;"><img src="assets/parkoo/wait-times.png" alt="Parkoo live wait times screen"><span class="cap mono">parkoo.io — live wait times</span></div>
-      <div class="shot" style="aspect-ratio:16/9;"><img src="assets/parkoo/crowd-calendar.png" alt="Parkoo crowd calendar screen"><span class="cap mono">parkoo.io — crowd calendar</span></div>
-    </div>
-  </div>
-  <a class="deeplink" href="parkoo.html">Full story, paper &amp; build journal <span class="arr mono">→</span></a>
-</div></section>
-
-<!-- ===== CURRENT ===== -->
-<section class="current" id="current"><div class="wrap current-in">
-  <div class="left">
-    <span class="live"><span class="pulse"></span>Currently building</span>
-    <div>
-      <h3>FTC 36596 Horizon — 2026–27 season</h3>
-      <p>A student-run team with no adult coach, documented as the season happens. No. 1 OPR in Oregon as of November; 401 points in a full-rules practice match with Team RevAmped.</p>
-    </div>
-  </div>
-  <a class="j" href="ftc.html#journal">Season journal →</a>
-</div></section>
-
 <!-- ===== ABOUT ===== -->
 <section class="about" id="about"><div class="wrap about-in">
   <div class="pf"><img src="https://picsum.photos/seed/tm-face/200/200" alt=""></div>
@@ -362,43 +213,27 @@
   </div>
 </div></section>
 
-<!-- ===== RESOURCES & CLASSES ===== -->
+<!-- ===== RESOURCES ===== -->
 <section class="strip" id="resources"><div class="wrap">
-  <div class="strip-head"><span class="ix mono" style="color:var(--accent);font-size:13px;">+</span><h3>Resources &amp; Classes</h3></div>
+  <div class="strip-head"><span class="ix mono" style="color:var(--accent);font-size:13px;">+</span><h3>Resources</h3></div>
   <div class="two">
     <div>
-      <h4>Resources I lean on</h4>
+      <h4>Papers &amp; data</h4>
       <div class="list">
-        <div class="li"><div><div class="t">The M forecasting competitions (M4–M6)</div><div class="d">when my own ideas plateaued, I read what the best forecasters publish — and built from there</div></div><a class="a" href="https://en.wikipedia.org/wiki/Makridakis_Competitions">↗</a></div>
-        <div class="li"><div><div class="t">Onshape</div><div class="d">where all my robots start — I published a "Hole Resize" FeatureScript that turns a minute of CAD cleanup into five seconds</div></div><a class="a" href="https://www.onshape.com">↗</a></div>
-        <div class="li"><div><div class="t">arXiv — robotics &amp; forecasting papers</div><div class="d">how I learned that the frontier is readable, even in high school</div></div><a class="a" href="https://arxiv.org">↗</a></div>
-        <div class="li"><div><div class="t">Theme park wait-time APIs</div><div class="d">the raw material behind 47 million samples, polled every five minutes</div></div><div class="a">↗</div></div>
+        <a class="li" href="assets/paper/forecasting-theme-park-wait-times.pdf"><div><div class="t">Forecasting Theme Park Wait Times under Heterogeneous Data Availability</div><div class="d">paper (PDF) — under review at the International Journal of Forecasting</div></div><span class="a">↗</span></a>
+        <a class="li" href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time"><div><div class="t">Theme-park wait-time dataset</div><div class="d">4.7M-reading open benchmark on Hugging Face</div></div><span class="a">↗</span></a>
+        <a class="li" href="https://parkoo.io"><div><div class="t">Parkoo — parkoo.io</div><div class="d">the free trip planner behind the paper, live in production</div></div><span class="a">↗</span></a>
       </div>
     </div>
     <div>
-      <h4>Classes that mattered</h4>
+      <h4>Code &amp; video</h4>
       <div class="list">
-        <div class="li"><div><div class="t">IB HL Physics</div><div class="d">how to design an experiment to find an optimal value — it's how I tuned our shooter</div></div><div class="a">+</div></div>
-        <div class="li"><div><div class="t">IB HL Mathematics: Analysis &amp; Approaches</div><div class="d">regression and modeling I actually use — a year ahead of schedule</div></div><div class="a">+</div></div>
-        <div class="li"><div><div class="t">AP Computer Science A</div><div class="d">the Java under every FTC robot I've programmed</div></div><div class="a">+</div></div>
-        <div class="li"><div><div class="t">Electronic Engineering — Johns Hopkins CTY</div><div class="d">what's actually happening between the battery and the servo</div></div><div class="a">+</div></div>
+        <a class="li" href="https://github.com/aiagent520/Forecasting-Theme-Park"><div><div class="t">Forecasting code — GitHub</div><div class="d">models, saved forecasts, and everything needed to reproduce the paper</div></div><span class="a">↗</span></a>
+        <a class="li" href="https://www.youtube.com/watch?v=R7aMMV7TSXI"><div><div class="t">FTC robot — YouTube</div><div class="d">the competition robot in action</div></div><span class="a">↗</span></a>
+        <a class="li" href="https://www.youtube.com/watch?v=sWHZ3sNZmp8"><div><div class="t">Parkoo demo — YouTube</div><div class="d">a walkthrough of the app</div></div><span class="a">↗</span></a>
+        <a class="li" href="ftc.html"><div><div class="t">FTC robots — design notes</div><div class="d">three teams, every mechanism, and the season journal</div></div><span class="a">→</span></a>
       </div>
     </div>
-  </div>
-</div></section>
-
-<!-- ===== CONTACT ===== -->
-<section class="contact" id="contact"><div class="wrap">
-  <div class="mlabel" style="margin-bottom:16px;">Get in touch</div>
-  <h2>Building something <span class="ac">hard?</span> Let's talk.</h2>
-  <div class="links">
-    <a href="mailto:thomas.moody678@gmail.com"><span class="k">Email</span> thomas.moody678@gmail.com</a>
-    <a href="https://parkoo.io"><span class="k">Parkoo</span> parkoo.io</a>
-    <a href="assets/paper/forecasting-theme-park-wait-times.pdf"><span class="k">Paper</span> forecasting PDF</a>
-    <a href="https://github.com/aiagent520/Forecasting-Theme-Park"><span class="k">GitHub</span> forecasting paper</a>
-    <a href="https://huggingface.co/datasets/Hotwiredhorizon/themepark_wait_time"><span class="k">Dataset</span> Hugging Face</a>
-    <a href="https://www.youtube.com/watch?v=R7aMMV7TSXI"><span class="k">YouTube</span> FTC robot</a>
-    <a href="https://www.youtube.com/watch?v=sWHZ3sNZmp8"><span class="k">YouTube</span> Parkoo demo</a>
   </div>
 </div></section>
 
