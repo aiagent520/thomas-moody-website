@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Robotics Research — Thomas Moody</title>
-<meta name="description" content="Autonomous shelving research: an empirical force model of gap creation in compressed object arrays, a single end effector that creates a gap and inserts an object, and a measured-force feasibility check. Paper-style sections with notes.">
+<meta name="description" content="Two robotics research projects: an empirical force model of gap creation in compressed object arrays with a measured-force feasibility check, and a simulated wearable (the Posture Perfector) whose ML safety gate releases all forces when the user flails.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,9 +26,9 @@
   </div>
   <div class="wrap">
     <div class="banner-head">
-      <div class="kicker">Independent research — autonomous shelving</div>
+      <div class="kicker">Independent research — robotics</div>
       <h1>Robotics Research</h1>
-      <p class="sub">One mechanism that opens a gap between tightly packed books and inserts a new one — and an empirical force model that lets the robot decide <em>before it pushes</em> whether the insertion is possible.</p>
+      <p class="sub">Two projects about robots deciding when <em>not</em> to apply force: a shelving system that measures force to judge, <em>before it pushes</em>, whether an insertion is possible — and a simulated wearable whose safety system must decide <em>fast enough</em> to let go.</p>
     </div>
   </div>
 </header>
@@ -38,6 +38,7 @@
 
     <nav class="toc" aria-label="On this page">
       <div class="toc-t">On this page</div>
+      <div class="toc-p">01 · Gap creation</div>
       <a class="grp" href="#abstract">Abstract</a>
       <a class="grp" href="#review">Review of the field</a>
       <a class="grp" href="#introduction">Introduction</a>
@@ -52,9 +53,20 @@
       <a href="#sensing">Force from a bending plate</a>
       <a href="#build-first">Build before measuring</a>
       <a class="grp" href="#journal">Journal</a>
+      <div class="toc-p">02 · Posture Perfector</div>
+      <a class="grp" href="#pp-overview">Overview &amp; status</a>
+      <a class="grp" href="#pp-system">Simulation &amp; safety detector</a>
+      <a class="grp" href="#pp-results">Results — and their limits</a>
+      <a class="grp" href="#pp-feedback">Feedback &amp; lessons</a>
+      <a class="grp" href="#pp-path">Toward publishable results</a>
     </nav>
 
     <div class="content">
+
+    <div class="proj" id="gap" style="margin-top:0;padding-top:0;border-top:none">
+      <div class="pk">Project 01 · Autonomous shelving — hardware, in progress</div>
+      <h2>Gap creation &amp; insertion in compressed arrays</h2>
+    </div>
 
     <p class="lede">The observation driving the whole project: two gaps of the same size can require very different forces to open, depending on friction and how tightly the row is packed. Geometry alone can't tell a robot whether continuing is feasible — force measured during the initial spread might. So instead of assuming the contact physics, I'm measuring it: how spreading force scales with compression preload, friction, object count, and object compliance.</p>
     <p class="note"><strong>Status (November 2026):</strong> benchtop apparatus built; first round of force-versus-gap data collected while varying preload (with weights) and friction (with interchangeable cover surfaces); not yet analyzed. Everything below the abstract is a research <em>plan</em> — the force curve and feasibility boundary are hypotheses and objectives, not findings.</p>
@@ -360,8 +372,128 @@
     </details>
 
     <h2 class="part" id="journal">Journal</h2>
-    <p class="part-sub">Dated entries, newest first. Data analysis is next — results will land here before they land anywhere else.</p>
+    <p class="part-sub">Dated entries for the shelving project, newest first. Data analysis is next — results will land here before they land anywhere else.</p>
     <div class="journal" id="journal-body"><p class="note">Loading journal…</p></div>
+
+    <!-- ================================================================
+         PROJECT 02 — THE POSTURE PERFECTOR
+         ================================================================ -->
+    <div class="proj" id="posture">
+      <div class="pk">Project 02 · Wearable robotics — simulation stage</div>
+      <h2>The Posture Perfector: a safety system that lets go</h2>
+      <p class="sub">A simulated wearable robot that stretches chest muscles and resists backward arm movement — gated by a machine-learned flail detector that releases every force the moment the user moves protectively. Built at a robotics &amp; AI summer camp. Every number below is a simulation figure, and is labeled as one.</p>
+    </div>
+
+    <!-- ============ PP OVERVIEW ============ -->
+    <section class="psec" id="pp-overview">
+      <div class="pbody">
+        <h2 class="part">Overview &amp; status</h2>
+        <p class="part-sub">What the device does, and exactly how far the project has actually gotten.</p>
+        <p>Poor posture pulls the shoulders forward; the device pushes back twice. A <strong>shoulder stretcher</strong> applies a gentle rearward force (ramping to its maximum over a full second, never jerking), and a <strong>resistance exerciser</strong> resists the arm only while it sweeps backward, turning everyday motion into chest-opening exercise.</p>
+        <p>The interesting problem is neither of those — it's the safety layer. A wearable that applies force to a human body must release that force the instant the human does something unplanned: stumbles, swats at an insect, catches a falling object. The project calls this a <em>flail</em>, and the core of the work is a detector that distinguishes a flail from ordinary motion — including from a <em>deliberately fast</em> motion — quickly enough to let go in time.</p>
+        <p class="note"><strong>Status (November 2026):</strong> simulation only. The arm, the shoulder, the IMU sensor, both devices, and the human "muscle" are all simulated in Python; the detector is trained and demonstrated inside that simulation. There is no physical prototype, no real sensor data, and no held-out evaluation yet — the <a href="#pp-path">last section</a> is the plan for closing exactly those gaps.</p>
+      </div>
+      <aside class="pnote">
+        <div class="pb">
+          <div class="bt">Discussion — safety architecture</div>
+          <p>The machine-learning component is only allowed to <em>remove</em> force, never to add it. If the detector misfires, the worst case is a device that pauses unnecessarily — annoying, not dangerous.</p>
+          <p>A second, non-learned rule runs alongside it: any fast forward arm motion releases the stretcher immediately (muscle-tear risk), whether or not the detector calls it a flail.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ PP SYSTEM ============ -->
+    <section class="psec" id="pp-system">
+      <div class="pbody">
+        <h2 class="part">Simulation &amp; safety detector</h2>
+        <p class="part-sub">The physics, the sensing chain, and the two-feature flail detector.</p>
+        <h4>Physics and sensing</h4>
+        <p>The arm is modeled as a one-degree-of-freedom pendulum (a 1&nbsp;m, 1&nbsp;kg rod about the shoulder); the shoulder girdle as a mass–spring–damper pulled toward the slumped position by chest-muscle tension. A PD controller plays the role of the human's muscles, with an optional tremor term for shaky motion. The simulated IMU reports the arm angle plus Gaussian noise, and the estimation chain is deliberately realistic: a 25-sample moving average for angle, and velocity by finite difference over a 50-sample window — which means the velocity estimate is <em>noisy and late</em>, exactly like a real wearable's.</p>
+        <h4>The detector</h4>
+        <p>Every 0.15&nbsp;s window of raw sensor data is reduced to two features: the spread of the raw angle readings (10th-to-90th percentile — a tremor measure), and the magnitude of the filtered velocity. A linear model scores the window; above a 0.55 threshold, a flail is declared and <strong>both devices release all force and stay off for 0.5&nbsp;s</strong> (a latch, so forces don't chatter back on mid-flail).</p>
+        <p>Two design details do most of the work. The resistance deadband is set at 0.5&nbsp;rad/s — explicitly <em>above</em> the measured ~0.3&nbsp;rad/s noise floor of the velocity estimate, so sensor noise alone can never engage resistance. And the training data includes <strong>hard negatives</strong>: fast, smooth, deliberate reaches labeled as normal motion, so the detector cannot collapse into a simple speed threshold — it must use the tremor feature to tell a violent flail from a quick intentional movement. Windows whose ground-truth labels are ambiguous (flail starting mid-window) are excluded from training entirely.</p>
+      </div>
+      <aside class="pnote">
+        <div class="pb">
+          <div class="bt">Notation — the detector</div>
+          <span class="f">x₁ = p90 − p10 of raw angle<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(0.15 s window)<br>x₂ = |filtered ω|<br><br>flail if w·x + b &gt; 0.55<br>→ all forces off, 0.5 s latch</span>
+          <p>Two features, a linear boundary — small enough to run on a microcontroller, simple enough to reason about when it fails.</p>
+        </div>
+        <div class="pb">
+          <div class="bt">Discussion — the noise floor</div>
+          <p>Setting the deadband from the <em>measured</em> noise of the velocity estimator — rather than guessing a round number — is the same habit the shelving project runs on: measure the error of your own instrument before trusting what it tells you.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ PP RESULTS ============ -->
+    <section class="psec" id="pp-results">
+      <div class="pbody">
+        <h2 class="part">Results — and their limits</h2>
+        <p class="part-sub">What the simulation shows, stated with every caveat attached.</p>
+        <p>In demonstration runs the system behaves as designed across five scenarios: at rest and in slow motion the devices operate normally; in a fast <em>deliberate</em> forward reach the stretcher releases on the tear-risk rule but the flail latch correctly stays off; in a frantic flail everything releases. The final presentation reports <strong>99.8% window classification accuracy</strong> and a <strong>0.15&nbsp;s simulated release time</strong>.</p>
+        <p>Those two numbers are honest only with their caveats, so here they are:</p>
+        <ul>
+          <li><strong>The accuracy is training-set accuracy.</strong> The detector was evaluated on the same windows it was trained on — there is no held-out test set yet. Train and test also come from the same simulator with the same scripted scenario families.</li>
+          <li><strong>The classes are massively imbalanced</strong>: 5,040 normal windows versus 89 flail windows. A detector that never detects anything scores 98.3% on this data — so 99.8% accuracy, by itself, says very little. Per-class precision and recall are what matter, and they haven't been measured on unseen data.</li>
+          <li><strong>The labels are partly circular.</strong> Ground truth is defined from the simulator's true angular velocity, and one of the two features is the <em>measured</em> angular velocity — so high training accuracy is close to built-in. The genuinely open questions are noise robustness and detection <em>latency</em>, not window accuracy.</li>
+          <li><strong>0.15&nbsp;s is the analysis window length</strong>, a simulated figure — not the measured latency of a physical release mechanism, which doesn't exist yet.</li>
+        </ul>
+        <p>None of this means the project failed — it means the project is at the stage where the demo works and the evidence doesn't exist yet. The next section is the camp's feedback; the one after it is the evidence plan.</p>
+      </div>
+      <aside class="pnote">
+        <div class="pb">
+          <div class="bt">Discussion — what 99.8% doesn't mean</div>
+          <span class="f">always-"normal" baseline:<br>5040 / (5040+89) = 98.3%</span>
+          <p>At 57:1 imbalance, accuracy is nearly uninformative. The honest scorecard for a safety detector is the pair: <strong>missed flails</strong> (dangerous) and <strong>false alarms per minute</strong> (annoying) — reported together, on data the model never saw.</p>
+          <p>The same rule as Project 01's abort policy: a single flattering number is never the result.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ PP FEEDBACK ============ -->
+    <section class="psec" id="pp-feedback">
+      <div class="pbody">
+        <h2 class="part">Feedback &amp; lessons</h2>
+        <p class="part-sub">What the camp reviewers said, and what the project taught me.</p>
+        <p>The review feedback pointed at two things. First, <strong>data diversity</strong>: collect training data from more varied, independent scenarios, with better balance between resting time and flailing time — many samples from one kind of motion are highly correlated and don't represent the motions the detector hasn't seen. Second, <strong>user fatigue</strong>: a device that applies resistance continuously will tire its user even when the control algorithm works perfectly, so a fatigue-management system is needed. Neither recommendation is implemented yet; both are in the plan below.</p>
+        <h4>Three things this project taught me</h4>
+        <ul>
+          <li><strong>Predictable isn't predictable fast enough.</strong> Often the data <em>can</em> distinguish a flail — but not within the time the mechanism has to release. For a safety system, a late detection is a failed detection, even if it's accurate. This extended what I knew from forecasting into physical systems, where the deadline is set by physics, not by convenience.</li>
+          <li><strong>Data volume is not data diversity.</strong> Thousands of windows from similar motions can represent far less than hundreds of windows from independent scenarios. Differences between scenarios exist that I can't see but the training data can.</li>
+          <li><strong>Technical performance isn't user performance.</strong> The fatigue feedback is the same lesson FTC and Parkoo kept teaching: a system that works as specified can still fail the person using it.</li>
+        </ul>
+      </div>
+      <aside class="pnote">
+        <div class="pb">
+          <div class="bt">Discussion — one honest unknown</div>
+          <p>The "one scenario" feedback may describe an earlier version of the training pipeline — the final code already generates varied scenarios. The chronology isn't confirmed, so no claim is made here about which version the reviewers saw.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ PP PATH ============ -->
+    <section class="psec" id="pp-path">
+      <div class="pbody">
+        <h2 class="part">Toward publishable results</h2>
+        <p class="part-sub">The gap between "the demo works" and "the claim holds" — and the plan to close it.</p>
+        <ol>
+          <li><strong>Held-out evaluation.</strong> Freshly generated scenarios with unseen parameters and multiple random seeds; report per-class precision/recall, false alarms per minute, and — the headline metric — the <strong>detection-latency distribution</strong>: time from flail onset to force release.</li>
+          <li><strong>Baselines.</strong> A plain velocity threshold and logistic regression. If the two-feature model doesn't beat a simple threshold at matched false-alarm rate, that's the finding — the tremor feature would be doing nothing.</li>
+          <li><strong>Sensitivity analysis.</strong> Sweep sensor noise, filter length, and window length. The window length trades accuracy against latency directly; that tradeoff curve is the most useful plot the project can produce.</li>
+          <li><strong>Fatigue management</strong> (per the feedback): resistance that decays with cumulative work done against the device, with the duty cycle as a tunable — designed and tested in the same simulation first.</li>
+          <li><strong>A small real-IMU pilot.</strong> A wrist-worn IMU recording scripted normal motions and safely-performed fast motions — even a small real dataset tests whether the simulated noise model resembles reality.</li>
+          <li><strong>Related work.</strong> IMU-based fall and seizure detection, and exoskeleton safety-release mechanisms — the literatures this detector actually belongs to.</li>
+        </ol>
+        <p>The claim worth publishing is narrow and testable: <em>a two-feature linear detector on noisy IMU data can release a wearable's forces within X&nbsp;ms of flail onset at Y false alarms per hour</em> — with X and Y measured on data the model never saw, against baselines, with the latency-accuracy tradeoff mapped.</p>
+      </div>
+      <aside class="pnote">
+        <div class="pb">
+          <div class="bt">Discussion — the real contribution</div>
+          <p>Flail detection accuracy is nearly free (fast chaotic motion is obvious — eventually). The contribution, if there is one, is <strong>latency</strong>: detecting early enough, on noisy filtered estimates, for the release to matter. That's why latency distribution — not accuracy — leads the evaluation plan.</p>
+        </div>
+      </aside>
+    </section>
 
     </div>
   </div>
