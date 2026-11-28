@@ -1,6 +1,14 @@
 # Private source materials — never publish
 *.docx
-Thomas person website – Thomas Moody.html
+Thomas person website*.html
+
+# Raw source media at repo root (web-ready copies live in assets/)
+/*.mov
+/*.MOV
+/*.heic
+/*.HEIC
+/*.png
+/*.PNG
 
 # OS noise
 .DS_Store
