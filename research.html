@@ -131,6 +131,16 @@
         <h4>Two architectures, two sequencing strategies</h4>
         <p>Hardware: either two manipulators divide the work (one holds the space, one inserts — the bimanual approach), or a single mechanism does both. I pursue the single-system architecture: one end effector that creates the gap and inserts the object, tightly coupled — because once the gap exists the tool is already there, and insertion follows without a second device or a separate approach motion.</p>
         <p>Sequencing: either the inserted object wedges its own space open as it enters (create-and-push — the failure mode behind industrial stow damage), or the system opens the space first, evaluates feasibility, and only then inserts. I argue the second is superior: it prevents forcing an object into insufficient space, and lets the robot abandon infeasible attempts instead of jamming. The combination — single mechanism <em>plus</em> create → evaluate → insert sequencing — is, to my knowledge, not yet characterized in the literature.</p>
+        <div class="fig-grid">
+          <figure class="fig">
+            <img src="assets/research/inserter-proto-1.jpg" alt="Early book-inserter prototype with plywood plates on a linear carriage" loading="lazy">
+            <figcaption>Early inserter prototype: plywood plates on a linear carriage. Under compression load the wood plates flexed — the first encounter with the bendy-material problem.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/research/inserter-proto-2.jpg" alt="Later inserter prototype mounted on the mecanum-wheel drivebase" loading="lazy">
+            <figcaption>A later prototype mounted on the drivebase. The plates went from wood to plastic and eventually to a metal plate as each softer material bent under load.</figcaption>
+          </figure>
+        </div>
         <h4>Contributions</h4>
         <ol>
           <li><strong>An empirical force model</strong> of gap creation in compressed arrays — spreading force vs. compression preload, friction, object count, and compliance — with a validated feasibility threshold. The core scientific contribution: prior planning work assumes this physics rather than measuring it.</li>
