@@ -73,9 +73,6 @@
   .card .pic{position:relative;aspect-ratio:4/3;background:var(--navy-2);overflow:hidden;border-bottom:3px solid var(--acc);}
   .card .pic svg,.card .pic img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.18,1);}
   .card:hover .pic svg,.card:hover .pic img{transform:scale(1.03);}
-  .card .num{position:absolute;top:14px;left:16px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#fff;
-    background:rgba(15,27,46,.7);border:1px solid rgba(255,255,255,.2);padding:4px 9px;border-radius:20px;backdrop-filter:blur(4px);}
-  .card .num b{color:var(--acc);font-weight:500;}
   .card .status{position:absolute;top:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
     color:#fff;background:rgba(15,27,46,.7);border:1px solid rgba(255,255,255,.2);padding:5px 9px;border-radius:20px;backdrop-filter:blur(4px);}
   .card .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;}
@@ -128,14 +125,13 @@
     <a class="card" href="research-shelving.html" data-acc="amber" style="--acc:#f2a93b;">
       <div class="pic">
         <img src="assets/research/card-shelving.jpg" alt="Live camera feed from the shelving robot: computer vision outlines each book border in green and marks the target insertion gap with a red line" loading="lazy">
-        <span class="num mono"><b>01</b> / 02</span>
-        <span class="status mono">Hardware · in progress</span>
+        <span class="status mono">End-to-end robotic system · in progress</span>
       </div>
       <div class="body">
         <div class="ey">Autonomous shelving</div>
         <h2>Gap creation &amp; insertion in compressed arrays</h2>
-        <p>One end effector that opens a gap between tightly packed books and inserts a new one — and an empirical force model that lets the robot decide, before it pushes, whether the insertion is feasible. Bench built, first force sweeps collected.</p>
-        <div class="chips"><span class="chip">Force modeling</span><span class="chip">Computer vision</span><span class="chip">Test bench</span></div>
+        <p>An end-to-end robotic system with an innovative space-saving end effector that opens a gap between tightly packed books and inserts a new one via a single continuous motion — and an empirical force model that lets the robot decide, before it pushes, whether the insertion is feasible.</p>
+        <div class="chips"><span class="chip">Force modeling</span><span class="chip">Computer vision</span><span class="chip">Feasibility prediction</span></div>
         <span class="go">Read the research <span class="arr">→</span></span>
       </div>
     </a>
@@ -144,15 +140,14 @@
     <a class="card" href="research-posture.html" data-acc="teal" style="--acc:#2bb3a4;">
       <div class="pic">
         <img src="assets/research/card-posture.jpg" alt="Left: a person hunched over a laptop; right: a person wearing a back-worn exoskeleton — the posture problem and the wearable concept" loading="lazy">
-        <span class="num mono"><b>02</b> / 02</span>
         <span class="status mono">Simulation stage</span>
       </div>
       <div class="body">
         <div class="ey">Wearable robotics</div>
         <h2>The Posture Perfector: a safety system that lets go</h2>
-        <p>A simulated wearable that stretches chest muscles and resists backward arm movement — gated by a machine-learned flail detector that releases every force the moment the user moves protectively.</p>
+        <p>A simulated wearable that stretches chest muscles and resists backward arm movement — with a machine-learned safety layer that watches IMU motion data for falls and flailing and must release the device's force within 150&nbsp;ms. Stress-tested on two real fall datasets, then redesigned from the findings.</p>
         <div class="chips"><span class="chip">Simulation</span><span class="chip">IMU sensing</span><span class="chip">ML safety gate</span></div>
-        <span class="go">Open the project <span class="arr">→</span></span>
+        <span class="go">Read the research <span class="arr">→</span></span>
       </div>
     </a>
 
