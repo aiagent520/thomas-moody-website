@@ -16,524 +16,251 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body class="research">
+<style>
+  :root{
+    --paper:#f3f5f9;
+    --card:#ffffff;
+    --ink:#101826;
+    --muted:#4b5a72;
+    --faint:#7b889c;
+    --rule:#d9dfe9;
+    --navy:#0f1b2e;
+    --navy-2:#132339;
+    --navy-ink:#eef3fb;
+    --navy-muted:#aebdd6;
+    --grid:rgba(120,160,220,.14);
+    --amber:#f2a93b;
+    --teal:#2bb3a4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:'Hanken Grotesk',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
 
-<header class="banner">
-  <div class="wrap-wide">
-    <nav class="banner-nav">
-      <a href="index.html" class="nm" style="color:var(--ink-dark)">Thomas Moody</a>
-      <span class="links">
-        <a href="ftc.html">FTC</a>
-        <a href="research.html" class="here">Robotics Research</a>
-        <a href="parkoo.html">Parkoo</a>
-        <a href="mailto:thomas.moody678@gmail.com">Contact</a>
-      </span>
+  /* ===== TOP BAR ===== */
+  .topbar{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.06);}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;height:44px;}
+  .brand{font-weight:700;font-size:14px;color:#fff;letter-spacing:-.01em;}
+  .nav{display:flex;gap:20px;align-items:center;}
+  .nav a{font-size:13px;color:var(--navy-muted);padding:4px 0;border-bottom:1px solid transparent;transition:.18s;}
+  .nav a:hover{color:#fff;}
+  .nav a[aria-current="page"]{color:#fff;border-bottom-color:#fff;}
+  @media(max-width:640px){.nav{gap:14px;}.nav a{font-size:12px;}}
+
+  /* ===== HERO ===== */
+  .hero{background:var(--navy);color:var(--navy-ink);padding:34px 0 40px;border-bottom:3px solid var(--amber);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:500;}
+  .hero h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(38px,5.4vw,56px);line-height:1;letter-spacing:-.025em;color:#fff;margin-top:14px;}
+  .hero p{color:var(--navy-muted);font-size:17px;max-width:62ch;margin-top:16px;}
+  .hero p em{color:#dbe6f6;}
+
+  /* ===== PROJECT CARDS ===== */
+  .picker{padding:44px 0 72px;}
+  .picker-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px;}
+  .picker-head .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);}
+  .picker-head .hint{font-size:13px;color:var(--faint);}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  @media(max-width:760px){.cards{grid-template-columns:1fr;}}
+
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+    transition:transform .3s cubic-bezier(.22,.61,.18,1),box-shadow .3s,border-color .3s;--acc:var(--amber);}
+  .card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(16,24,38,.35);border-color:#c7d0de;outline:none;}
+  .card:focus-visible{box-shadow:0 0 0 3px var(--acc),0 18px 40px -22px rgba(16,24,38,.35);}
+  .card .pic{position:relative;aspect-ratio:4/3;background:var(--navy-2);overflow:hidden;border-bottom:3px solid var(--acc);}
+  .card .pic svg,.card .pic img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.22,.61,.18,1);}
+  .card:hover .pic svg,.card:hover .pic img{transform:scale(1.03);}
+  .card .num{position:absolute;top:14px;left:16px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#fff;
+    background:rgba(15,27,46,.7);border:1px solid rgba(255,255,255,.2);padding:4px 9px;border-radius:20px;backdrop-filter:blur(4px);}
+  .card .num b{color:var(--acc);font-weight:500;}
+  .card .status{position:absolute;top:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:#fff;background:rgba(15,27,46,.7);border:1px solid rgba(255,255,255,.2);padding:5px 9px;border-radius:20px;backdrop-filter:blur(4px);}
+  .card .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;}
+  .card .ey{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8a5a0f;font-weight:500;}
+  .card[data-acc="teal"] .ey{color:#0f6f66;}
+  .card h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(24px,2.4vw,31px);line-height:1.05;letter-spacing:-.02em;margin-top:10px;}
+  .card p{color:var(--muted);font-size:15.5px;margin-top:12px;max-width:46ch;}
+  .card .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;}
+  .card .chip{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--rule);padding:4px 9px;border-radius:20px;}
+  .card .go{display:inline-flex;align-items:center;gap:10px;margin-top:auto;padding-top:22px;font-weight:600;font-size:14.5px;color:var(--ink);}
+  .card .go .arr{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--navy);font-size:14px;transition:transform .3s;}
+  .card:hover .go .arr{transform:translateX(4px);}
+
+  /* ===== FOOT NOTE ===== */
+  .note{border-top:1px solid var(--rule);padding:28px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--faint);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html">Thomas Moody</a>
+    <nav class="nav" aria-label="Site">
+      <a href="ftc.html">FTC</a>
+      <a href="research.html" aria-current="page">Robotics Research</a>
+      <a href="parkoo.html">Parkoo</a>
+      <a href="mailto:thomas.moody678@gmail.com">Contact</a>
     </nav>
   </div>
+</div>
+
+<header class="hero">
   <div class="wrap">
-    <div class="banner-head">
-      <div class="kicker">Independent research — robotics</div>
-      <h1>Robotics Research</h1>
-      <p class="sub">Two projects about robots deciding when <em>not</em> to apply force: a shelving system that measures force to judge, <em>before it pushes</em>, whether an insertion is possible — and a simulated wearable whose safety system must decide <em>fast enough</em> to let go.</p>
-    </div>
+    <div class="eyebrow">Independent research — two projects</div>
+    <h1>Robotics Research</h1>
+    <p>Two projects about robots deciding when <em>not</em> to apply force: a shelving system that measures force to judge, <em>before it pushes</em>, whether an insertion is possible — and a simulated wearable whose safety system must decide <em>fast enough</em> to let go. Pick one to read the full writeup.</p>
   </div>
 </header>
 
-<main>
-  <div class="wrap layout">
+<main class="wrap picker">
+  <div class="picker-head">
+    <span class="lbl">Choose a project</span>
+    <span class="hint">Each opens its own page</span>
+  </div>
 
-    <nav class="toc" aria-label="On this page">
-      <div class="toc-t">On this page</div>
-      <div class="toc-p">01 · Gap creation</div>
-      <a class="grp" href="#abstract">Abstract</a>
-      <a class="grp" href="#review">Review of the field</a>
-      <a class="grp" href="#introduction">Introduction</a>
-      <a class="grp" href="#method">Method</a>
-      <a class="grp" href="#cv">Computer vision</a>
-      <a class="grp" href="#testbench">Test bench</a>
-      <a class="grp" href="#data">Experiment data</a>
-      <a class="grp" href="#conclusion">Conclusion</a>
-      <a class="grp" href="#references">References</a>
-      <a class="grp" href="#lessons">What building it taught me</a>
-      <a href="#torque">Torque-to-weight</a>
-      <a href="#sensing">Force from a bending plate</a>
-      <a href="#build-first">Build before measuring</a>
-      <a class="grp" href="#journal">Journal</a>
-      <div class="toc-p">02 · Posture Perfector</div>
-      <a class="grp" href="#pp-overview">Overview &amp; status</a>
-      <a class="grp" href="#pp-system">Simulation &amp; safety detector</a>
-      <a class="grp" href="#pp-results">Results — and their limits</a>
-      <a class="grp" href="#pp-feedback">Feedback &amp; lessons</a>
-      <a class="grp" href="#pp-path">Toward publishable results</a>
-    </nav>
+  <div class="cards">
 
-    <div class="content">
-
-    <div class="proj" id="gap" style="margin-top:0;padding-top:0;border-top:none">
-      <div class="pk">Project 01 · Autonomous shelving — hardware, in progress</div>
-      <h2>Gap creation &amp; insertion in compressed arrays</h2>
-    </div>
-
-    <p class="lede">The observation driving the whole project: two gaps of the same size can require very different forces to open, depending on friction and how tightly the row is packed. Geometry alone can't tell a robot whether continuing is feasible — force measured during the initial spread might. So instead of assuming the contact physics, I'm measuring it: how spreading force scales with compression preload, friction, object count, and object compliance.</p>
-    <p class="note"><strong>Status (November 2026):</strong> benchtop apparatus built; first round of force-versus-gap data collected while varying preload (with weights) and friction (with interchangeable cover surfaces); not yet analyzed. Everything below the abstract is a research <em>plan</em> — the force curve and feasibility boundary are hypotheses and objectives, not findings.</p>
-    <div class="resources">
-      <a href="https://github.com/aiagent520/RoboCode" target="_blank" rel="noopener">Code — RoboCode on GitHub ↗</a>
-    </div>
-
-    <!-- ============ ABSTRACT ============ -->
-    <section class="psec" id="abstract">
-      <div class="pbody">
-        <h2 class="part">Abstract</h2>
-        <p class="part-sub">From the working draft: <em>Coupled Gap Creation and Insertion for Autonomous Shelving of Objects in Compressed Arrays</em>.</p>
-        <p>Robots are increasingly asked to organize unstructured human environments — homes, warehouses, and retail shelves — where the available space rarely matches the object being placed. Reliable placement therefore requires the robot first to create space and then to insert the object. This project develops an empirical force model of gap creation in compressed object arrays — measuring how spreading force scales with compression, friction, object count, and object compliance — together with a validated feasibility threshold. Building on this model: an end-effector mechanism that both creates a gap and inserts an object, a physics-grounded feasibility algorithm that aborts impossible inserts or inserts predicted to cause damage, and an end-to-end system that validates all three on real hardware. The system is characterized across the range from rigid to deformable objects and from loosely held to tightly compressed arrays, using a library book-shelving task as the primary testbed.</p>
+    <!-- ===== PROJECT 01: AUTONOMOUS SHELVING ===== -->
+    <a class="card" href="research-shelving.html" data-acc="amber" style="--acc:#f2a93b;">
+      <div class="pic">
+        <svg viewBox="0 0 800 600" role="img" aria-label="Illustration of a row of tightly packed books with a gripper opening a gap to insert one more" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="g1" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(120,160,220,.14)" stroke-width="1"></path></pattern>
+          </defs>
+          <rect width="800" height="600" fill="#132339"></rect>
+          <rect width="800" height="600" fill="url(#g1)"></rect>
+          <!-- shelf -->
+          <rect x="60" y="470" width="680" height="16" rx="3" fill="#2a3b57"></rect>
+          <rect x="60" y="486" width="680" height="6" fill="#1a2940"></rect>
+          <!-- books left -->
+          <g>
+            <rect x="80" y="230" width="52" height="240" rx="3" fill="#3a4e70"></rect>
+            <rect x="136" y="250" width="44" height="220" rx="3" fill="#4c6388"></rect>
+            <rect x="184" y="215" width="58" height="255" rx="3" fill="#2f4262"></rect>
+            <rect x="246" y="260" width="40" height="210" rx="3" fill="#5a729a"></rect>
+            <rect x="290" y="238" width="50" height="232" rx="3" fill="#3a4e70"></rect>
+            <!-- spine lines -->
+            <rect x="96" y="260" width="20" height="4" fill="#aebdd6" opacity=".6"></rect>
+            <rect x="198" y="245" width="30" height="4" fill="#aebdd6" opacity=".6"></rect>
+            <rect x="302" y="268" width="26" height="4" fill="#aebdd6" opacity=".6"></rect>
+          </g>
+          <!-- gap -->
+          <rect x="344" y="200" width="96" height="270" fill="#0f1b2e" opacity=".55"></rect>
+          <!-- books right -->
+          <g>
+            <rect x="444" y="244" width="48" height="226" rx="3" fill="#4c6388"></rect>
+            <rect x="496" y="222" width="56" height="248" rx="3" fill="#2f4262"></rect>
+            <rect x="556" y="256" width="42" height="214" rx="3" fill="#5a729a"></rect>
+            <rect x="602" y="236" width="54" height="234" rx="3" fill="#3a4e70"></rect>
+            <rect x="660" y="250" width="50" height="220" rx="3" fill="#4c6388"></rect>
+            <rect x="508" y="252" width="30" height="4" fill="#aebdd6" opacity=".6"></rect>
+            <rect x="614" y="266" width="28" height="4" fill="#aebdd6" opacity=".6"></rect>
+          </g>
+          <!-- spreader plates -->
+          <rect x="340" y="210" width="10" height="250" rx="2" fill="#f2a93b"></rect>
+          <rect x="434" y="210" width="10" height="250" rx="2" fill="#f2a93b"></rect>
+          <!-- force arrows -->
+          <g stroke="#f2a93b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M392 330 H352"></path><path d="M364 318 L352 330 L364 342"></path>
+            <path d="M392 330 H432"></path><path d="M420 318 L432 330 L420 342"></path>
+          </g>
+          <!-- arm from above -->
+          <rect x="384" y="60" width="16" height="150" rx="4" fill="#aebdd6"></rect>
+          <rect x="334" y="196" width="116" height="16" rx="4" fill="#dbe6f6"></rect>
+          <!-- incoming book -->
+          <rect x="370" y="80" width="44" height="120" rx="3" fill="#f2a93b" opacity=".25" stroke="#f2a93b" stroke-width="3" stroke-dasharray="8 8"></rect>
+          <!-- readout -->
+          <g font-family="JetBrains Mono, monospace" font-size="18" fill="#f2a93b">
+            <text x="520" y="110">F(gap) = ?</text>
+            <text x="520" y="140" fill="#aebdd6" font-size="14">preload · friction · n · compliance</text>
+          </g>
+        </svg>
+        <span class="num mono"><b>01</b> / 02</span>
+        <span class="status mono">Hardware · in progress</span>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation &amp; discussion</div>
-          <p><strong>In one sentence:</strong> measure the physics of pushing books apart well enough that a robot can tell, from the first few millimetres of force response, whether an insertion will succeed — and stop before anything is damaged.</p>
-          <p>Four deliverables: the force model, a one-tool gap-and-insert mechanism, the feasibility check, and an end-to-end demo. Only the first three are claimed as contributions; the demo is validation.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ REVIEW OF THE FIELD ============ -->
-    <section class="psec" id="review">
-      <div class="pbody">
-        <h2 class="part">Review of the field</h2>
-        <p class="part-sub">Where current systems stop, and why the packed-insertion step is still open.</p>
-        <p><strong>Shelf manipulation and collapse prediction.</strong> Motoda et al. built the closest prior system — the only published shelf-replenishment pipeline on a real robot. It detects the arrangement from a depth image, predicts where objects would collapse, and inserts using a bimanual robot. Crucially, it does not solve packed-space creation: it inserts only where excess space already exists or can be opened by relocating whole objects, and the authors restrict manipulation specifically to avoid object contact — the method requires minimum free space and breaks down in narrow, dense shelves. The decisive difference is the basis for the decision: their system reasons from a vision-predicted collapse map and performs no force measurement. That is exactly where this project begins.</p>
-        <p><strong>Pushing and singulation.</strong> Well studied, but in the inverse direction: clearing or repositioning objects to <em>extract</em> a target, not to create space to <em>insert</em> one — and contact is usually learned around rather than modeled. Dong &amp; Rodriguez's tactile dense box-packing is strong insertion work, but it requires a pre-existing gap; this project targets the missing step of creating the gap such methods assume.</p>
-        <p><strong>Compliant hardware traditions.</strong> From the Remote Center of Compliance and the peg-in-hole literature: a passive elastic element that lets contact forces guide a part into place. That principle is behind the thin (~1&nbsp;mm) compliant lead-in tip here, which bends to seat itself into the seam between two books — except the target is not a fixed machined hole but a gap between movable, compressed neighbors that is being formed as we go. Fin Ray–effect grippers contribute the same idea of structural compliance, applied here not as fingers but as a flat lead-in that guides the spreading plates in behind it. In both traditions compliance tolerates uncertainty; the contribution here is not the compliance but the measured physics of the gap it helps open.</p>
-        <p><strong>Planning and optimization.</strong> Lin et al. formulate bookshelf insertion as a mixed-integer program — purely geometric: rigid rectangles, no contact forces, no compression, no friction. Yang &amp; Campolo's HapticRRT is the closest work to model spreading, but it <em>assumes</em> a smooth analytical contact-stiffness function because the planner needs a differentiable potential. That assumption is precisely what this study tests: do real compressed arrays behave as such models presume, and where does the assumption break? Ren et al. handle the inverse problem — compliant extraction from clutter — not insertion into it.</p>
-        <p><strong>The gap in the field.</strong> Prior work either avoids the problem (ASRS, Motoda), learns around the contact (pushing/RL), assumes the gap exists (Dong), treats insertion as pure geometry (Lin), assumes the stiffness rather than measuring it (Yang &amp; Campolo), or solves extraction instead (Ren). What's missing is a measured, physics-grounded model of gap creation in compressed arrays, realized by a single compliant end effector under a feasibility check, validated on real hardware.</p>
+      <div class="body">
+        <div class="ey">Autonomous shelving</div>
+        <h2>Gap creation &amp; insertion in compressed arrays</h2>
+        <p>One end effector that opens a gap between tightly packed books and inserts a new one — and an empirical force model that lets the robot decide, before it pushes, whether the insertion is feasible. Bench built, first force sweeps collected.</p>
+        <div class="chips"><span class="chip">Force modeling</span><span class="chip">Computer vision</span><span class="chip">Test bench</span></div>
+        <span class="go">Read the research <span class="arr">→</span></span>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — the benchmark</div>
-          <p>Motoda et al. report <strong>68%</strong> success overall, dropping to <strong>30%</strong> in dense scenes — a concrete baseline a force-grounded method can be compared against.</p>
-          <p>Their restriction (never force objects together) marks the exact boundary of the field; this project deliberately crosses it, instrumented.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — the assumption on trial</div>
-          <p>HapticRRT needs contact stiffness to be a smooth analytic function so its planner can differentiate it. Whether real compressed rows behave that way is an empirical question nobody has measured — it's hypothesis H2 here.</p>
-        </div>
-      </aside>
-    </section>
+    </a>
 
-    <!-- ============ INTRODUCTION ============ -->
-    <section class="psec" id="introduction">
-      <div class="pbody">
-        <h2 class="part">Introduction</h2>
-        <p class="part-sub">The problem, the architectural choices, and what this project claims.</p>
-        <p>When a robot organizes objects, it runs into a recurring problem: the available space does not neatly fit the item being placed. To truly organize, it must <em>create</em> space before placing — reducing the core competency to a two-stage requirement: create space → move the object in. This isn't hypothetical: in Amazon's recent stow system, a specialized robot achieved human-comparable rates but still reported a residual defect category in which an item, during insertion, contacts a neighboring object and is damaged — most notably books, whose pages fold backward on contact. The wider commercial landscape largely <em>avoids</em> tight insertion: automated storage-and-retrieval systems bring entire bins to a human, or store items uncompressed.</p>
-        <h4>Two architectures, two sequencing strategies</h4>
-        <p>Hardware: either two manipulators divide the work (one holds the space, one inserts — the bimanual approach), or a single mechanism does both. I pursue the single-system architecture: one end effector that creates the gap and inserts the object, tightly coupled — because once the gap exists the tool is already there, and insertion follows without a second device or a separate approach motion.</p>
-        <p>Sequencing: either the inserted object wedges its own space open as it enters (create-and-push — the failure mode behind industrial stow damage), or the system opens the space first, evaluates feasibility, and only then inserts. I argue the second is superior: it prevents forcing an object into insufficient space, and lets the robot abandon infeasible attempts instead of jamming. The combination — single mechanism <em>plus</em> create → evaluate → insert sequencing — is, to my knowledge, not yet characterized in the literature.</p>
-        <div class="fig-grid">
-          <figure class="fig">
-            <img src="assets/research/inserter-proto-1.jpg" alt="Early book-inserter prototype with plywood plates on a linear carriage" loading="lazy">
-            <figcaption>Early inserter prototype: plywood plates on a linear carriage. Under compression load the wood plates flexed — the first encounter with the bendy-material problem.</figcaption>
-          </figure>
-          <figure class="fig">
-            <img src="assets/research/inserter-proto-2.jpg" alt="Later inserter prototype mounted on the mecanum-wheel drivebase" loading="lazy">
-            <figcaption>A later prototype mounted on the drivebase. The plates went from wood to plastic and eventually to a metal plate as each softer material bent under load.</figcaption>
-          </figure>
-        </div>
-        <h4>Contributions</h4>
-        <ol>
-          <li><strong>An empirical force model</strong> of gap creation in compressed arrays — spreading force vs. compression preload, friction, object count, and compliance — with a validated feasibility threshold. The core scientific contribution: prior planning work assumes this physics rather than measuring it.</li>
-          <li><strong>A single-end-effector mechanism</strong> that both creates the gap and inserts the object. The coupling is expected to reduce cycle time — a benefit tested directly, not assumed.</li>
-          <li><strong>A physics-grounded feasibility algorithm</strong> that evaluates whether an insertion is feasible <em>before</em> committing, derived from the measured model.</li>
-          <li><strong>End-to-end validation on real hardware</strong> — a detect → create → insert system on a library book-shelving task. Validation of the three contributions, not a contribution in itself.</li>
-        </ol>
-        <p>Framing note: rather than a few discrete categories ("loose vs. tight"), the problem is posed in the continuous physical variables that govern it — compression preload above all. One distinction stays categorical: whether force transmits <em>predictably</em> through the row (rigid regime) or degrades as neighbors conform around the spreader (compliant regime). Locating that boundary is itself one aim of the study.</p>
+    <!-- ===== PROJECT 02: POSTURE PERFECTOR ===== -->
+    <a class="card" href="research-posture.html" data-acc="teal" style="--acc:#2bb3a4;">
+      <div class="pic">
+        <svg viewBox="0 0 800 600" role="img" aria-label="Illustration of a back-worn wearable frame aligned along a spine" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="g2" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="rgba(120,160,220,.14)" stroke-width="1"></path></pattern>
+          </defs>
+          <rect width="800" height="600" fill="#132339"></rect>
+          <rect width="800" height="600" fill="url(#g2)"></rect>
+          <!-- torso silhouette -->
+          <path d="M400 70 c-70 0 -120 50 -130 120 l-30 250 c-6 50 40 90 160 90 s166 -40 160 -90 l-30 -250 c-10 -70 -60 -120 -130 -120z" fill="#1d3050"></path>
+          <!-- head -->
+          <circle cx="400" cy="48" r="34" fill="#2a3b57"></circle>
+          <!-- spine curve (slouched, faint) -->
+          <path d="M400 95 c30 70 -40 150 -10 240 c20 60 -10 120 -20 180" fill="none" stroke="#5a729a" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 12" opacity=".7"></path>
+          <!-- spine corrected -->
+          <path d="M400 95 v420" fill="none" stroke="#aebdd6" stroke-width="8" stroke-linecap="round"></path>
+          <!-- vertebrae -->
+          <g fill="#dbe6f6">
+            <circle cx="400" cy="140" r="7"></circle><circle cx="400" cy="190" r="7"></circle><circle cx="400" cy="240" r="7"></circle>
+            <circle cx="400" cy="290" r="7"></circle><circle cx="400" cy="340" r="7"></circle><circle cx="400" cy="390" r="7"></circle><circle cx="400" cy="440" r="7"></circle>
+          </g>
+          <!-- frame -->
+          <g fill="none" stroke="#2bb3a4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M340 130 v330"></path><path d="M460 130 v330"></path>
+            <path d="M340 200 H460"></path><path d="M340 330 H460"></path><path d="M340 460 H460"></path>
+          </g>
+          <!-- shoulder straps -->
+          <g fill="none" stroke="#2bb3a4" stroke-width="8" stroke-linecap="round" opacity=".85">
+            <path d="M340 130 c-40 -30 -60 -60 -50 -90"></path><path d="M460 130 c40 -30 60 -60 50 -90"></path>
+          </g>
+          <!-- actuators -->
+          <g fill="#2bb3a4">
+            <rect x="320" y="250" width="40" height="60" rx="8"></rect>
+            <rect x="440" y="250" width="40" height="60" rx="8"></rect>
+          </g>
+          <g fill="#0f1b2e"><circle cx="340" cy="280" r="8"></circle><circle cx="460" cy="280" r="8"></circle></g>
+          <!-- sensor dots -->
+          <g fill="#f2a93b"><circle cx="400" cy="200" r="6"></circle><circle cx="400" cy="330" r="6"></circle><circle cx="400" cy="460" r="6"></circle></g>
+          <!-- angle readout -->
+          <g font-family="JetBrains Mono, monospace" fill="#2bb3a4" font-size="18">
+            <text x="540" y="110">θ = 4.2°</text>
+            <text x="540" y="140" fill="#aebdd6" font-size="14">IMU · release latency</text>
+          </g>
+          <g font-family="JetBrains Mono, monospace" fill="#5a729a" font-size="14">
+            <text x="110" y="540">slouched</text>
+            <text x="110" y="520" fill="#dbe6f6">corrected</text>
+          </g>
+          <line x1="80" y1="515" x2="100" y2="515" stroke="#aebdd6" stroke-width="6" stroke-linecap="round"></line>
+          <line x1="80" y1="535" x2="100" y2="535" stroke="#5a729a" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 8"></line>
+        </svg>
+        <span class="num mono"><b>02</b> / 02</span>
+        <span class="status mono">Simulation stage</span>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation — sequencing</div>
-          <span class="f">create → evaluate → insert<br>&nbsp;&nbsp;vs.<br>create-and-push</span>
-          <p>The evaluate step is the whole bet: it costs a pause mid-gap, and buys the ability to abort before damage. Phase 5 of the protocol measures whether the pause actually costs anything once the tool no longer has to re-approach.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — why continuous variables</div>
-          <p>Collapsing preload into "loose vs. tight" would throw away exactly the information the study exists to find. The only categorical variable kept is the rigid ↔ compliant transmission regime — because it decides whether the force model applies at all.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ METHOD ============ -->
-    <section class="psec" id="method">
-      <div class="pbody">
-        <h2 class="part">Method</h2>
-        <p class="part-sub">Pre-registered hypotheses, controlled variables, and a six-phase protocol (~1,860 trials plus ~200 calibration trials).</p>
-        <h4>Hypotheses</h4>
-        <ul>
-          <li><strong>H1 — force law.</strong> Spreading force follows a low-dimensional empirical model in preload, friction, and object count (see the notation bubble). Falsifiable on held-out conditions.</li>
-          <li><strong>H2 — regime boundary.</strong> There is a detectable boundary between rigid transmission (tight trial-to-trial scatter) and compliant absorption (scatter blows up), locatable as a changepoint rather than a smooth trend.</li>
-          <li><strong>H3 — early probe.</strong> The first few millimetres of the force–gap curve predict final feasibility well enough to act on (target AUC ≥ 0.90 at some truncation depth, using probe forces at most half the damage threshold). This is a go/no-go gate: if it fails offline, the closed-loop phase doesn't run.</li>
-          <li><strong>H4 — curve-based abort beats thresholds.</strong> Identifying the curve online outperforms both a fixed-force and a fixed-slope abort rule <em>at a matched false-abort rate</em>.</li>
-          <li><strong>H5 — coupling is faster.</strong> The single gap-and-insert tool beats a decoupled two-stage baseline on cycle time without losing success rate.</li>
-          <li><strong>H6 — damage characterization.</strong> Descriptive: which conditions damage which object classes, and at what force margins.</li>
-        </ul>
-        <h4>Variables</h4>
-        <table>
-          <tr><th>Variable</th><th>How it's set / measured</th></tr>
-          <tr><td><strong>Compression preload</strong> (primary)</td><td>0–40&nbsp;N (80&nbsp;N exploratory) via a spring-loaded end stop; read by a force sensor before each run.</td></tr>
-          <tr><td><strong>Friction µ</strong></td><td>Swappable cover surfaces — glossy laminate, matte paper, cloth — measured by tilt and drag tests, re-measured every 200 trials for wear.</td></tr>
-          <tr><td><strong>Object count n</strong></td><td>2 / 4 / 8 / 16 objects in the compressed row.</td></tr>
-          <tr><td><strong>Compliance class</strong></td><td>Rigid box / hardcover / paperback / floppy magazine; each class's stiffness probed directly (N/mm over 3&nbsp;mm, 5&nbsp;N cap).</td></tr>
-          <tr><td><strong>Gap width</strong></td><td>Commanded 0 → 25&nbsp;mm; position logged synchronously with force.</td></tr>
-          <tr><td><strong>Damage threshold</strong></td><td>Calibrated <em>first</em>: F<sub>damage</sub> = 10th percentile of press-to-first-damage force per class (15 units each).</td></tr>
-        </table>
-        <h4>Six phases</h4>
-        <ol>
-          <li><strong>Force–displacement mapping</strong> (~760 trials): a preload sweep, a space-filling design across all variables, adaptive sampling near the suspected feasibility boundary, and a held-out validation set whose cell list is hash-committed before any fitting.</li>
-          <li><strong>Regime boundary</strong> (~300 trials): coefficient-of-variation analysis plus changepoint-vs-smooth model comparison.</li>
-          <li><strong>Early-probe feasibility, offline</strong>: recorded curves truncated at 1–8&nbsp;mm; prediction accuracy vs. truncation depth. The H3 go/no-go gate.</li>
-          <li><strong>Closed-loop abort policies</strong> (~480 trials): curve identification vs. fixed-force, fixed-slope, and no-check policies across feasible, borderline, and infeasible conditions.</li>
-          <li><strong>Timing</strong> (~216 paired trials): coupled single tool vs. decoupled two-stage baseline on identical configurations.</li>
-          <li><strong>End-to-end</strong> (100 trials on real library books), with damage judged from video by two independent raters.</li>
-        </ol>
-        <h4>Honesty rules</h4>
-        <ul>
-          <li>Infeasibility-identification rate is always reported alongside the <strong>false-abort rate</strong> — otherwise the system scores perfectly by never inserting.</li>
-          <li>A fixed sentinel configuration is re-run every session; the rig halts if it drifts more than 2&nbsp;SD.</li>
-          <li>Objects retire after 150 trials; friction surfaces are re-measured on a schedule.</li>
-          <li>A clean rejection of H1 is a publishable result, not a failure of the project.</li>
-        </ul>
+      <div class="body">
+        <div class="ey">Wearable robotics</div>
+        <h2>The Posture Perfector: a safety system that lets go</h2>
+        <p>A simulated wearable that stretches chest muscles and resists backward arm movement — gated by a machine-learned flail detector that releases every force the moment the user moves protectively.</p>
+        <div class="chips"><span class="chip">Simulation</span><span class="chip">IMU sensing</span><span class="chip">ML safety gate</span></div>
+        <span class="go">Open the project <span class="arr">→</span></span>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation — the candidate model</div>
-          <span class="f">F_spread(g) =<br>&nbsp;&nbsp;k · µ<sup>a</sup> · F_comp<sup>b</sup> · n<sup>c</sup> · f(g)</span>
-          <p>Candidate exponents a ≈ b ≈ c ≈ 1 — i.e., force roughly proportional to friction × preload × count, with f(g) the shape of the curve over gap width (form selected by information criterion, not assumed).</p>
-          <p><strong>Falsification:</strong> held-out R² &lt; 0.90, or RMSE &gt; 15% of the median paperback damage force.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — why pre-register</div>
-          <p>With one person running ~1,860 trials, the biggest risk is quietly tuning the analysis to the data. Hash-committing the held-out cells and freezing analysis code against simulated data first removes that degree of freedom.</p>
-        </div>
-      </aside>
-    </section>
+    </a>
 
-    <!-- ============ COMPUTER VISION ============ -->
-    <section class="psec" id="cv">
-      <div class="pbody">
-        <h2 class="part">Computer vision: finding book borders</h2>
-        <p class="part-sub">The "detect" half of detect → create → insert — running live on the robot's Raspberry Pi 5.</p>
-        <p>Before the spreader can open a gap, the robot has to know where one book ends and the next begins — and it has to express that border in millimetres along the shelf, not pixels. The detector runs on the Pi and streams an annotated view to a local web page, so I can watch what the robot sees from any device on the network.</p>
-        <figure class="fig">
-          <video src="assets/research/cv-borders.mp4" controls playsinline preload="metadata"></video>
-          <figcaption>Live border detection on my bookshelf: detected borders in green, the target slot in red with its lean angle (here +17°), row ends in orange, gaps leaning too far to insert into in grey. The camera streams at 30 fps while detection runs at ~10 fps, about 96 ms per frame.</figcaption>
-        </figure>
-        <h4>How the detector works</h4>
-        <ul>
-          <li><strong>Find the spine band.</strong> Frames are downscaled to 640&nbsp;px wide, and the horizontal band containing the books is located by where vertical edges and colour saturation concentrate — bare wall above the books has little of either.</li>
-          <li><strong>Estimate the lean field.</strong> Books lean, and neighbouring books lean the same way. A structure-tensor pass estimates the local lean at every x-position along the shelf, so each candidate border is searched at the lean of its neighbours — which stops detected lines from cutting across spines or crossing each other.</li>
-          <li><strong>Score every column.</strong> The band is sheared so candidate borders stand vertical, then every column is scored at once on three cues: a strong edge along the whole line, colour contrast between the spine on the left and the spine on the right, and a dark valley (the shadow in the crack between books). A percentile rule requires the edge to exist along ~70% of the line's length, so large print on a spine can't fake a border. A dark gap between two books counts as one border, not two.</li>
-          <li><strong>Reject non-books.</strong> The colour and texture of the empty wall is learnt from the region above the books, so borders are never placed on bare shelf; a border with bare wood on one side is marked as the <em>end</em> of the row. Gaps leaning more than 30° are flagged as non-insertable.</li>
-          <li><strong>Track over time.</strong> A tracker matches borders frame-to-frame (compensating camera motion by phase correlation), smooths their positions, requires a border to be seen twice before it's shown, and makes the red target "sticky" so it doesn't flicker between neighbouring gaps.</li>
-        </ul>
-        <h4>From pixels to a drive plan</h4>
-        <p>Printed ArUco markers on the shelf lip (30&nbsp;mm squares at known positions) give two things per frame: a homography that converts any image point to millimetres along the shelf, and — via perspective-n-point — the camera's pose: distance from the shelf, lateral position, and yaw. With both, each border gets a real-world coordinate, and a small planner converts the chosen gap into robot commands: turn, drive distance, final turn to face the shelf square-on, and a claw roll matching the gap's lean.</p>
-        <p>The live system runs capture and detection in separate threads, so video stays smooth at 30&nbsp;fps while detection runs as fast as it can (~10&nbsp;fps on the Pi&nbsp;5); the newest detection results are drawn onto every video frame and served as an MJPEG stream.</p>
-        <div class="resources">
-          <a href="https://github.com/aiagent520/RoboCode/tree/main/10.%20Camera%20vision" target="_blank" rel="noopener">Source — 10. Camera vision ↗</a>
-        </div>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation — key tunables</div>
-          <ul>
-            <li><code>MIN_SCORE 0.30</code> — confidence floor per border</li>
-            <li><code>MIN_BOOK_WIDTH 9&nbsp;px</code> @ 640 — thinnest expected book</li>
-            <li><code>INSERT_MAX_LEAN 30°</code> — steeper gaps never targeted</li>
-            <li>score = 0.40·edge + 0.40·contrast + 0.20·valley</li>
-            <li>track: 2 hits to appear, 3 misses to drop</li>
-          </ul>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — what the first live test changed</div>
-          <p>Version 1 relied on detected line segments, and missed borders whenever a crack was low-contrast. Version 2 scores <em>every</em> column of the shelf instead, and adds the lean field and the tracker — all three changes came directly from watching the first live video of the system failing.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ TEST BENCH ============ -->
-    <section class="psec" id="testbench">
-      <div class="pbody">
-        <h2 class="part">Test bench</h2>
-        <p class="part-sub">The instrumented rig the force data comes from — hardware, firmware, and the logging pipeline.</p>
-        <p>The rig holds a row of standardized objects compressed by a spring-loaded end stop; calibrated weights set a known preload, read by a force sensor before each run. Friction is set physically, by swapping cover surfaces on the objects. The spreader is driven by a servo through an Arduino bridge, which streams synchronized force and position samples to a laptop over serial.</p>
-        <p>On the software side, every trial runs through a fixed state machine — <code>APPROACH → ENGAGE → OPEN → HOLD → CLOSE → RETRACT</code> — and writes one HDF5 file: the full force/position time series, every state transition and contact event with timestamps, the complete condition metadata, and the outcome summary (peak force, gap achieved, loading/unloading work, abort flag, damage record). Raw ADC counts are always stored, so trials can be re-calibrated retroactively if a sensor calibration is later revised.</p>
-        <p>Three design decisions matter most. First, the <strong>abort policy is a plug-in</strong>: Phase 1 runs with no abort, and the Phase 4 curve-identification abort drops into the same slot with zero changes to the rig layer — while a hard force ceiling always runs underneath regardless of policy. Second, a <strong>full software simulation</strong> of the rig (following the paper's candidate force model) writes identical HDF5 files, so the analysis pipeline is developed and frozen against simulated data before real data exists — a pre-registration requirement. Third, <strong>drift control</strong>: a fixed sentinel configuration is re-run every session and the rig halts on &gt;2&nbsp;SD drift; objects retire after 150 trials; a weekly step-input check verifies force/position clock sync.</p>
-        <p>The full bench design doc — the per-side force equation <code>F(x) = F₀ + k_s·x + µ·N</code>, every variable with its levels, the ten one-claim-one-plot experiments (~580 trials), calibration procedures, and the force limits each part sets — is published here:</p>
-        <div class="resources">
-          <a href="assets/research/gap-rig-variables.pdf" target="_blank" rel="noopener">Rig variables &amp; experiment plan (PDF) ↗</a>
-        </div>
-        <p class="note">Current state: the bench is built, and the first force-versus-gap sweeps have been collected while varying preload (weights) and friction (cover surfaces). None of it has been analyzed yet.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — honest sensing</div>
-          <p>The current FSR sensor is adequate for contact detection and pipeline bring-up — but <em>not</em> for fitting the force law: its repeatability (±10%+, plus drift and hysteresis) exceeds the 15% error budget by itself.</p>
-          <p>The upgrade path is a beam load cell + HX711 amplifier, for which the firmware hook already exists. HX711 tops out at 80&nbsp;Hz — at 2&nbsp;mm/s quasi-static spreading that's ~40 samples per mm, sufficient, but a disclosed deviation from the protocol's 500&nbsp;Hz spec.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Notation — position truth</div>
-          <p>Without feedback, "position" is the <em>commanded</em> servo position — and under load a hobby servo lags and deflects, which corrupts F(g). Before Phase 1 data counts, position must come from servo feedback or an external sensor, with a measured mm↔pulse calibration.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ EXPERIMENT DATA ============ -->
-    <section class="psec" id="data">
-      <div class="pbody">
-        <h2 class="part">Experiment data</h2>
-        <p class="part-sub">Reserved. Collection has started; nothing has been analyzed, so nothing is reported.</p>
-        <p>This section is deliberately empty for now — by the project's own rules, no curves or fits appear here until the pre-registered analysis runs. When results land, they land here in this order:</p>
-        <ol>
-          <li><strong>Force–displacement curves</strong> from Phase 1: F(g) families across preload, friction, object count, and compliance class, with per-condition scatter shown, not hidden.</li>
-          <li><strong>The fitted force model</strong> — exponents, the selected f(g) shape, and held-out R²/RMSE against the falsification criteria.</li>
-          <li><strong>The regime boundary</strong> — where trial-to-trial scatter transitions from tight to wide, and whether a changepoint model beats a smooth one.</li>
-          <li><strong>Feasibility results</strong> — early-probe AUC vs. probe depth (the H3 gate), then the abort-policy confusion matrices with false-abort rates attached.</li>
-          <li><strong>Timing and end-to-end results</strong> — coupled vs. decoupled cycle times, and the 100-trial real-book run.</li>
-        </ol>
-        <p>Dated progress — including the raw collection sessions already done — is tracked in the <a href="#journal">journal</a> below in the meantime.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — why the empty section</div>
-          <p>Posting the section headings before the numbers is intentional: it commits publicly to <em>what</em> will be reported — including the unflattering parts (scatter, false aborts, held-out error) — before knowing how the numbers look.</p>
-          <p>If H1 is rejected cleanly, that result gets reported here with the same prominence a confirmation would get.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ CONCLUSION ============ -->
-    <section class="psec" id="conclusion">
-      <div class="pbody">
-        <h2 class="part">Conclusion</h2>
-        <p class="part-sub">What this project would mean if it works — and what it contributes if it doesn't.</p>
-        <p>If the measurements support the hypotheses, the claim is specific: a robot can decide whether a tight insertion is feasible from a few millimetres of measured force response — before committing, before damage — and a single end effector can both open the gap and insert the object faster than a two-stage system. That would replace an assumption that current planners bake in (smooth, known contact stiffness) with a measured model and a tested decision rule.</p>
-        <p>If the force law fails on held-out conditions, the project still produces the first systematic force–displacement dataset of gap creation in compressed arrays, and a map of where the rigid-transmission assumption breaks — which is precisely the information planner-side work like HapticRRT currently has to assume. Success here is not inserting every time; it is <em>knowing when not to</em>, and being able to show the false-abort rate that honesty costs.</p>
-        <p>Next milestone: analyze the Phase-1 sweeps already collected. Results will appear in the <a href="#data">data section</a> and the <a href="#journal">journal</a> before they appear anywhere else.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — the definition of success</div>
-          <p>A system that never inserts scores a perfect damage rate; a system that always inserts scores a perfect attempt rate. Both are useless. The only honest score is the pair: infeasibility caught <em>and</em> feasible insertions wrongly abandoned — reported together, always.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ REFERENCES ============ -->
-    <section class="psec" id="references">
-      <div class="pbody">
-        <h2 class="part">References</h2>
-        <ol class="refs">
-          <li>N. Hudson, J. Hooks, R. Warrier, et al., "Stow: Robotic Packing of Items into Fabric Pods," Amazon Robotics, arXiv:2505.04572, 2025.</li>
-          <li>K. Motoda et al., "Bimanual Shelf Picking Planner Based on Collapse Prediction," IEEE CASE, 2021.</li>
-          <li>K. Motoda et al., "Shelf Replenishment Based on Object Arrangement Detection and Collapse Prediction for Bimanual Manipulation," Robotics (MDPI) 11(5), 2022.</li>
-          <li>M. Dogar and S. Srinivasa, "A Framework for Push-Grasping in Clutter," RSS, 2011.</li>
-          <li>Jiang et al., "Learning to Singulate Objects in Packed Environments," ISRR, 2024.</li>
-          <li>T. Stüber, C. Houseago, S. Hauser, "Let's Push Things Forward: A Survey on Robot Pushing," Frontiers in Robotics and AI, 2020.</li>
-          <li>S. Dong and A. Rodriguez, "Tactile-Based Insertion for Dense Box-Packing," IROS, 2019.</li>
-          <li>C. Xydas and I. Kao, "Modeling of Contact Mechanics and Friction Limit Surfaces for Soft Fingers," IJRR, 1999.</li>
-          <li>W. Crooks et al., "Fin Ray Effect Inspired Soft Robotic Gripper," Frontiers in Robotics and AI, 2016.</li>
-          <li>X. Yang et al., "A 3D-Printed Fin Ray Effect Inspired Soft Robotic Gripper with Force Feedback," Micromachines, 2021.</li>
-          <li>X. Zhou et al., "Library On-Shelf Book Segmentation and Recognition Based on Deep Visual Features," Information Processing &amp; Management, 2022.</li>
-          <li>X. Lin, G. I. Fernandez, D. W. Hong, "Benchmark Results for Bookshelf Organization Problem as Mixed Integer Nonlinear Program…," arXiv:2208.13158, 2022.</li>
-          <li>X. Lin et al., "Evaluating Data-driven Performances of Mixed Integer Bilinear Formulations for Book Placement Planning," arXiv:2406.04616, 2024.</li>
-          <li>L. Yang, H.-T. Nguyen, D. Yu, C. Lv, D. Campolo, "Haptic Rapidly-Exploring Random Trees (HapticRRT)," arXiv:2506.00351, 2025.</li>
-          <li>K. Ren, G. Wang, A. S. Morgan, K. Hang, "Collision-inclusive Manipulation Planning for Occluded Object Grasping via Compliant Robot Motions," arXiv:2412.06983, 2024.</li>
-          <li>D. E. Whitney, "Quasi-Static Assembly of Compliantly Supported Rigid Parts," ASME J. Dyn. Sys., Meas., Control 104(1), 1982 (Remote Center of Compliance).</li>
-        </ol>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — start here</div>
-          <p>Three to read first: Motoda 2022 [3] for the closest system and its limits, Amazon Stow [1] for the industrial failure mode that motivates the feasibility check, and HapticRRT [14] for the stiffness assumption this study puts to the test.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ LESSONS ============ -->
-    <h2 class="part" id="lessons">What building it taught me</h2>
-    <p class="part-sub">Lessons from the hardware itself — the parts a proposal doesn't capture.</p>
-
-    <details class="sec" id="torque">
-      <summary><span class="no">01</span> The torque-to-weight problem, discovered the hard way <span class="tick">+</span></summary>
-      <div class="sec-body">
-        <p>I first wondered about this reading a paper — why are all the current humanoid robots doing lightweight activities instead of heavy work? It turns out it's genuinely difficult for a humanoid's arm to produce enough torque for heavy lifting without the arm itself becoming heavy. That's one reason I chose a specialized mechanism instead of two arms.</p>
-        <p>Then I hit the same problem at my own scale. The actuators have to sit at the back of the inserter, not the front — so they're spreading a tightly packed row at the end of a lever arm. I needed four large servos to get enough torque. Bigger actuators add weight, which demands more torque: the same loop that makes humanoid arms hard, and why so many humanoid demos are light-duty. Batteries make it worse — heavy, short-lasting power cells add weight that demands more actuation that demands more battery.</p>
-        <p>Improving a robot's intelligence is only part of the problem. For many manipulation tasks, what's missing is actuators that approach the effectiveness of human muscle — enough torque without too much weight. That's a research direction I want to pursue beyond this project.</p>
-      </div>
-    </details>
-
-    <details class="sec" id="sensing">
-      <summary><span class="no">02</span> Measuring force from a bending plate <span class="tick">+</span></summary>
-      <div class="sec-body">
-        <p>The spreading plates flex when supported from one end. So I'm trying to measure force deep between two books while my own instrument deforms — the measuring device is part of the system being measured. I've been through several types of force sensors trying to get a reading I trust.</p>
-        <p>This also changed how I think about the feasibility criterion. For rigid objects like books, I now suspect the practical stopping point isn't where the <em>books</em> get damaged (spreading against a book's surface rarely damages it) — it's where the force pattern changes and further spreading risks bending the tool excessively. If that holds up in the data, the tool's own deflection becomes the feasibility signal. That's a hypothesis to test, not a result.</p>
-      </div>
-    </details>
-
-    <details class="sec" id="build-first">
-      <summary><span class="no">03</span> Hardware research means building before measuring <span class="tick">+</span></summary>
-      <div class="sec-body">
-        <p>In my forecasting project, the data was already flowing — the pipeline collected it every five minutes whether I was ready or not. Here, I had to build the machine <em>and</em> the test bench before a single data point existed. Months of investment before any measurement. That cost structure changes how you plan: every design decision on the bench is also a bet about what will matter in the data you haven't seen yet.</p>
-        <p>It also sharpened how I read papers: what did they do, why that way, what limitations did they have, what's newly possible (e.g., because of AI), and why does their solution fit their situation but not mine? Example: Amazon's stow system achieves its accuracy with an industrial-grade heavyweight arm. That solution doesn't transfer to home manipulation — which is exactly the constraint this project lives under.</p>
-      </div>
-    </details>
-
-    <h2 class="part" id="journal">Journal</h2>
-    <p class="part-sub">Dated entries for the shelving project, newest first. Data analysis is next — results will land here before they land anywhere else.</p>
-    <div class="journal" id="journal-body"><p class="note">Loading journal…</p></div>
-
-    <!-- ================================================================
-         PROJECT 02 — THE POSTURE PERFECTOR
-         ================================================================ -->
-    <div class="proj" id="posture">
-      <div class="pk">Project 02 · Wearable robotics — simulation stage</div>
-      <h2>The Posture Perfector: a safety system that lets go</h2>
-      <p class="sub">A simulated wearable robot that stretches chest muscles and resists backward arm movement — gated by a machine-learned flail detector that releases every force the moment the user moves protectively. Built at a robotics &amp; AI summer camp. Every number below is a simulation figure, and is labeled as one.</p>
-    </div>
-
-    <!-- ============ PP OVERVIEW ============ -->
-    <section class="psec" id="pp-overview">
-      <div class="pbody">
-        <h2 class="part">Overview &amp; status</h2>
-        <p class="part-sub">What the device does, and exactly how far the project has actually gotten.</p>
-        <p>Poor posture pulls the shoulders forward; the device pushes back twice. A <strong>shoulder stretcher</strong> applies a gentle rearward force (ramping to its maximum over a full second, never jerking), and a <strong>resistance exerciser</strong> resists the arm only while it sweeps backward, turning everyday motion into chest-opening exercise.</p>
-        <p>The interesting problem is neither of those — it's the safety layer. A wearable that applies force to a human body must release that force the instant the human does something unplanned: stumbles, swats at an insect, catches a falling object. The project calls this a <em>flail</em>, and the core of the work is a detector that distinguishes a flail from ordinary motion — including from a <em>deliberately fast</em> motion — quickly enough to let go in time.</p>
-        <p class="note"><strong>Status (November 2026):</strong> simulation only. The arm, the shoulder, the IMU sensor, both devices, and the human "muscle" are all simulated in Python; the detector is trained and demonstrated inside that simulation. There is no physical prototype, no real sensor data, and no held-out evaluation yet — the <a href="#pp-path">last section</a> is the plan for closing exactly those gaps.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — safety architecture</div>
-          <p>The machine-learning component is only allowed to <em>remove</em> force, never to add it. If the detector misfires, the worst case is a device that pauses unnecessarily — annoying, not dangerous.</p>
-          <p>A second, non-learned rule runs alongside it: any fast forward arm motion releases the stretcher immediately (muscle-tear risk), whether or not the detector calls it a flail.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ PP SYSTEM ============ -->
-    <section class="psec" id="pp-system">
-      <div class="pbody">
-        <h2 class="part">Simulation &amp; safety detector</h2>
-        <p class="part-sub">The physics, the sensing chain, and the two-feature flail detector.</p>
-        <h4>Physics and sensing</h4>
-        <p>The arm is modeled as a one-degree-of-freedom pendulum (a 1&nbsp;m, 1&nbsp;kg rod about the shoulder); the shoulder girdle as a mass–spring–damper pulled toward the slumped position by chest-muscle tension. A PD controller plays the role of the human's muscles, with an optional tremor term for shaky motion. The simulated IMU reports the arm angle plus Gaussian noise, and the estimation chain is deliberately realistic: a 25-sample moving average for angle, and velocity by finite difference over a 50-sample window — which means the velocity estimate is <em>noisy and late</em>, exactly like a real wearable's.</p>
-        <h4>The detector</h4>
-        <p>Every 0.15&nbsp;s window of raw sensor data is reduced to two features: the spread of the raw angle readings (10th-to-90th percentile — a tremor measure), and the magnitude of the filtered velocity. A linear model scores the window; above a 0.55 threshold, a flail is declared and <strong>both devices release all force and stay off for 0.5&nbsp;s</strong> (a latch, so forces don't chatter back on mid-flail).</p>
-        <p>Two design details do most of the work. The resistance deadband is set at 0.5&nbsp;rad/s — explicitly <em>above</em> the measured ~0.3&nbsp;rad/s noise floor of the velocity estimate, so sensor noise alone can never engage resistance. And the training data includes <strong>hard negatives</strong>: fast, smooth, deliberate reaches labeled as normal motion, so the detector cannot collapse into a simple speed threshold — it must use the tremor feature to tell a violent flail from a quick intentional movement. Windows whose ground-truth labels are ambiguous (flail starting mid-window) are excluded from training entirely.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation — the detector</div>
-          <span class="f">x₁ = p90 − p10 of raw angle<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(0.15 s window)<br>x₂ = |filtered ω|<br><br>flail if w·x + b &gt; 0.55<br>→ all forces off, 0.5 s latch</span>
-          <p>Two features, a linear boundary — small enough to run on a microcontroller, simple enough to reason about when it fails.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — the noise floor</div>
-          <p>Setting the deadband from the <em>measured</em> noise of the velocity estimator — rather than guessing a round number — is the same habit the shelving project runs on: measure the error of your own instrument before trusting what it tells you.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ PP RESULTS ============ -->
-    <section class="psec" id="pp-results">
-      <div class="pbody">
-        <h2 class="part">Results — and their limits</h2>
-        <p class="part-sub">What the simulation shows, stated with every caveat attached.</p>
-        <p>In demonstration runs the system behaves as designed across five scenarios: at rest and in slow motion the devices operate normally; in a fast <em>deliberate</em> forward reach the stretcher releases on the tear-risk rule but the flail latch correctly stays off; in a frantic flail everything releases. The final presentation reports <strong>99.8% window classification accuracy</strong> and a <strong>0.15&nbsp;s simulated release time</strong>.</p>
-        <p>Those two numbers are honest only with their caveats, so here they are:</p>
-        <ul>
-          <li><strong>The accuracy is training-set accuracy.</strong> The detector was evaluated on the same windows it was trained on — there is no held-out test set yet. Train and test also come from the same simulator with the same scripted scenario families.</li>
-          <li><strong>The classes are massively imbalanced</strong>: 5,040 normal windows versus 89 flail windows. A detector that never detects anything scores 98.3% on this data — so 99.8% accuracy, by itself, says very little. Per-class precision and recall are what matter, and they haven't been measured on unseen data.</li>
-          <li><strong>The labels are partly circular.</strong> Ground truth is defined from the simulator's true angular velocity, and one of the two features is the <em>measured</em> angular velocity — so high training accuracy is close to built-in. The genuinely open questions are noise robustness and detection <em>latency</em>, not window accuracy.</li>
-          <li><strong>0.15&nbsp;s is the analysis window length</strong>, a simulated figure — not the measured latency of a physical release mechanism, which doesn't exist yet.</li>
-        </ul>
-        <p>None of this means the project failed — it means the project is at the stage where the demo works and the evidence doesn't exist yet. The next section is the camp's feedback; the one after it is the evidence plan.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — what 99.8% doesn't mean</div>
-          <span class="f">always-"normal" baseline:<br>5040 / (5040+89) = 98.3%</span>
-          <p>At 57:1 imbalance, accuracy is nearly uninformative. The honest scorecard for a safety detector is the pair: <strong>missed flails</strong> (dangerous) and <strong>false alarms per minute</strong> (annoying) — reported together, on data the model never saw.</p>
-          <p>The same rule as Project 01's abort policy: a single flattering number is never the result.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ PP FEEDBACK ============ -->
-    <section class="psec" id="pp-feedback">
-      <div class="pbody">
-        <h2 class="part">Feedback &amp; lessons</h2>
-        <p class="part-sub">What the camp reviewers said, and what the project taught me.</p>
-        <p>The review feedback pointed at two things. First, <strong>data diversity</strong>: collect training data from more varied, independent scenarios, with better balance between resting time and flailing time — many samples from one kind of motion are highly correlated and don't represent the motions the detector hasn't seen. Second, <strong>user fatigue</strong>: a device that applies resistance continuously will tire its user even when the control algorithm works perfectly, so a fatigue-management system is needed. Neither recommendation is implemented yet; both are in the plan below.</p>
-        <h4>Three things this project taught me</h4>
-        <ul>
-          <li><strong>Predictable isn't predictable fast enough.</strong> Often the data <em>can</em> distinguish a flail — but not within the time the mechanism has to release. For a safety system, a late detection is a failed detection, even if it's accurate. This extended what I knew from forecasting into physical systems, where the deadline is set by physics, not by convenience.</li>
-          <li><strong>Data volume is not data diversity.</strong> Thousands of windows from similar motions can represent far less than hundreds of windows from independent scenarios. Differences between scenarios exist that I can't see but the training data can.</li>
-          <li><strong>Technical performance isn't user performance.</strong> The fatigue feedback is the same lesson FTC and Parkoo kept teaching: a system that works as specified can still fail the person using it.</li>
-        </ul>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — one honest unknown</div>
-          <p>The "one scenario" feedback may describe an earlier version of the training pipeline — the final code already generates varied scenarios. The chronology isn't confirmed, so no claim is made here about which version the reviewers saw.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ PP PATH ============ -->
-    <section class="psec" id="pp-path">
-      <div class="pbody">
-        <h2 class="part">Toward publishable results</h2>
-        <p class="part-sub">The gap between "the demo works" and "the claim holds" — and the plan to close it.</p>
-        <ol>
-          <li><strong>Held-out evaluation.</strong> Freshly generated scenarios with unseen parameters and multiple random seeds; report per-class precision/recall, false alarms per minute, and — the headline metric — the <strong>detection-latency distribution</strong>: time from flail onset to force release.</li>
-          <li><strong>Baselines.</strong> A plain velocity threshold and logistic regression. If the two-feature model doesn't beat a simple threshold at matched false-alarm rate, that's the finding — the tremor feature would be doing nothing.</li>
-          <li><strong>Sensitivity analysis.</strong> Sweep sensor noise, filter length, and window length. The window length trades accuracy against latency directly; that tradeoff curve is the most useful plot the project can produce.</li>
-          <li><strong>Fatigue management</strong> (per the feedback): resistance that decays with cumulative work done against the device, with the duty cycle as a tunable — designed and tested in the same simulation first.</li>
-          <li><strong>A small real-IMU pilot.</strong> A wrist-worn IMU recording scripted normal motions and safely-performed fast motions — even a small real dataset tests whether the simulated noise model resembles reality.</li>
-          <li><strong>Related work.</strong> IMU-based fall and seizure detection, and exoskeleton safety-release mechanisms — the literatures this detector actually belongs to.</li>
-        </ol>
-        <p>The claim worth publishing is narrow and testable: <em>a two-feature linear detector on noisy IMU data can release a wearable's forces within X&nbsp;ms of flail onset at Y false alarms per hour</em> — with X and Y measured on data the model never saw, against baselines, with the latency-accuracy tradeoff mapped.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — the real contribution</div>
-          <p>Flail detection accuracy is nearly free (fast chaotic motion is obvious — eventually). The contribution, if there is one, is <strong>latency</strong>: detecting early enough, on noisy filtered estimates, for the release to matter. That's why latency distribution — not accuracy — leads the evaluation plan.</p>
-        </div>
-      </aside>
-    </section>
-
-    </div>
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="frow">
-      <a href="index.html">← Home</a>
-      <a href="mailto:thomas.moody678@gmail.com">thomas.moody678@gmail.com</a>
-    </div>
-  </div>
+<footer class="wrap note">
+  <div>© 2026 Thomas Moody</div>
+  <div>“What I cannot create, I do not understand.” — R. Feynman</div>
 </footer>
-
-<script src="toc.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script>
-fetch('logs/research.md').then(r => r.ok ? r.text() : Promise.reject())
-  .then(t => { document.getElementById('journal-body').innerHTML = marked.parse(t); })
-  .catch(() => { document.getElementById('journal-body').innerHTML =
-    '<p class="note">Couldn\'t load the journal. <a href="logs/research.md">Open the raw file</a>.</p>'; });
-</script>
 
 </body>
 </html>
