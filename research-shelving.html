@@ -64,7 +64,7 @@
 
     <div class="content">
 
-    <p class="lede" style="margin-top:0">The observation driving the whole project: two gaps of the same size can require very different forces to open, depending on friction and how tightly the row is packed. Geometry alone can't tell a robot whether continuing is feasible — force measured during the initial spread might. So instead of assuming the contact physics, I'm measuring it: how spreading force scales with compression preload, friction, object count, and object compliance.</p>
+    <p class="lede" style="margin-top:0">The observation that drives this whole project is simple: two gaps of the same size can require very different forces to open, depending on friction and how tightly the row is packed. This means geometry alone can't tell a robot whether continuing is feasible, but the force measured during the initial spread might. So instead of assuming the contact physics, I'm measuring it directly: how the spreading force scales with compression preload, friction, object count, and object compliance.</p>
     <p class="note"><strong>Status (November 2026):</strong> benchtop apparatus built; first round of force-versus-gap data collected while varying preload (with weights) and friction (with interchangeable cover surfaces); not yet analyzed. Everything below the abstract is a research <em>plan</em> — the force curve and feasibility boundary are hypotheses and objectives, not findings.</p>
     <div class="resources">
       <a href="https://github.com/aiagent520/RoboCode" target="_blank" rel="noopener">Code — RoboCode on GitHub ↗</a>
@@ -75,13 +75,13 @@
       <div class="pbody">
         <h2 class="part">Abstract</h2>
         <p class="part-sub">From the working draft: <em>Coupled Gap Creation and Insertion for Autonomous Shelving of Objects in Compressed Arrays</em>.</p>
-        <p>Robots are increasingly asked to organize unstructured human environments — homes, warehouses, and retail shelves — where the available space rarely matches the object being placed. Reliable placement therefore requires the robot first to create space and then to insert the object. This project develops an empirical force model of gap creation in compressed object arrays — measuring how spreading force scales with compression, friction, object count, and object compliance — together with a validated feasibility threshold. Building on this model: an end-effector mechanism that both creates a gap and inserts an object, a physics-grounded feasibility algorithm that aborts impossible inserts or inserts predicted to cause damage, and an end-to-end system that validates all three on real hardware. The system is characterized across the range from rigid to deformable objects and from loosely held to tightly compressed arrays, using a library book-shelving task as the primary testbed.</p>
+        <p>When a robot places an object onto a crowded shelf, the space it needs usually does not exist yet. To place the object reliably, the robot first has to create space and then insert the object into it. This project develops an empirical force model of gap creation in compressed object arrays by measuring how the spreading force scales with compression, friction, object count, and object compliance, together with a validated feasibility threshold. Three things are built on top of that model: an end-effector mechanism that both creates a gap and inserts an object, a physics-grounded feasibility algorithm that aborts inserts that are impossible or predicted to cause damage, and an end-to-end system that validates all three on real hardware. The system is characterized across the range from rigid to deformable objects and from loosely held to tightly compressed arrays, using a library book-shelving task as the primary testbed.</p>
       </div>
       <aside class="pnote">
         <div class="pb">
           <div class="bt">Notation &amp; discussion</div>
-          <p><strong>In one sentence:</strong> measure the physics of pushing books apart well enough that a robot can tell, from the first few millimetres of force response, whether an insertion will succeed — and stop before anything is damaged.</p>
-          <p>Four deliverables: the force model, a one-tool gap-and-insert mechanism, the feasibility check, and an end-to-end demo. Only the first three are claimed as contributions; the demo is validation.</p>
+          <p><strong>In one sentence:</strong> I want to measure the physics of pushing books apart well enough that a robot can tell, from the first few millimetres of force response, whether an insertion will succeed, and stop before anything gets damaged.</p>
+          <p>There are four deliverables: the force model, a one-tool gap-and-insert mechanism, the feasibility check, and an end-to-end demo. Only the first three are claimed as contributions, because the demo is validation rather than a new idea.</p>
         </div>
       </aside>
     </section>
@@ -91,21 +91,21 @@
       <div class="pbody">
         <h2 class="part">Review of the field</h2>
         <p class="part-sub">Where current systems stop, and why the packed-insertion step is still open.</p>
-        <p><strong>Shelf manipulation and collapse prediction.</strong> Motoda et al. built the closest prior system — the only published shelf-replenishment pipeline on a real robot. It detects the arrangement from a depth image, predicts where objects would collapse, and inserts using a bimanual robot. Crucially, it does not solve packed-space creation: it inserts only where excess space already exists or can be opened by relocating whole objects, and the authors restrict manipulation specifically to avoid object contact — the method requires minimum free space and breaks down in narrow, dense shelves. The decisive difference is the basis for the decision: their system reasons from a vision-predicted collapse map and performs no force measurement. That is exactly where this project begins.</p>
-        <p><strong>Pushing and singulation.</strong> Well studied, but in the inverse direction: clearing or repositioning objects to <em>extract</em> a target, not to create space to <em>insert</em> one — and contact is usually learned around rather than modeled. Dong &amp; Rodriguez's tactile dense box-packing is strong insertion work, but it requires a pre-existing gap; this project targets the missing step of creating the gap such methods assume.</p>
-        <p><strong>Compliant hardware traditions.</strong> From the Remote Center of Compliance and the peg-in-hole literature: a passive elastic element that lets contact forces guide a part into place. That principle is behind the thin (~1&nbsp;mm) compliant lead-in tip here, which bends to seat itself into the seam between two books — except the target is not a fixed machined hole but a gap between movable, compressed neighbors that is being formed as we go. Fin Ray–effect grippers contribute the same idea of structural compliance, applied here not as fingers but as a flat lead-in that guides the spreading plates in behind it. In both traditions compliance tolerates uncertainty; the contribution here is not the compliance but the measured physics of the gap it helps open.</p>
-        <p><strong>Planning and optimization.</strong> Lin et al. formulate bookshelf insertion as a mixed-integer program — purely geometric: rigid rectangles, no contact forces, no compression, no friction. Yang &amp; Campolo's HapticRRT is the closest work to model spreading, but it <em>assumes</em> a smooth analytical contact-stiffness function because the planner needs a differentiable potential. That assumption is precisely what this study tests: do real compressed arrays behave as such models presume, and where does the assumption break? Ren et al. handle the inverse problem — compliant extraction from clutter — not insertion into it.</p>
-        <p><strong>The gap in the field.</strong> Prior work either avoids the problem (ASRS, Motoda), learns around the contact (pushing/RL), assumes the gap exists (Dong), treats insertion as pure geometry (Lin), assumes the stiffness rather than measuring it (Yang &amp; Campolo), or solves extraction instead (Ren). What's missing is a measured, physics-grounded model of gap creation in compressed arrays, realized by a single compliant end effector under a feasibility check, validated on real hardware.</p>
+        <p><strong>Shelf manipulation and collapse prediction.</strong> Motoda et al. built the closest prior system, and it is the only published shelf-replenishment pipeline I have found that runs on a real robot. Their system detects the arrangement from a depth image, predicts where objects would collapse, and inserts using a bimanual robot. The crucial part is what it does not solve: packed-space creation. It inserts only where excess space already exists or where space can be opened by relocating whole objects, and the authors restrict manipulation specifically to avoid object contact. This means the method requires a minimum amount of free space and breaks down in narrow, dense shelves. The decisive difference is the basis for the decision: their system reasons from a vision-predicted collapse map and performs no force measurement at all. That is exactly where this project begins.</p>
+        <p><strong>Pushing and singulation.</strong> This area is well studied, but in the inverse direction: the goal is clearing or repositioning objects to <em>extract</em> a target, not creating space to <em>insert</em> one. In addition, contact is usually learned around rather than modeled. Dong &amp; Rodriguez's tactile dense box-packing is strong insertion work, but it requires a pre-existing gap. This project targets the missing step of creating the gap that such methods assume.</p>
+        <p><strong>Compliant hardware traditions.</strong> The Remote Center of Compliance and the peg-in-hole literature contribute one key idea: a passive elastic element that lets contact forces guide a part into place. That principle is behind the thin (~1&nbsp;mm) compliant lead-in tip here, which bends to seat itself into the seam between two books. The difference is that my target is not a fixed machined hole but a gap between movable, compressed neighbors, and that gap is being formed as the tool goes in. Fin Ray–effect grippers contribute the same idea of structural compliance, applied here not as fingers but as a flat lead-in that guides the spreading plates in behind it. In both traditions, compliance is there to tolerate uncertainty. The contribution here is not the compliance itself but the measured physics of the gap it helps open.</p>
+        <p><strong>Planning and optimization.</strong> Lin et al. formulate bookshelf insertion as a mixed-integer program, but their formulation is purely geometric: rigid rectangles with no contact forces, no compression, and no friction. Yang &amp; Campolo's HapticRRT is the closest work to actually model spreading, but it <em>assumes</em> a smooth analytical contact-stiffness function because the planner needs a differentiable potential. That assumption is precisely what this study tests: do real compressed arrays behave the way such models presume, and where does the assumption break? Ren et al. handle the inverse problem of compliant extraction from clutter, not insertion into it.</p>
+        <p><strong>The gap in the field.</strong> Putting it all together, prior work either avoids the problem (ASRS, Motoda), learns around the contact (pushing/RL), assumes the gap already exists (Dong), treats insertion as pure geometry (Lin), assumes the stiffness rather than measuring it (Yang &amp; Campolo), or solves extraction instead (Ren). What's missing is a measured, physics-grounded model of gap creation in compressed arrays, realized by a single compliant end effector under a feasibility check and validated on real hardware. That is the slot this project aims to fill.</p>
       </div>
       <aside class="pnote">
         <div class="pb">
           <div class="bt">Discussion — the benchmark</div>
-          <p>Motoda et al. report <strong>68%</strong> success overall, dropping to <strong>30%</strong> in dense scenes — a concrete baseline a force-grounded method can be compared against.</p>
-          <p>Their restriction (never force objects together) marks the exact boundary of the field; this project deliberately crosses it, instrumented.</p>
+          <p>Motoda et al. report <strong>68%</strong> success overall, dropping to <strong>30%</strong> on randomly arranged scenes. This gives a concrete baseline that a force-grounded method can be compared against.</p>
+          <p>Their restriction (never force objects together) marks the exact boundary of the field. This project deliberately crosses that boundary, but it crosses it instrumented.</p>
         </div>
         <div class="pb">
           <div class="bt">Discussion — the assumption on trial</div>
-          <p>HapticRRT needs contact stiffness to be a smooth analytic function so its planner can differentiate it. Whether real compressed rows behave that way is an empirical question nobody has measured — it's hypothesis H2 here.</p>
+          <p>HapticRRT needs contact stiffness to be a smooth analytic function so its planner can differentiate it. Whether real compressed rows actually behave that way is an empirical question that, as far as I can find, no one has measured, which is why it became hypothesis H2 here.</p>
         </div>
       </aside>
     </section>
@@ -115,38 +115,38 @@
       <div class="pbody">
         <h2 class="part">Introduction</h2>
         <p class="part-sub">The problem, the architectural choices, and what this project claims.</p>
-        <p>When a robot organizes objects, it runs into a recurring problem: the available space does not neatly fit the item being placed. To truly organize, it must <em>create</em> space before placing — reducing the core competency to a two-stage requirement: create space → move the object in. This isn't hypothetical: in Amazon's recent stow system, a specialized robot achieved human-comparable rates but still reported a residual defect category in which an item, during insertion, contacts a neighboring object and is damaged — most notably books, whose pages fold backward on contact. The wider commercial landscape largely <em>avoids</em> tight insertion: automated storage-and-retrieval systems bring entire bins to a human, or store items uncompressed.</p>
+        <p>When a robot organizes objects, it runs into a recurring problem: the available space does not neatly fit the item being placed. To truly organize, the robot must <em>create</em> space before placing anything, which reduces the core competency to a two-stage requirement: create space, then move the object in. This isn't a hypothetical problem. In Amazon's recent stow system, a specialized robot achieved human-comparable rates but still reported a residual defect category in which an item contacts a neighboring object during insertion and gets damaged. Books were the most notable case, because their pages fold backward on contact. The wider commercial landscape largely <em>avoids</em> tight insertion altogether: automated storage-and-retrieval systems bring entire bins to a human, or they store items uncompressed.</p>
         <h4>Two architectures, two sequencing strategies</h4>
-        <p>Hardware: either two manipulators divide the work (one holds the space, one inserts — the bimanual approach), or a single mechanism does both. I pursue the single-system architecture: one end effector that creates the gap and inserts the object, tightly coupled — because once the gap exists the tool is already there, and insertion follows without a second device or a separate approach motion.</p>
-        <p>Sequencing: either the inserted object wedges its own space open as it enters (create-and-push — the failure mode behind industrial stow damage), or the system opens the space first, evaluates feasibility, and only then inserts. I argue the second is superior: it prevents forcing an object into insufficient space, and lets the robot abandon infeasible attempts instead of jamming. The combination — single mechanism <em>plus</em> create → evaluate → insert sequencing — is, to my knowledge, not yet characterized in the literature.</p>
+        <p>On the hardware side, there are two options: either two manipulators divide the work (one holds the space while the other inserts, which is the bimanual approach), or a single mechanism does both. I pursue the single-system architecture, meaning one end effector that creates the gap and inserts the object in one tightly coupled motion. My reasoning is that once the gap exists, the tool is already there, so insertion can follow without a second device or a separate approach motion.</p>
+        <p>On the sequencing side, there are also two options: either the inserted object wedges its own space open as it enters (create-and-push, which is the failure mode behind the industrial stow damage), or the system opens the space first, evaluates feasibility, and only then inserts. I argue the second is superior for two reasons: it prevents forcing an object into insufficient space, and it lets the robot abandon infeasible attempts instead of jamming. To my knowledge, the combination of a single mechanism <em>plus</em> create → evaluate → insert sequencing has not been characterized in the literature yet.</p>
         <div class="fig-grid">
           <figure class="fig">
             <img src="assets/research/inserter-proto-1.jpg" alt="Early book-inserter prototype with plywood plates on a linear carriage" loading="lazy">
-            <figcaption>Early inserter prototype: plywood plates on a linear carriage. Under compression load the wood plates flexed — the first encounter with the bendy-material problem.</figcaption>
+            <figcaption>An early inserter prototype: plywood plates on a linear carriage. Under compression load, the wood plates flexed. This was my first encounter with the bendy-material problem.</figcaption>
           </figure>
           <figure class="fig">
             <img src="assets/research/inserter-proto-2.jpg" alt="Later inserter prototype mounted on the mecanum-wheel drivebase" loading="lazy">
-            <figcaption>A later prototype mounted on the drivebase. The plates went from wood to plastic and eventually to a metal plate as each softer material bent under load.</figcaption>
+            <figcaption>A later prototype mounted on the drivebase. The plates went from wood to plastic and eventually to a metal plate, because each softer material bent under load.</figcaption>
           </figure>
         </div>
         <h4>Contributions</h4>
         <ol>
-          <li><strong>An empirical force model</strong> of gap creation in compressed arrays — spreading force vs. compression preload, friction, object count, and compliance — with a validated feasibility threshold. The core scientific contribution: prior planning work assumes this physics rather than measuring it.</li>
-          <li><strong>A single-end-effector mechanism</strong> that both creates the gap and inserts the object. The coupling is expected to reduce cycle time — a benefit tested directly, not assumed.</li>
+          <li><strong>An empirical force model</strong> of gap creation in compressed arrays: spreading force vs. compression preload, friction, object count, and compliance, with a validated feasibility threshold. This is the core scientific contribution, because prior planning work assumes this physics rather than measuring it.</li>
+          <li><strong>A single-end-effector mechanism</strong> that both creates the gap and inserts the object. I expect the coupling to reduce cycle time, but that benefit is tested directly, not assumed.</li>
           <li><strong>A physics-grounded feasibility algorithm</strong> that evaluates whether an insertion is feasible <em>before</em> committing, derived from the measured model.</li>
-          <li><strong>End-to-end validation on real hardware</strong> — a detect → create → insert system on a library book-shelving task. Validation of the three contributions, not a contribution in itself.</li>
+          <li><strong>End-to-end validation on real hardware</strong>, meaning a detect → create → insert system on a library book-shelving task. This validates the three contributions above, but it is not a contribution in itself.</li>
         </ol>
-        <p>Framing note: rather than a few discrete categories ("loose vs. tight"), the problem is posed in the continuous physical variables that govern it — compression preload above all. One distinction stays categorical: whether force transmits <em>predictably</em> through the row (rigid regime) or degrades as neighbors conform around the spreader (compliant regime). Locating that boundary is itself one aim of the study.</p>
+        <p>One note on framing: rather than sorting conditions into a few discrete categories ("loose vs. tight"), I pose the problem in the continuous physical variables that actually govern it, with compression preload above all. Only one distinction stays categorical: whether force transmits <em>predictably</em> through the row (the rigid regime) or degrades as neighbors conform around the spreader (the compliant regime). Locating that boundary is itself one of the aims of the study.</p>
       </div>
       <aside class="pnote">
         <div class="pb">
           <div class="bt">Notation — sequencing</div>
           <span class="f">create → evaluate → insert<br>&nbsp;&nbsp;vs.<br>create-and-push</span>
-          <p>The evaluate step is the whole bet: it costs a pause mid-gap, and buys the ability to abort before damage. Phase 5 of the protocol measures whether the pause actually costs anything once the tool no longer has to re-approach.</p>
+          <p>The evaluate step is the whole bet. It costs a pause in the middle of the gap, and in exchange it buys the ability to abort before damage happens. Phase 5 of the protocol measures whether that pause actually costs anything once the tool no longer has to re-approach.</p>
         </div>
         <div class="pb">
           <div class="bt">Discussion — why continuous variables</div>
-          <p>Collapsing preload into "loose vs. tight" would throw away exactly the information the study exists to find. The only categorical variable kept is the rigid ↔ compliant transmission regime — because it decides whether the force model applies at all.</p>
+          <p>Collapsing preload into "loose vs. tight" would throw away exactly the information this study exists to find. The only categorical variable I kept is the rigid ↔ compliant transmission regime, because it decides whether the force model applies at all.</p>
         </div>
       </aside>
     </section>
@@ -158,12 +158,12 @@
         <p class="part-sub">Pre-registered hypotheses, controlled variables, and a six-phase protocol (~1,860 trials plus ~200 calibration trials).</p>
         <h4>Hypotheses</h4>
         <ul>
-          <li><strong>H1 — force law.</strong> Spreading force follows a low-dimensional empirical model in preload, friction, and object count (see the notation bubble). Falsifiable on held-out conditions.</li>
-          <li><strong>H2 — regime boundary.</strong> There is a detectable boundary between rigid transmission (tight trial-to-trial scatter) and compliant absorption (scatter blows up), locatable as a changepoint rather than a smooth trend.</li>
-          <li><strong>H3 — early probe.</strong> The first few millimetres of the force–gap curve predict final feasibility well enough to act on (target AUC ≥ 0.90 at some truncation depth, using probe forces at most half the damage threshold). This is a go/no-go gate: if it fails offline, the closed-loop phase doesn't run.</li>
+          <li><strong>H1 — force law.</strong> Spreading force follows a low-dimensional empirical model in preload, friction, and object count (see the notation bubble). This is falsifiable on held-out conditions.</li>
+          <li><strong>H2 — regime boundary.</strong> There is a detectable boundary between rigid transmission (tight trial-to-trial scatter) and compliant absorption (the scatter blows up), and it can be located as a changepoint rather than a smooth trend.</li>
+          <li><strong>H3 — early probe.</strong> The first few millimetres of the force–gap curve predict final feasibility well enough to act on (the target is AUC ≥ 0.90 at some truncation depth, using probe forces at most half the damage threshold). This one is a go/no-go gate: if it fails offline, the closed-loop phase doesn't run.</li>
           <li><strong>H4 — curve-based abort beats thresholds.</strong> Identifying the curve online outperforms both a fixed-force and a fixed-slope abort rule <em>at a matched false-abort rate</em>.</li>
           <li><strong>H5 — coupling is faster.</strong> The single gap-and-insert tool beats a decoupled two-stage baseline on cycle time without losing success rate.</li>
-          <li><strong>H6 — damage characterization.</strong> Descriptive: which conditions damage which object classes, and at what force margins.</li>
+          <li><strong>H6 — damage characterization.</strong> This one is descriptive: which conditions damage which object classes, and at what force margins.</li>
         </ul>
         <h4>Variables</h4>
         <table>
@@ -177,18 +177,18 @@
         </table>
         <h4>Six phases</h4>
         <ol>
-          <li><strong>Force–displacement mapping</strong> (~760 trials): a preload sweep, a space-filling design across all variables, adaptive sampling near the suspected feasibility boundary, and a held-out validation set whose cell list is hash-committed before any fitting.</li>
-          <li><strong>Regime boundary</strong> (~300 trials): coefficient-of-variation analysis plus changepoint-vs-smooth model comparison.</li>
-          <li><strong>Early-probe feasibility, offline</strong>: recorded curves truncated at 1–8&nbsp;mm; prediction accuracy vs. truncation depth. The H3 go/no-go gate.</li>
+          <li><strong>Force–displacement mapping</strong> (~760 trials): a preload sweep, a space-filling design across all variables, adaptive sampling near the suspected feasibility boundary, and a held-out validation set whose cell list is hash-committed before any fitting happens.</li>
+          <li><strong>Regime boundary</strong> (~300 trials): coefficient-of-variation analysis plus a changepoint-vs-smooth model comparison.</li>
+          <li><strong>Early-probe feasibility, offline</strong>: recorded curves are truncated at 1–8&nbsp;mm, and prediction accuracy is measured against truncation depth. This is the H3 go/no-go gate.</li>
           <li><strong>Closed-loop abort policies</strong> (~480 trials): curve identification vs. fixed-force, fixed-slope, and no-check policies across feasible, borderline, and infeasible conditions.</li>
-          <li><strong>Timing</strong> (~216 paired trials): coupled single tool vs. decoupled two-stage baseline on identical configurations.</li>
+          <li><strong>Timing</strong> (~216 paired trials): the coupled single tool vs. a decoupled two-stage baseline on identical configurations.</li>
           <li><strong>End-to-end</strong> (100 trials on real library books), with damage judged from video by two independent raters.</li>
         </ol>
-        <h4>Honesty rules</h4>
+        <h4>Reporting rules</h4>
         <ul>
-          <li>Infeasibility-identification rate is always reported alongside the <strong>false-abort rate</strong> — otherwise the system scores perfectly by never inserting.</li>
-          <li>A fixed sentinel configuration is re-run every session; the rig halts if it drifts more than 2&nbsp;SD.</li>
-          <li>Objects retire after 150 trials; friction surfaces are re-measured on a schedule.</li>
+          <li>The infeasibility-identification rate is always reported alongside the <strong>false-abort rate</strong>. Otherwise the system could score perfectly by never inserting anything.</li>
+          <li>A fixed sentinel configuration is re-run every session, and the rig halts if it drifts more than 2&nbsp;SD.</li>
+          <li>Objects retire after 150 trials, and friction surfaces are re-measured on a schedule.</li>
           <li>A clean rejection of H1 is a publishable result, not a failure of the project.</li>
         </ul>
       </div>
@@ -196,12 +196,12 @@
         <div class="pb">
           <div class="bt">Notation — the candidate model</div>
           <span class="f">F_spread(g) =<br>&nbsp;&nbsp;k · µ<sup>a</sup> · F_comp<sup>b</sup> · n<sup>c</sup> · f(g)</span>
-          <p>Candidate exponents a ≈ b ≈ c ≈ 1 — i.e., force roughly proportional to friction × preload × count, with f(g) the shape of the curve over gap width (form selected by information criterion, not assumed).</p>
+          <p>The candidate exponents are a ≈ b ≈ c ≈ 1, meaning force roughly proportional to friction × preload × count, with f(g) describing the shape of the curve over gap width. The form of f(g) is selected by information criterion, not assumed.</p>
           <p><strong>Falsification:</strong> held-out R² &lt; 0.90, or RMSE &gt; 15% of the median paperback damage force.</p>
         </div>
         <div class="pb">
           <div class="bt">Discussion — why pre-register</div>
-          <p>With one person running ~1,860 trials, the biggest risk is quietly tuning the analysis to the data. Hash-committing the held-out cells and freezing analysis code against simulated data first removes that degree of freedom.</p>
+          <p>With one person running ~1,860 trials, the biggest risk is quietly tuning the analysis to fit the data. Hash-committing the held-out cells and freezing the analysis code against simulated data first removes that degree of freedom.</p>
         </div>
       </aside>
     </section>
@@ -211,22 +211,22 @@
       <div class="pbody">
         <h2 class="part">Computer vision: finding book borders</h2>
         <p class="part-sub">The "detect" half of detect → create → insert — running live on the robot's Raspberry Pi 5.</p>
-        <p>Before the spreader can open a gap, the robot has to know where one book ends and the next begins — and it has to express that border in millimetres along the shelf, not pixels. The detector runs on the Pi and streams an annotated view to a local web page, so I can watch what the robot sees from any device on the network.</p>
+        <p>Before the spreader can open a gap, the robot has to know where one book ends and the next begins, and it has to express that border in millimetres along the shelf instead of pixels. The detector runs on the Pi and streams an annotated view to a local web page, so I can watch what the robot sees from any device on the network.</p>
         <figure class="fig">
           <video src="assets/research/cv-borders.mp4" controls playsinline preload="metadata"></video>
-          <figcaption>Live border detection on my bookshelf: detected borders in green, the target slot in red with its lean angle (here +17°), row ends in orange, gaps leaning too far to insert into in grey. The camera streams at 30 fps while detection runs at ~10 fps, about 96 ms per frame.</figcaption>
+          <figcaption>Live border detection on my bookshelf: detected borders are in green, the target slot is in red with its lean angle (here +17°), row ends are in orange, and gaps leaning too far to insert into are in grey. The camera streams at 30 fps while detection runs at ~10 fps, which is about 96 ms per frame.</figcaption>
         </figure>
         <h4>How the detector works</h4>
         <ul>
-          <li><strong>Find the spine band.</strong> Frames are downscaled to 640&nbsp;px wide, and the horizontal band containing the books is located by where vertical edges and colour saturation concentrate — bare wall above the books has little of either.</li>
-          <li><strong>Estimate the lean field.</strong> Books lean, and neighbouring books lean the same way. A structure-tensor pass estimates the local lean at every x-position along the shelf, so each candidate border is searched at the lean of its neighbours — which stops detected lines from cutting across spines or crossing each other.</li>
-          <li><strong>Score every column.</strong> The band is sheared so candidate borders stand vertical, then every column is scored at once on three cues: a strong edge along the whole line, colour contrast between the spine on the left and the spine on the right, and a dark valley (the shadow in the crack between books). A percentile rule requires the edge to exist along ~70% of the line's length, so large print on a spine can't fake a border. A dark gap between two books counts as one border, not two.</li>
-          <li><strong>Reject non-books.</strong> The colour and texture of the empty wall is learnt from the region above the books, so borders are never placed on bare shelf; a border with bare wood on one side is marked as the <em>end</em> of the row. Gaps leaning more than 30° are flagged as non-insertable.</li>
-          <li><strong>Track over time.</strong> A tracker matches borders frame-to-frame (compensating camera motion by phase correlation), smooths their positions, requires a border to be seen twice before it's shown, and makes the red target "sticky" so it doesn't flicker between neighbouring gaps.</li>
+          <li><strong>Find the spine band.</strong> Frames are downscaled to 640&nbsp;px wide, and the horizontal band containing the books is located by where vertical edges and colour saturation concentrate. The bare wall above the books has little of either, which is what makes this work.</li>
+          <li><strong>Estimate the lean field.</strong> Books lean, and neighbouring books lean the same way. A structure-tensor pass estimates the local lean at every x-position along the shelf, so each candidate border is searched at the lean of its neighbours. This stops detected lines from cutting across spines or crossing each other.</li>
+          <li><strong>Score every column.</strong> The band is sheared so candidate borders stand vertical, and then every column is scored at once on three cues: a strong edge along the whole line, colour contrast between the spine on the left and the spine on the right, and a dark valley (the shadow in the crack between books). A percentile rule requires the edge to exist along ~70% of the line's length, so large print on a spine can't fake a border. In addition, a dark gap between two books counts as one border, not two.</li>
+          <li><strong>Reject non-books.</strong> The colour and texture of the empty wall is learnt from the region above the books, so borders are never placed on bare shelf. A border with bare wood on one side is marked as the <em>end</em> of the row, and gaps leaning more than 30° are flagged as non-insertable.</li>
+          <li><strong>Track over time.</strong> A tracker matches borders frame-to-frame (compensating for camera motion by phase correlation), smooths their positions, requires a border to be seen twice before it's shown, and makes the red target "sticky" so it doesn't flicker between neighbouring gaps.</li>
         </ul>
         <h4>From pixels to a drive plan</h4>
-        <p>Printed ArUco markers on the shelf lip (30&nbsp;mm squares at known positions) give two things per frame: a homography that converts any image point to millimetres along the shelf, and — via perspective-n-point — the camera's pose: distance from the shelf, lateral position, and yaw. With both, each border gets a real-world coordinate, and a small planner converts the chosen gap into robot commands: turn, drive distance, final turn to face the shelf square-on, and a claw roll matching the gap's lean.</p>
-        <p>The live system runs capture and detection in separate threads, so video stays smooth at 30&nbsp;fps while detection runs as fast as it can (~10&nbsp;fps on the Pi&nbsp;5); the newest detection results are drawn onto every video frame and served as an MJPEG stream.</p>
+        <p>Printed ArUco markers on the shelf lip (30&nbsp;mm squares at known positions) give two things per frame: a homography that converts any image point to millimetres along the shelf, and, via perspective-n-point, the camera's pose — its distance from the shelf, lateral position, and yaw. With both of those, each border gets a real-world coordinate, and a small planner converts the chosen gap into robot commands: turn, drive distance, a final turn to face the shelf square-on, and a claw roll matching the gap's lean.</p>
+        <p>The live system runs capture and detection in separate threads, so the video stays smooth at 30&nbsp;fps while detection runs as fast as it can (~10&nbsp;fps on the Pi&nbsp;5). The newest detection results are drawn onto every video frame and served as an MJPEG stream.</p>
         <div class="resources">
           <a href="https://github.com/aiagent520/RoboCode/tree/main/10.%20Camera%20vision" target="_blank" rel="noopener">Source — 10. Camera vision ↗</a>
         </div>
@@ -244,7 +244,7 @@
         </div>
         <div class="pb">
           <div class="bt">Discussion — what the first live test changed</div>
-          <p>Version 1 relied on detected line segments, and missed borders whenever a crack was low-contrast. Version 2 scores <em>every</em> column of the shelf instead, and adds the lean field and the tracker — all three changes came directly from watching the first live video of the system failing.</p>
+          <p>Version 1 relied on detected line segments, and it missed borders whenever a crack was low-contrast. Version 2 scores <em>every</em> column of the shelf instead, and it adds the lean field and the tracker. All three changes came directly from watching the first live video of the system failing.</p>
         </div>
       </aside>
     </section>
@@ -254,10 +254,10 @@
       <div class="pbody">
         <h2 class="part">Test bench</h2>
         <p class="part-sub">The instrumented rig the force data comes from — hardware, firmware, and the logging pipeline.</p>
-        <p>The rig holds a row of standardized objects compressed by a spring-loaded end stop; calibrated weights set a known preload, read by a force sensor before each run. Friction is set physically, by swapping cover surfaces on the objects. The spreader is driven by a servo through an Arduino bridge, which streams synchronized force and position samples to a laptop over serial.</p>
-        <p>On the software side, every trial runs through a fixed state machine — <code>APPROACH → ENGAGE → OPEN → HOLD → CLOSE → RETRACT</code> — and writes one HDF5 file: the full force/position time series, every state transition and contact event with timestamps, the complete condition metadata, and the outcome summary (peak force, gap achieved, loading/unloading work, abort flag, damage record). Raw ADC counts are always stored, so trials can be re-calibrated retroactively if a sensor calibration is later revised.</p>
-        <p>Three design decisions matter most. First, the <strong>abort policy is a plug-in</strong>: Phase 1 runs with no abort, and the Phase 4 curve-identification abort drops into the same slot with zero changes to the rig layer — while a hard force ceiling always runs underneath regardless of policy. Second, a <strong>full software simulation</strong> of the rig (following the paper's candidate force model) writes identical HDF5 files, so the analysis pipeline is developed and frozen against simulated data before real data exists — a pre-registration requirement. Third, <strong>drift control</strong>: a fixed sentinel configuration is re-run every session and the rig halts on &gt;2&nbsp;SD drift; objects retire after 150 trials; a weekly step-input check verifies force/position clock sync.</p>
-        <p>The full bench design doc — the per-side force equation <code>F(x) = F₀ + k_s·x + µ·N</code>, every variable with its levels, the ten one-claim-one-plot experiments (~580 trials), calibration procedures, and the force limits each part sets — is published here:</p>
+        <p>The rig holds a row of standardized objects compressed by a spring-loaded end stop. Calibrated weights set a known preload, which is read by a force sensor before each run, and friction is set physically by swapping cover surfaces on the objects. The spreader is driven by a servo through an Arduino bridge, which streams synchronized force and position samples to a laptop over serial.</p>
+        <p>On the software side, every trial runs through a fixed state machine — <code>APPROACH → ENGAGE → OPEN → HOLD → CLOSE → RETRACT</code> — and writes one HDF5 file. That file holds the full force/position time series, every state transition and contact event with timestamps, the complete condition metadata, and the outcome summary (peak force, gap achieved, loading/unloading work, abort flag, damage record). Raw ADC counts are always stored, so trials can be re-calibrated retroactively if a sensor calibration is later revised.</p>
+        <p>Three design decisions matter most. First, the <strong>abort policy is a plug-in</strong>: Phase 1 runs with no abort, and the Phase 4 curve-identification abort drops into the same slot with zero changes to the rig layer, while a hard force ceiling always runs underneath regardless of policy. Second, a <strong>full software simulation</strong> of the rig (following the paper's candidate force model) writes identical HDF5 files, so the analysis pipeline is developed and frozen against simulated data before any real data exists. That is a pre-registration requirement. Third, <strong>drift control</strong>: a fixed sentinel configuration is re-run every session and the rig halts on &gt;2&nbsp;SD drift, objects retire after 150 trials, and a weekly step-input check verifies the force/position clock sync.</p>
+        <p>The full bench design doc is published below. It covers the per-side force equation <code>F(x) = F₀ + k_s·x + µ·N</code>, every variable with its levels, the ten one-claim-one-plot experiments (~580 trials), the calibration procedures, and the force limits each part sets:</p>
         <div class="resources">
           <a href="assets/research/gap-rig-variables.pdf" target="_blank" rel="noopener">Rig variables &amp; experiment plan (PDF) ↗</a>
         </div>
@@ -265,13 +265,13 @@
       </div>
       <aside class="pnote">
         <div class="pb">
-          <div class="bt">Discussion — honest sensing</div>
-          <p>The current FSR sensor is adequate for contact detection and pipeline bring-up — but <em>not</em> for fitting the force law: its repeatability (±10%+, plus drift and hysteresis) exceeds the 15% error budget by itself.</p>
-          <p>The upgrade path is a beam load cell + HX711 amplifier, for which the firmware hook already exists. HX711 tops out at 80&nbsp;Hz — at 2&nbsp;mm/s quasi-static spreading that's ~40 samples per mm, sufficient, but a disclosed deviation from the protocol's 500&nbsp;Hz spec.</p>
+          <div class="bt">Discussion — sensor limits</div>
+          <p>The current FSR sensor is adequate for contact detection and for bringing up the pipeline, but it is <em>not</em> good enough for fitting the force law: its repeatability (±10%+, plus drift and hysteresis) exceeds the 15% error budget all by itself.</p>
+          <p>The upgrade path is a beam load cell + HX711 amplifier, and the firmware hook for it already exists. The HX711 tops out at 80&nbsp;Hz. At 2&nbsp;mm/s quasi-static spreading that works out to ~40 samples per mm, which is sufficient, but it is a disclosed deviation from the protocol's 500&nbsp;Hz spec.</p>
         </div>
         <div class="pb">
           <div class="bt">Notation — position truth</div>
-          <p>Without feedback, "position" is the <em>commanded</em> servo position — and under load a hobby servo lags and deflects, which corrupts F(g). Before Phase 1 data counts, position must come from servo feedback or an external sensor, with a measured mm↔pulse calibration.</p>
+          <p>Without feedback, "position" is just the <em>commanded</em> servo position, and under load a hobby servo lags and deflects, which corrupts F(g). Before Phase 1 data counts, position has to come from servo feedback or an external sensor, with a measured mm↔pulse calibration.</p>
         </div>
       </aside>
     </section>
@@ -281,20 +281,20 @@
       <div class="pbody">
         <h2 class="part">Experiment data</h2>
         <p class="part-sub">Reserved. Collection has started; nothing has been analyzed, so nothing is reported.</p>
-        <p>This section is deliberately empty for now — by the project's own rules, no curves or fits appear here until the pre-registered analysis runs. When results land, they land here in this order:</p>
+        <p>This section is deliberately empty for now. By the project's own rules, no curves or fits appear here until the pre-registered analysis runs. When results land, they land here in this order:</p>
         <ol>
-          <li><strong>Force–displacement curves</strong> from Phase 1: F(g) families across preload, friction, object count, and compliance class, with per-condition scatter shown, not hidden.</li>
-          <li><strong>The fitted force model</strong> — exponents, the selected f(g) shape, and held-out R²/RMSE against the falsification criteria.</li>
-          <li><strong>The regime boundary</strong> — where trial-to-trial scatter transitions from tight to wide, and whether a changepoint model beats a smooth one.</li>
-          <li><strong>Feasibility results</strong> — early-probe AUC vs. probe depth (the H3 gate), then the abort-policy confusion matrices with false-abort rates attached.</li>
-          <li><strong>Timing and end-to-end results</strong> — coupled vs. decoupled cycle times, and the 100-trial real-book run.</li>
+          <li><strong>Force–displacement curves</strong> from Phase 1: F(g) families across preload, friction, object count, and compliance class, with the per-condition scatter shown instead of hidden.</li>
+          <li><strong>The fitted force model</strong>: the exponents, the selected f(g) shape, and held-out R²/RMSE against the falsification criteria.</li>
+          <li><strong>The regime boundary</strong>: where trial-to-trial scatter transitions from tight to wide, and whether a changepoint model beats a smooth one.</li>
+          <li><strong>Feasibility results</strong>: early-probe AUC vs. probe depth (the H3 gate), and then the abort-policy confusion matrices with false-abort rates attached.</li>
+          <li><strong>Timing and end-to-end results</strong>: coupled vs. decoupled cycle times, and the 100-trial real-book run.</li>
         </ol>
-        <p>Dated progress — including the raw collection sessions already done — is tracked in the <a href="#journal">journal</a> below in the meantime.</p>
+        <p>In the meantime, dated progress — including the raw collection sessions already done — is tracked in the <a href="#journal">journal</a> below.</p>
       </div>
       <aside class="pnote">
         <div class="pb">
           <div class="bt">Discussion — why the empty section</div>
-          <p>Posting the section headings before the numbers is intentional: it commits publicly to <em>what</em> will be reported — including the unflattering parts (scatter, false aborts, held-out error) — before knowing how the numbers look.</p>
+          <p>Posting the section headings before the numbers is intentional. It commits publicly to <em>what</em> will be reported, including the unflattering parts (scatter, false aborts, held-out error), before I know how the numbers look.</p>
           <p>If H1 is rejected cleanly, that result gets reported here with the same prominence a confirmation would get.</p>
         </div>
       </aside>
@@ -305,14 +305,14 @@
       <div class="pbody">
         <h2 class="part">Conclusion</h2>
         <p class="part-sub">What this project would mean if it works — and what it contributes if it doesn't.</p>
-        <p>If the measurements support the hypotheses, the claim is specific: a robot can decide whether a tight insertion is feasible from a few millimetres of measured force response — before committing, before damage — and a single end effector can both open the gap and insert the object faster than a two-stage system. That would replace an assumption that current planners bake in (smooth, known contact stiffness) with a measured model and a tested decision rule.</p>
-        <p>If the force law fails on held-out conditions, the project still produces the first systematic force–displacement dataset of gap creation in compressed arrays, and a map of where the rigid-transmission assumption breaks — which is precisely the information planner-side work like HapticRRT currently has to assume. Success here is not inserting every time; it is <em>knowing when not to</em>, and being able to show the false-abort rate that honesty costs.</p>
-        <p>Next milestone: analyze the Phase-1 sweeps already collected. Results will appear in the <a href="#data">data section</a> and the <a href="#journal">journal</a> before they appear anywhere else.</p>
+        <p>If the measurements support the hypotheses, the claim is specific: a robot can decide whether a tight insertion is feasible from a few millimetres of measured force response, before committing and before damage, and a single end effector can both open the gap and insert the object faster than a two-stage system. That would replace an assumption that current planners bake in (smooth, known contact stiffness) with a measured model and a tested decision rule.</p>
+        <p>On the other hand, if the force law fails on held-out conditions, the project would still produce a systematic force–displacement dataset of gap creation in compressed arrays — the first I'm aware of — along with a map of where the rigid-transmission assumption breaks. That is precisely the information planner-side work like HapticRRT currently has to assume. Success here is not inserting every time; it is <em>knowing when not to</em>, and being able to show the false-abort rate that this caution costs.</p>
+        <p>The next milestone is analyzing the Phase-1 sweeps that are already collected. Results will appear in the <a href="#data">data section</a> and the <a href="#journal">journal</a> before they appear anywhere else.</p>
       </div>
       <aside class="pnote">
         <div class="pb">
           <div class="bt">Discussion — the definition of success</div>
-          <p>A system that never inserts scores a perfect damage rate; a system that always inserts scores a perfect attempt rate. Both are useless. The only honest score is the pair: infeasibility caught <em>and</em> feasible insertions wrongly abandoned — reported together, always.</p>
+          <p>A system that never inserts scores a perfect damage rate, and a system that always inserts scores a perfect attempt rate. Both are useless. The only honest score is the pair — infeasibility caught <em>and</em> feasible insertions wrongly abandoned — reported together, always.</p>
         </div>
       </aside>
     </section>
@@ -323,10 +323,10 @@
         <h2 class="part">References</h2>
         <ol class="refs">
           <li>N. Hudson, J. Hooks, R. Warrier, et al., "Stow: Robotic Packing of Items into Fabric Pods," Amazon Robotics, arXiv:2505.04572, 2025.</li>
-          <li>K. Motoda et al., "Bimanual Shelf Picking Planner Based on Collapse Prediction," IEEE CASE, 2021.</li>
-          <li>K. Motoda et al., "Shelf Replenishment Based on Object Arrangement Detection and Collapse Prediction for Bimanual Manipulation," Robotics (MDPI) 11(5), 2022.</li>
+          <li>T. Motoda et al., "Bimanual Shelf Picking Planner Based on Collapse Prediction," IEEE CASE, 2021.</li>
+          <li>T. Motoda et al., "Shelf Replenishment Based on Object Arrangement Detection and Collapse Prediction for Bimanual Manipulation," Robotics (MDPI) 11(5), 2022.</li>
           <li>M. Dogar and S. Srinivasa, "A Framework for Push-Grasping in Clutter," RSS, 2011.</li>
-          <li>Jiang et al., "Learning to Singulate Objects in Packed Environments," ISRR, 2024.</li>
+          <li>H. Jiang, Y. Wang, H. Zhou, D. Seita, "Learning to Singulate Objects in Packed Environments using a Dexterous Hand," ISRR, 2024.</li>
           <li>T. Stüber, C. Houseago, S. Hauser, "Let's Push Things Forward: A Survey on Robot Pushing," Frontiers in Robotics and AI, 2020.</li>
           <li>S. Dong and A. Rodriguez, "Tactile-Based Insertion for Dense Box-Packing," IROS, 2019.</li>
           <li>C. Xydas and I. Kao, "Modeling of Contact Mechanics and Friction Limit Surfaces for Soft Fingers," IJRR, 1999.</li>
@@ -355,25 +355,25 @@
     <details class="sec" id="torque">
       <summary><span class="no">01</span> The torque-to-weight problem, discovered the hard way <span class="tick">+</span></summary>
       <div class="sec-body">
-        <p>I first wondered about this reading a paper — why are all the current humanoid robots doing lightweight activities instead of heavy work? It turns out it's genuinely difficult for a humanoid's arm to produce enough torque for heavy lifting without the arm itself becoming heavy. That's one reason I chose a specialized mechanism instead of two arms.</p>
-        <p>Then I hit the same problem at my own scale. The actuators have to sit at the back of the inserter, not the front — so they're spreading a tightly packed row at the end of a lever arm. I needed four large servos to get enough torque. Bigger actuators add weight, which demands more torque: the same loop that makes humanoid arms hard, and why so many humanoid demos are light-duty. Batteries make it worse — heavy, short-lasting power cells add weight that demands more actuation that demands more battery.</p>
-        <p>Improving a robot's intelligence is only part of the problem. For many manipulation tasks, what's missing is actuators that approach the effectiveness of human muscle — enough torque without too much weight. That's a research direction I want to pursue beyond this project.</p>
+        <p>I first wondered about this while reading a paper: why are all the current humanoid robots doing lightweight activities instead of heavy work? It turns out it's genuinely difficult for a humanoid's arm to produce enough torque for heavy lifting without the arm itself becoming heavy. That's one reason I chose a specialized mechanism instead of two arms.</p>
+        <p>Then I hit the same problem at my own scale. The actuators have to sit at the back of the inserter, not the front, so they're spreading a tightly packed row at the end of a lever arm. I needed four large servos to get enough torque. The problem is that bigger actuators add weight, and more weight demands more torque. This is the same loop that makes humanoid arms hard, and it's why so many humanoid demos are light-duty. Batteries make it worse, because heavy, short-lasting power cells add weight that demands more actuation that demands more battery.</p>
+        <p>Improving a robot's intelligence is only part of the problem. For many manipulation tasks, what's missing is actuators that approach the effectiveness of human muscle: enough torque without too much weight. That's a research direction I want to pursue beyond this project.</p>
       </div>
     </details>
 
     <details class="sec" id="sensing">
       <summary><span class="no">02</span> Measuring force from a bending plate <span class="tick">+</span></summary>
       <div class="sec-body">
-        <p>The spreading plates flex when supported from one end. So I'm trying to measure force deep between two books while my own instrument deforms — the measuring device is part of the system being measured. I've been through several types of force sensors trying to get a reading I trust.</p>
-        <p>This also changed how I think about the feasibility criterion. For rigid objects like books, I now suspect the practical stopping point isn't where the <em>books</em> get damaged (spreading against a book's surface rarely damages it) — it's where the force pattern changes and further spreading risks bending the tool excessively. If that holds up in the data, the tool's own deflection becomes the feasibility signal. That's a hypothesis to test, not a result.</p>
+        <p>The spreading plates flex when they're supported from one end. So I'm trying to measure force deep between two books while my own instrument deforms, which means the measuring device is part of the system being measured. I've been through several types of force sensors trying to get a reading I trust.</p>
+        <p>This also changed how I think about the feasibility criterion. For rigid objects like books, I now suspect the practical stopping point isn't where the <em>books</em> get damaged, since spreading against a book's surface rarely damages it. Instead, it's where the force pattern changes and further spreading risks bending the tool excessively. If that holds up in the data, the tool's own deflection becomes the feasibility signal. That being said, this is a hypothesis to test, not a result.</p>
       </div>
     </details>
 
     <details class="sec" id="build-first">
       <summary><span class="no">03</span> Hardware research means building before measuring <span class="tick">+</span></summary>
       <div class="sec-body">
-        <p>In my forecasting project, the data was already flowing — the pipeline collected it every five minutes whether I was ready or not. Here, I had to build the machine <em>and</em> the test bench before a single data point existed. Months of investment before any measurement. That cost structure changes how you plan: every design decision on the bench is also a bet about what will matter in the data you haven't seen yet.</p>
-        <p>It also sharpened how I read papers: what did they do, why that way, what limitations did they have, what's newly possible (e.g., because of AI), and why does their solution fit their situation but not mine? Example: Amazon's stow system achieves its accuracy with an industrial-grade heavyweight arm. That solution doesn't transfer to home manipulation — which is exactly the constraint this project lives under.</p>
+        <p>In my forecasting project, the data was already flowing — the pipeline collected it every five minutes whether I was ready or not. Here, I had to build the machine <em>and</em> the test bench before a single data point existed. That meant months of investment before any measurement, and that cost structure changes how you plan: every design decision on the bench is also a bet about what will matter in data you haven't seen yet.</p>
+        <p>It also sharpened how I read papers. Now I ask: what did they do, why did they do it that way, what limitations did they have, what's newly possible (for example, because of AI), and why does their solution fit their situation but not mine? For example, Amazon's stow system achieves its accuracy with an industrial-grade heavyweight arm. That solution doesn't transfer to home manipulation, which is exactly the constraint this project lives under.</p>
       </div>
     </details>
 

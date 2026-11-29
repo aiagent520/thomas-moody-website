@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1Q32TBH1KD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1Q32TBH1KD');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Simulation to Construction Site — the Posture Perfector paper — Thomas Moody</title>
+<meta name="description" content="Full text of the Posture Perfector evaluation paper: an event-based re-evaluation of a two-feature pre-impact motion-safety detector, from its own simulation to two real body-worn IMU fall datasets, plus a redesigned v2 safety layer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="research">
+
+<header class="banner">
+  <div class="wrap-wide">
+    <nav class="banner-nav">
+      <a href="index.html" class="nm" style="color:var(--ink-dark)">Thomas Moody</a>
+      <span class="links">
+        <a href="ftc.html">FTC</a>
+        <a href="research.html" class="here">Robotics Research</a>
+        <a href="parkoo.html">Parkoo</a>
+        <a href="mailto:thomas.moody678@gmail.com">Contact</a>
+      </span>
+    </nav>
+  </div>
+  <div class="wrap">
+    <div class="banner-head">
+      <div class="kicker"><a href="research.html" style="color:inherit">Robotics Research</a> · Project 02 — <a href="research-posture.html" style="color:inherit">The Posture Perfector</a> · Full paper</div>
+      <h1>From Simulation to Construction Site: An Event-Based Evaluation of a Two-Feature Pre-Impact Motion-Safety Detector</h1>
+      <p class="sub">Thomas Moody — Posture Perfector project (evaluation study), November 2026 · self-published, not peer-reviewed. This page is the complete paper, converted to HTML. The <a href="assets/research/posture-perfector-paper.pdf" target="_blank" rel="noopener">PDF</a> is the typeset version of the same text; the code, results, and figures live in the <a href="https://github.com/YOUR-USERNAME/posture-perfector" target="_blank" rel="noopener">code repository</a>.<!-- TODO: replace YOUR-USERNAME with the real GitHub repo URL after pushing --></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap layout">
+
+    <nav class="toc" aria-label="On this page">
+      <div class="toc-t">On this page</div>
+      <a class="grp" href="#abstract">Abstract</a>
+      <a class="grp" href="#sec-intro">1 · Introduction</a>
+      <a class="grp" href="#sec-original">2 · The original system</a>
+      <a class="grp" href="#sec-methods">3 · Methods</a>
+      <a class="grp" href="#sec-results">4 · Results</a>
+      <a href="#sec-rq1">4.1 RQ1: the simulation</a>
+      <a href="#sec-rq23">4.2 RQ2–RQ3: real falls</a>
+      <a href="#sec-rq4">4.3 RQ4: transfer &amp; field</a>
+      <a href="#sec-cleaning">4.4 A data-quality incident</a>
+      <a class="grp" href="#sec-discussion">5 · Discussion</a>
+      <a class="grp" href="#sec-v2">6 · A redesigned safety layer</a>
+      <a class="grp" href="#sec-limitations">7 · Limitations</a>
+      <a class="grp" href="#sec-conclusion">8 · Conclusion</a>
+      <a class="grp" href="#availability">Code &amp; data availability</a>
+      <a class="grp" href="#refs">References</a>
+    </nav>
+
+    <div class="content">
+
+    <!-- ============ ABSTRACT ============ -->
+    <section class="psec" id="abstract" style="margin-top:0">
+      <div class="pbody">
+        <h2 class="part">Abstract</h2>
+        <p>The Posture Perfector is a wearable I designed at a robotics summer camp: it stretches the chest and resists backward arm motion, and its safety layer uses a linear-regression "flail detector" over two inertial features (the range of recent raw samples and a filtered speed estimate). The camp presentation reported 99.8% window accuracy on the detector's own training data. In this paper I re-evaluate that detector family the way a safety function has to be evaluated: on held-out events, with detection latency and false alarms per hour as the primary metrics. I study (i) the original simulation under held-out and partly out-of-distribution scenarios, (ii) the same detector family transplanted onto two public body-worn IMU fall datasets — SisFall (38 subjects, 200&nbsp;Hz) and UNIVRFall (29 lab subjects plus 54.9&nbsp;h of continuous construction-site recordings, 100&nbsp;Hz) — with subject-disjoint splits, and (iii) an eight-feature extension of the same linear/logistic family, which tests whether the failures come from having too few features or from the model class. In simulation the detector is usable but far from its headline number: held-out window accuracy stays at 99.6%, but flail precision is 0.67, recall is 0.77, and at ≤5 false alarms per hour the event sensitivity is 0.60 with 171&nbsp;ms median latency. On real falls the two-feature family collapses: at ≤5&nbsp;FA/h it detects 4–5% of SisFall falls pre-impact and 38% of UNIVRFall falls (gold-standard onset labels). Adding six features roughly triples SisFall sensitivity (31% at a 0.5&nbsp;s window) and lifts UNIVRFall to 54%, but the median warning time stays near 60–70&nbsp;ms. This means that under the device's own 150&nbsp;ms release-time requirement, at most 11% of falls are caught in time in any configuration. Models and thresholds transfer poorly across datasets (sensitivity 10–14% at the SisFall-chosen operating point), while false-alarm rates measured on scripted activities turned out to be conservative on the construction site (≤2.1&nbsp;FA/h). I also document a data-quality incident in which undetected zero-padding packets in the field data initially inflated field false alarms by two orders of magnitude. Finally, I fold these findings into a redesigned safety layer and score it on the same held-out protocol.</p>
+        <div class="resources">
+          <a href="assets/research/posture-perfector-paper.pdf" target="_blank" rel="noopener">Paper PDF ↗</a>
+          <a href="https://github.com/YOUR-USERNAME/posture-perfector" target="_blank" rel="noopener">Code &amp; results repository ↗</a><!-- TODO: replace YOUR-USERNAME with the real GitHub repo URL after pushing -->
+          <a href="research-posture.html">← Project write-up</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 1 INTRODUCTION ============ -->
+    <section class="psec" id="sec-intro">
+      <div class="pbody">
+        <h2 class="part">1 · Introduction</h2>
+        <p>Wearable assistive devices that apply force to the body need a safety layer that can tell deliberate motion from dangerous motion and release the force in time. The Posture Perfector, a simulated chest-stretching exoskeleton I developed during a robotics summer camp, implements this layer as a linear regression over two inertial features, thresholded at 0.55 and latched for 0.5&nbsp;s. Its final presentation reports 99.8% window accuracy, a simulated 0.15&nbsp;s release time, and a sensor noise floor of roughly 0.3&nbsp;rad/s.</p>
+        <p>The project feedback at the camp already anticipated the weaknesses of that evidence: the training data came from variations of a narrow scenario family, the detector was evaluated on its own training windows, and the data was dominated by normal-motion windows (5,040 normal vs. 89 flail windows on the slides). This paper treats those critiques as testable hypotheses. I ask four questions:</p>
+        <ol>
+          <li><strong>RQ1</strong> How does the original detector perform in its own simulation when evaluated on held-out, partly out-of-distribution events, with event sensitivity, latency, and false alarms per hour (FA/h) instead of window accuracy?</li>
+          <li><strong>RQ2</strong> Does the two-feature detector family carry over to real body-worn IMU data with real falls (SisFall, UNIVRFall), under subject-disjoint splits?</li>
+          <li><strong>RQ3</strong> When it falls short, is the cause the two-feature representation or the linear/logistic model class? I extend the same family to eight causal features and compare.</li>
+          <li><strong>RQ4</strong> Do laboratory false-alarm estimates predict false alarms in genuinely unscripted wear, and do trained models and operating thresholds transfer across datasets?</li>
+        </ol>
+        <p>My contributions are an event-based re-evaluation of the original system, a two-dataset transplantation study with a 54.9&nbsp;h real-world false-alarm denominator, a decomposition of the failure into feature poverty versus model class, a documented data-quality incident that materially changed a headline result, and a redesigned safety layer built from these findings (<a href="#sec-v2">Section&nbsp;6</a>).</p>
+      </div>
+    </section>
+
+    <!-- ============ 2 ORIGINAL SYSTEM ============ -->
+    <section class="psec" id="sec-original">
+      <div class="pbody">
+        <h2 class="part">2 · The original system</h2>
+        <p>The simulated device models a single arm joint under PD control with configurable stiffness, damping, torque limits, and tremor injection, at Δt = 1&nbsp;ms. Each millisecond the detector receives two features: f_range, the range (max − min) of the last 150 raw angular-velocity samples (0.15&nbsp;s), and f_speed, a low-pass-filtered angular speed estimate. A <code>LinearRegression</code> trained on labeled windows produces a score; scores above 0.55 trigger a "flail" response that releases device forces, after which detection latches off for 0.5&nbsp;s. The slides report 99.8% accuracy on 5,129 training windows and a simulated 0.15&nbsp;s release time.</p>
+      </div>
+    </section>
+
+    <!-- ============ 3 METHODS ============ -->
+    <section class="psec" id="sec-methods">
+      <div class="pbody">
+        <h2 class="part">3 · Methods</h2>
+
+        <h3>3.1 Event-based metrics</h3>
+        <p>All evaluations use the same event logic. Supra-threshold samples are grouped into alarm events using the device's 0.5&nbsp;s retriggerable latch. On negative (normal-activity) recordings, every alarm event is a false alarm, and I report false alarms per hour. On positive recordings, the event counts as detected if an alarm falls inside the event window (defined per dataset below); detection latency or warning time is measured from motion onset or to impact. Operating points are chosen on a threshold sweep as the highest sensitivity subject to ≤5&nbsp;FA/h. I chose that budget to be deliberately permissive, because the device is meant to be worn for hours.</p>
+
+        <h3>3.2 Simulation re-evaluation (RQ1)</h3>
+        <p>I import the original simulation unchanged and regenerate its training mix under controlled seeds (three seeds; 2,553 windows per seed, same scenario family as the original trainer). Test data are 420 fresh runs per configuration (360 normal, 60 flail) whose parameter ranges deliberately extend beyond training (faster deliberate reaches, stronger tremor, stiffer flails). A passive recorder captures the per-step feature stream, so the original linear regression, a plain rate threshold, and a balanced logistic regression are scored on identical inputs. A flail counts as detected if an alarm occurs within 1&nbsp;s of flail onset. In addition, I recompute the window-level confusion of the original detector at its 0.55 threshold on held-out windows, using the original labeling and ambiguity rules, so there is a direct comparison with the 99.8% training figure, and I measure the idle noise floor of the filtered speed feature.</p>
+
+        <h3>3.3 Datasets</h3>
+        <p><strong>SisFall</strong> <a href="#ref-1">[1]</a> contains 38 subjects (23 young SA, 15 elderly SE) with a waist-mounted 200&nbsp;Hz accelerometer+gyroscope, 19 ADL types and 15 fall types. I train on SA01–SA15 and test on SA16–SA23 and SE01–SE15 (673 fall trials, 8.34&nbsp;h of scripted ADLs). Impact is approximated as peak acceleration magnitude; a fall counts as detected pre-impact if an alarm occurs in [t<sub>impact</sub>&nbsp;−&nbsp;2&nbsp;s, t<sub>impact</sub>]; warning time (lead) is impact minus first such alarm.</p>
+        <p><strong>UNIVRFall</strong> <a href="#ref-2">[2]</a> contains 29 laboratory subjects (SA09–SA37) with a 100&nbsp;Hz lower-back IMU, 21 fall types including sit-down and fainting falls, and — critically — human-labeled fall onset and impact frames, plus continuous unscripted recordings from construction workers ("OnField"). I train on SA09–SA23 and test on SA24–SA37 (294 fall trials, 1.15&nbsp;h lab ADLs). With gold labels the detection criterion needs no heuristic: an alarm in [t<sub>onset</sub>, t<sub>impact</sub>] counts, and lead time is exact. The OnField streams contain no falls and serve as a pure real-world false-alarm denominator; after data cleaning (<a href="#sec-cleaning">Section&nbsp;4.4</a>) they total 54.9&nbsp;h.</p>
+        <p class="note">Footnote: sample-count duration at 100&nbsp;Hz after removing padding packets; the dataset paper reports 42.6&nbsp;h, which suggests a stricter session definition. The discrepancy affects only the denominator scale, not comparisons made at fixed thresholds.</p>
+
+        <h3>3.4 Feature family and detectors (RQ2, RQ3)</h3>
+        <p>On real IMU data the two original features are transplanted as: f_range = p<sub>90</sub>&nbsp;−&nbsp;p<sub>10</sub> of acceleration magnitude in a causal window, and f_speed = causal 125–130&nbsp;ms moving average of gyroscope magnitude. The eight-feature extension adds, from the same causal window: min, max, and standard deviation of acceleration magnitude (the minimum is a free-fall cue), mean absolute jerk, torso tilt change (the angle between the mean acceleration vectors of the first and last third of the window), and peak gyroscope magnitude. The detectors are: a rate threshold on f_speed (no learning), linear regression and balanced logistic regression on the two features ("2f", the faithful transplant), and the same two learners on all eight features ("8f"). Features, window lengths in seconds (default 0.15&nbsp;s, stride 50&nbsp;ms), and code are identical across datasets, because the transfer experiment requires it. Training labels on fall trials are windows in [t<sub>impact</sub>&nbsp;−&nbsp;1&nbsp;s, t<sub>impact</sub>] for SisFall and in the labeled [t<sub>onset</sub>, t<sub>impact</sub>] for UNIVRFall (pre-onset windows count as normal; post-impact windows are excluded).</p>
+
+        <h3>3.5 Transfer and field protocol (RQ4)</h3>
+        <p>SisFall-trained detectors are frozen (models and chosen thresholds) and applied to UNIVRFall lab test subjects, both with re-swept thresholds (the best case) and at the exact SisFall operating threshold (the deployment case). All detectors are then streamed over the OnField recordings to measure field FA/h at their laboratory operating points. Uncertainty on SisFall is quantified by resampling test subjects with replacement (2,000 bootstrap draws).</p>
+      </div>
+    </section>
+
+    <!-- ============ 4 RESULTS ============ -->
+    <section class="psec" id="sec-results">
+      <div class="pbody">
+        <h2 class="part">4 · Results</h2>
+
+        <h3 id="sec-rq1">4.1 RQ1: the simulation, scored by events</h3>
+        <p>Held-out window accuracy of the original detector at threshold 0.55 remains 99.6%, almost indistinguishable from the advertised 99.8%, while flail precision is 0.666 and recall 0.768 (TP 401, FP 201, TN 79,170, FN 121). This means accuracy is the wrong lens: the class imbalance that the camp feedback flagged makes it insensitive to exactly the errors that matter. Event-wise (Figure&nbsp;1), at ≤5&nbsp;FA/h the original linear detector reaches 0.60 sensitivity with 171&nbsp;ms median (210&nbsp;ms p90) latency, and a learning-free rate threshold matches that sensitivity at 114&nbsp;ms. The balanced logistic regression never reaches the false-alarm budget on held-out runs. The reason is that its balanced training objective buys recall at the price of false alarms, and the event metric exposes that price. The measured idle noise floor (p99 of |f_speed| = 0.298&nbsp;rad/s) confirms the project's ~0.3&nbsp;rad/s claim. Shrinking the raw window from 150 to 50 samples cuts the linear detector's latency from 171 to 112&nbsp;ms at a sensitivity cost (0.60&nbsp;→&nbsp;0.53), which is exactly the latency-versus-reliability trade-off the camp feedback predicted (Figure&nbsp;2).</p>
+
+        <figure class="fig" id="fig-1">
+          <img src="assets/research/paper-figs/sim_latency_vs_fa.png" alt="Simulation held-out runs: event sensitivity and median detection latency versus false alarms per hour">
+          <figcaption><strong>Figure 1.</strong> Simulation, held-out runs, original 0.15&nbsp;s window: event sensitivity (left) and median detection latency (right) versus false alarms per hour. Dotted line: 5&nbsp;FA/h budget.</figcaption>
+        </figure>
+
+        <figure class="fig" id="fig-2" style="max-width:560px">
+          <img src="assets/research/paper-figs/sim_window_tradeoff.png" alt="Raw-window length versus median latency at the 5 FA/h budget">
+          <figcaption><strong>Figure 2.</strong> Simulation: raw-window length versus median latency at ≤5&nbsp;FA/h (point labels: sensitivity).</figcaption>
+        </figure>
+
+        <h3 id="sec-rq23">4.2 RQ2–RQ3: real falls</h3>
+
+        <p><strong>Table 1.</strong> Operating points at ≤5 false alarms per hour of scripted ADLs, held-out subjects. sens<sub>150</sub> = fraction of <em>all</em> falls detected with ≥150&nbsp;ms lead (the device's claimed release time). SisFall windows: 0.15&nbsp;s and 0.50&nbsp;s; UNIVRFall: 0.15&nbsp;s, lab-trained, gold onset labels. 95% CIs are subject-level bootstrap (SisFall, 0.15&nbsp;s).</p>
+        <table id="tab-1">
+          <thead>
+            <tr><th>Dataset / window</th><th>Detector</th><th>Sens.</th><th>sens<sub>150</sub></th><th>Lead (med)</th><th>FA/h</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="5">SisFall 0.15&nbsp;s</td><td>rate threshold</td><td>0.006</td><td>0.001</td><td>50&nbsp;ms</td><td>4.9</td></tr>
+            <tr><td>linear 2f</td><td>0.042 [0.02–0.06]</td><td>0.004</td><td>55&nbsp;ms</td><td>4.9</td></tr>
+            <tr><td>logistic 2f</td><td>0.048 [0.02–0.07]</td><td>0.004</td><td>42&nbsp;ms</td><td>4.9</td></tr>
+            <tr><td>linear 8f</td><td>0.065 [0.04–0.09]</td><td>0.007</td><td>53&nbsp;ms</td><td>4.7</td></tr>
+            <tr><td>logistic 8f</td><td>0.042 [0.02–0.06]</td><td>0.001</td><td>60&nbsp;ms</td><td>4.8</td></tr>
+            <tr><td rowspan="4">SisFall 0.50&nbsp;s</td><td>linear 2f</td><td>0.092</td><td>0.009</td><td>38&nbsp;ms</td><td>4.7</td></tr>
+            <tr><td>logistic 2f</td><td>0.104</td><td>0.012</td><td>45&nbsp;ms</td><td>4.8</td></tr>
+            <tr><td>linear 8f</td><td>0.293</td><td>0.025</td><td>35&nbsp;ms</td><td>4.7</td></tr>
+            <tr><td>logistic 8f</td><td>0.311</td><td>0.045</td><td>55&nbsp;ms</td><td>4.4</td></tr>
+            <tr><td rowspan="5">UNIVRFall 0.15&nbsp;s</td><td>rate threshold</td><td>0.449</td><td>0.092</td><td>60&nbsp;ms</td><td>4.3</td></tr>
+            <tr><td>linear 2f</td><td>0.378</td><td>0.085</td><td>60&nbsp;ms</td><td>4.3</td></tr>
+            <tr><td>logistic 2f</td><td>0.378</td><td>0.085</td><td>60&nbsp;ms</td><td>4.3</td></tr>
+            <tr><td>linear 8f</td><td>0.544</td><td>0.109</td><td>70&nbsp;ms</td><td>1.7</td></tr>
+            <tr><td>logistic 8f</td><td>0.517</td><td>0.112</td><td>70&nbsp;ms</td><td>4.3</td></tr>
+          </tbody>
+        </table>
+
+        <p>Table&nbsp;1 and Figures&nbsp;3–4 give the central result. On SisFall at the device-matched 0.15&nbsp;s window, the faithful 2f transplant detects 4–5% of falls pre-impact within the false-alarm budget, which is a collapse from 60% in simulation. Part of the failure is feature poverty: the 8f extension with a 0.5&nbsp;s window reaches 29–31%, roughly a threefold gain within the same model class, and on UNIVRFall (where onset labels make the task cleaner) 8f reaches 0.54 versus 0.38 for 2f. Notably, on UNIVRFall the learning-free rate threshold (0.45) beats the trained 2f models. This indicates that two features give the learner almost nothing beyond raw speed.</p>
+        <p>That being said, sensitivity is the lesser problem. Median lead times cluster at 35–70&nbsp;ms across every dataset, window, and detector. Against the device's own 150&nbsp;ms release requirement, the fraction of falls detected early enough (sens<sub>150</sub>) peaks at 0.112 (UNIVRFall 8f) and is below 0.05 everywhere on SisFall. The per-type breakdown (Figure&nbsp;5) shows the pattern is broad, with only slow sit-down and fainting falls (F01–F08 in SisFall) occasionally caught early. These features see falls essentially at impact, not before. By the time windowed magnitude statistics move, the warning budget is already spent.</p>
+        <p>Age-stratified false alarms on SisFall run against intuition: elderly subjects' scripted ADLs generate fewer false alarms than young subjects' (2.8 vs. 8.2&nbsp;FA/h for linear 2f at the global threshold). The reason is the more dynamic protocol given to the young participants, not any robustness of the detector.</p>
+
+        <figure class="fig" id="fig-3">
+          <img src="assets/research/paper-figs/sisfall_leadtime_vs_fa.png" alt="SisFall pre-impact sensitivity and median warning time versus false alarms per hour">
+          <figcaption><strong>Figure 3.</strong> SisFall, held-out subjects, 0.15&nbsp;s window: pre-impact sensitivity (left) and median warning time (right) versus FA/h.</figcaption>
+        </figure>
+
+        <figure class="fig" id="fig-4">
+          <img src="assets/research/paper-figs/univr_sens_vs_fa.png" alt="UNIVRFall sensitivity versus lab-ADL false alarms per hour for lab-trained and SisFall-trained detectors">
+          <figcaption><strong>Figure 4.</strong> UNIVRFall, held-out lab subjects, gold onset labels: sensitivity versus lab-ADL FA/h for lab-trained (left) and SisFall-trained (right) detector families.</figcaption>
+        </figure>
+
+        <figure class="fig" id="fig-5">
+          <img src="assets/research/paper-figs/sisfall_falltype.png" alt="SisFall per-fall-type pre-impact sensitivity at the operating points">
+          <figcaption><strong>Figure 5.</strong> SisFall per-fall-type pre-impact sensitivity at the operating points (held-out subjects, 0.15&nbsp;s window).</figcaption>
+        </figure>
+
+        <h3 id="sec-rq4">4.3 RQ4: transfer and the real world</h3>
+        <p>Cross-dataset transfer degrades everything except the learning-free baseline. SisFall-trained 2f models drop to 0.25–0.27 sensitivity on UNIVRFall (vs. 0.38 lab-trained), and SisFall-trained 8f models drop <em>below</em> their 2f counterparts (0.19–0.25 vs. 0.25–0.27). This means the richer features that help within one dataset absorb more dataset-specific signal and therefore transfer worse. The rate threshold, which learns nothing, transfers essentially intact (0.47 vs. 0.45). Frozen thresholds fare worse still: at the exact operating point chosen on SisFall, sensitivity on UNIVRFall falls to 0.10–0.14 with near-zero false alarms. The threshold was calibrated to one dataset's score distribution, so it is simply mistuned for another's.</p>
+        <p>On 54.9&nbsp;h of construction-site wear, however, every detector at its laboratory operating threshold produced ≤2.1&nbsp;FA/h (Figure&nbsp;6); the scripted-ADL estimates were conservative for this population and placement. That being said, I would not generalize this reassurance: the scripted protocols here included deliberately vigorous activities (jumping, quick sit-downs) that lower-back-instrumented construction work rarely reproduced.</p>
+
+        <figure class="fig" id="fig-6">
+          <img src="assets/research/paper-figs/fa_scripted_vs_field.png" alt="False alarms per hour at fixed laboratory thresholds: scripted lab ADLs versus construction-site recordings">
+          <figcaption><strong>Figure 6.</strong> False alarms per hour at fixed laboratory operating thresholds: scripted lab ADLs versus 54.9&nbsp;h of construction-site recordings.</figcaption>
+        </figure>
+
+        <h3 id="sec-cleaning">4.4 A data-quality incident</h3>
+        <p>My first OnField pass reported 111–134&nbsp;FA/h for the lab-trained 8f detectors, which looked like a two-orders-of-magnitude false-alarm explosion in the field. When I inspected the alarms, the cause was not motion at all: 6.2% of field samples are all-zero padding packets (a secondary packet type in the logging format), and to features built on min|a| and jerk, a zeroed accelerometer row looks exactly like free fall. Filtering to valid packets collapsed field false alarms to ≤2.1&nbsp;FA/h. The 2f detectors were unaffected, because they are blind to free-fall cues. This means the same richer features that raise sensitivity also create new ways for data-quality faults to fool the detector. Had I published the first number, the paper's conclusion about field deployment would have been wrong by a factor of roughly 100.</p>
+      </div>
+    </section>
+
+    <!-- ============ 5 DISCUSSION ============ -->
+    <section class="psec" id="sec-discussion">
+      <div class="pbody">
+        <h2 class="part">5 · Discussion</h2>
+        <p><strong>Accuracy was the wrong number, but it wasn't the big problem.</strong> The held-out confusion shows that the 99.8% claim survives re-evaluation as 99.6%, and that it means little, because precision and recall are 0.67 and 0.77. The event-based view is harsher and more useful: in its own simulation the device misses 40% of flail events at a wearable false-alarm budget.</p>
+        <p><strong>The real wall is time, not discrimination.</strong> Every configuration on real falls delivers a median warning of 35–70&nbsp;ms, against a 150&nbsp;ms release requirement. Windowed magnitude statistics respond only once the signal has already become violent, so by construction they fire close to impact. Pre-impact release at useful rates will require representations that key on the <em>initiation</em> of falls (postural-transition dynamics, free-fall onset integrated over longer horizons), or hardware that tolerates later detection (faster release, passive compliance), or a reframing of the safety function around impact detection and post-impact mitigation.</p>
+        <p><strong>Feature poverty and model class are separable, and both matter less than data diversity.</strong> Six added features tripled within-dataset sensitivity with no change of model class, which directly answers RQ3. Yet the same features transferred worse across datasets and were the only ones fooled by padding packets. The learning-free rate threshold was the most portable detector in the study. This is the camp feedback made quantitative: what generalizes is determined by the diversity of data the detector is exposed to, not by the sophistication of its features.</p>
+        <p><strong>Scripted false-alarm testing was conservative here — for this placement and population.</strong> The 54.9&nbsp;h field measurement is reassuring, but it covers one sensor placement (lower back), one population (construction workers), and no arm-mounted recordings. The Posture Perfector itself acts on the arm, where deliberate fast reaching — the hard negative the simulation study already found — is far more common.</p>
+        <p><a href="#sec-v2">Section&nbsp;6</a> closes the loop: I fold these findings back into a redesigned safety layer and score it on the same held-out protocol.</p>
+      </div>
+    </section>
+
+    <!-- ============ 6 REDESIGNED SAFETY LAYER ============ -->
+    <section class="psec" id="sec-v2">
+      <div class="pbody">
+        <h2 class="part">6 · A redesigned safety layer</h2>
+        <p>As a constructive test of whether the paper's findings compose into a better detector, I built a second-generation safety layer (<code>posture_perfector_v2.py</code>; the original simulation file is loaded read-only and never modified) and evaluated it head-to-head against the original on the identical held-out protocol. Each design choice traces to a finding above. The decision threshold is <em>calibrated</em> on a dedicated validation tier to the 5&nbsp;FA/h budget instead of hard-coded at 0.55 (<a href="#sec-rq1">Section&nbsp;4.1</a>). The feature set grows from two to six causal features of the single angle channel — filtered speed, raw range over 50 and over 150 samples, peak filtered speed, a filtered acceleration proxy, and mean rectified filtered velocity — mirroring the 8f gain on real data (RQ3). The primary horizon shrinks to 50 samples, which cut latency from 171 to 112&nbsp;ms in <a href="#sec-rq1">Section&nbsp;4.1</a>, while the 150-sample range is retained as a context feature. The learning-free rate threshold — the most portable detector in the study — is kept as an independent guard ORed with the model score. The model class stays <code>LinearRegression</code>, because the balanced logistic alternative never met the false-alarm budget. Finally, prompted by the zero-padding incident, a sensor-validity guard precedes all scoring: non-finite samples, runs of exact zeros, or a frozen 50-sample window trip a fault flag that flushes the filter pipeline and releases device force fail-safe. Device semantics (0.5&nbsp;s retriggerable latch, instant force release) are unchanged. Seeds are split into three disjoint tiers — training (the original scenario mix, 15,387 windows), a calibration tier (990 fresh runs, 1.0&nbsp;h of normal activity), and the untouched test tier, byte-identical to the 420 held-out runs of <a href="#sec-rq1">Section&nbsp;4.1</a> (verified: re-deriving the original detector's operating point on my pipeline reproduces threshold 0.793, sensitivity 0.60, 171&nbsp;ms to machine precision).</p>
+
+        <p><strong>Table 2.</strong> Simulation, 420 held-out test runs (60 flail events, 24&nbsp;min of normal activity), thresholds frozen after calibration on the validation tier. The v2 alarm is (score&nbsp;&gt;&nbsp;0.919) OR (speed&nbsp;&gt;&nbsp;10.5&nbsp;rad/s). With only ~5 countable false-alarm events at budget in 1.0&nbsp;h of validation time, all calibrated rows undershoot the 5&nbsp;FA/h target on test (2.5&nbsp;FA/h), and the sensitivity spread between calibrated detectors is 1–2 events out of 60.</p>
+        <table id="tab-2">
+          <thead>
+            <tr><th>Detector</th><th>Features</th><th>Thr.</th><th>Sens.</th><th>FA/h</th><th>Lat. (med)</th><th>Lat. (p90)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>v1 @ 0.55 (as shipped)</td><td>2</td><td>0.550</td><td>0.93</td><td>87.5</td><td>154&nbsp;ms</td><td>186&nbsp;ms</td></tr>
+            <tr><td>v1, calibrated</td><td>2</td><td>0.847</td><td>0.47</td><td>2.5</td><td>175&nbsp;ms</td><td>195&nbsp;ms</td></tr>
+            <tr><td>rate threshold</td><td>1</td><td>9.86&nbsp;rad/s</td><td>0.48</td><td>2.5</td><td>117&nbsp;ms</td><td>138&nbsp;ms</td></tr>
+            <tr><td>v2 (6f + guard)</td><td>6</td><td>0.919</td><td>0.45</td><td>2.5</td><td>122&nbsp;ms</td><td>137&nbsp;ms</td></tr>
+          </tbody>
+        </table>
+
+        <p>Table&nbsp;2 and Figure&nbsp;7 give the result. The shipped 0.55 threshold is confirmed untenable: 87.5&nbsp;FA/h on test. Among the calibrated detectors, sensitivities agree within event-count noise (27–29 of 60 flails), but v2 delivers its detections <strong>30% earlier</strong> than the calibrated original (median 122 vs. 175&nbsp;ms; p90 137 vs. 195&nbsp;ms). Under the device's own 150&nbsp;ms release requirement, that difference is the margin between releasing in time and not. Had the thresholds been tuned on the test runs themselves — which is how the original project tuned its threshold, and is reported here only as context — v1 would reach 0.60 at 171&nbsp;ms, the rate threshold 0.60 at 114&nbsp;ms, and v2 0.53 at 123&nbsp;ms. In other words, in this simulation the learned 6f score adds little discrimination beyond its own rate guard, exactly as the portability finding predicted. The honest headline is therefore not a sensitivity jump but matching sensitivity at lower latency, a threshold that respects the false-alarm budget by construction, and fault tolerance the original lacks entirely.</p>
+        <p>The fault-injection results are the qualitative difference. I injected 1&nbsp;s sensor dropouts (zeros, NaNs, frozen value) mid-run into 30 captured normal test runs each. v2 flagged 100% of dropouts — within 1&nbsp;ms (NaN), 3&nbsp;ms (zeros), and 49&nbsp;ms (frozen value) — held fail-safe release for the duration of every fault, and raised zero flail alarms during faults. The original detector, scored silently on the same corrupted streams, raised 34 spurious flail-alarm events during the zero dropouts (the field incident of <a href="#sec-cleaning">Section&nbsp;4.4</a>, reproduced in miniature) and gave no indication at all on the NaN and frozen windows that its input had died. This means a frozen sensor leaves v1 confidently reporting "normal" while blind. The guard's cost is a ~150&nbsp;ms re-warm-up of the filter pipeline after a fault clears, during which v2 keeps force released. In a closed-loop frantic-flail run with the calibrated v2 detector in the device, stretch force was cut to zero 137&nbsp;ms after motion onset, within the device's single-latch requirement. Two caveats temper all of this. First, v2 is validated only in this simulation, so nothing here touches the real-fall warning-time wall of <a href="#sec-discussion">Section&nbsp;5</a>, which is a property of windowed magnitude features that v2 still shares. Second, the calibration tier's ~5-event false-alarm granularity produced visible threshold drift (all rows landing at 2.5&nbsp;FA/h), which longer validation recordings would shrink.</p>
+
+        <figure class="fig" id="fig-7">
+          <img src="assets/research/paper-figs/sim_v2_comparison.png" alt="v2 versus v1 on the 420 held-out test runs: curves, operating points, and a zero-dropout fault timeline">
+          <figcaption><strong>Figure 7.</strong> v2 versus v1 on the 420 held-out test runs. Top: sensitivity and median latency versus false alarms per hour (dotted line: 5&nbsp;FA/h budget). Bottom left: frozen-threshold operating points (Table&nbsp;2). Bottom right: a 1&nbsp;s zero dropout — the v1 score continues as if the sensor were alive, while the v2 validity guard flags the fault within 3&nbsp;ms and releases force fail-safe.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 7 LIMITATIONS ============ -->
+    <section class="psec" id="sec-limitations">
+      <div class="pbody">
+        <h2 class="part">7 · Limitations</h2>
+        <p>My transplantation tests the <em>detector family</em>, not the device: the Posture Perfector senses the arm during stretching, while both datasets instrument the trunk during ambulation, and "flail" (protective arm motion) is related to but not identical with falling. SisFall impact times are heuristic (peak magnitude); UNIVRFall's labeled onsets mitigate this only for one dataset. Fall data come from protected young adults (SisFall's elderly cohort performs almost no falls), and prior work has shown that algorithms tuned on scripted laboratory falls can perform much worse on real-world falls by older adults <a href="#ref-3">[3]</a>. The 5&nbsp;FA/h budget, the 1&nbsp;s / 2&nbsp;s event windows, and the 150&nbsp;ms lead requirement are defensible but arguable constants, and I report full curves so other operating points can be read off. The user-fatigue question raised in the camp feedback is untouched by this study.</p>
+      </div>
+    </section>
+
+    <!-- ============ 8 CONCLUSION ============ -->
+    <section class="psec" id="sec-conclusion">
+      <div class="pbody">
+        <h2 class="part">8 · Conclusion</h2>
+        <p>A safety detector that looked finished at 99.8% accuracy proves, under event-based and cross-dataset evaluation, to be usable in its own simulation, marginal on real falls for discrimination, and an order of magnitude short on warning time. The constructive findings are equally concrete: feature extension within the same model class buys a threefold sensitivity gain; learning-free baselines transfer best; scripted false-alarm estimates held up in 54.9&nbsp;h of real-world wear; and a single undetected packet type nearly inverted a headline conclusion. Putting it all together, the lessons the camp feedback predicted — diverse data over big data, and latency as a constraint distinct from accuracy — are not just confirmed; they now carry numbers.</p>
+      </div>
+    </section>
+
+    <!-- ============ CODE AND DATA AVAILABILITY ============ -->
+    <section class="psec" id="availability">
+      <div class="pbody">
+        <h2 class="part">Code and data availability</h2>
+        <p>The original simulation, all study scripts, the v2 safety layer, the trained models, and the result files behind every table and figure in this paper are available at <a href="https://github.com/YOUR-USERNAME/posture-perfector" target="_blank" rel="noopener">github.com/YOUR-USERNAME/posture-perfector</a>.<!-- TODO: replace YOUR-USERNAME with the real GitHub repo URL after pushing --> SisFall and UNIVRFall are public datasets available from their original authors; UNIVRFall is archived on Zenodo (doi:10.5281/zenodo.18346755).</p>
+      </div>
+    </section>
+
+    <!-- ============ REFERENCES ============ -->
+    <section class="psec" id="refs">
+      <div class="pbody">
+        <h2 class="part">References</h2>
+        <ol class="refs">
+          <li id="ref-1">A. Sucerquia, J. D. López, and J. F. Vargas-Bonilla, "SisFall: A fall and movement dataset," <em>Sensors</em>, vol. 17, no. 1, p. 198, 2017.</li>
+          <li id="ref-2">M. T. Ali, C. Turetta, F. Demrozi, and G. Pravadelli, "UNIVRFall: An IMU-based pre-impact, impact, and post-impact fall detection dataset," in <em>Proc. IEEE PerCom Workshops</em>, 2026. Dataset: Zenodo, doi:10.5281/zenodo.18346755.</li>
+          <li id="ref-3">F. Bagalà et al., "Evaluation of accelerometer-based fall detection algorithms on real-world falls," <em>PLoS ONE</em>, vol. 7, no. 5, e37062, 2012.</li>
+        </ol>
+        <div class="resources">
+          <a href="assets/research/posture-perfector-paper.pdf" target="_blank" rel="noopener">Paper PDF ↗</a>
+          <a href="https://github.com/YOUR-USERNAME/posture-perfector" target="_blank" rel="noopener">Code &amp; results repository ↗</a><!-- TODO: replace YOUR-USERNAME with the real GitHub repo URL after pushing -->
+          <a href="research-posture.html">← Project write-up</a>
+        </div>
+      </div>
+    </section>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <a href="index.html">← Home</a>
+      <a href="mailto:thomas.moody678@gmail.com">thomas.moody678@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="toc.js"></script>
+
+</body>
+</html>
