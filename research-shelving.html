@@ -46,9 +46,10 @@
 
     <nav class="toc" aria-label="On this page">
       <div class="toc-t">On this page</div>
+      <a class="grp" href="#origin">Where this project comes from</a>
       <a class="grp" href="#abstract">Abstract</a>
-      <a class="grp" href="#review">Review of the field</a>
-      <a class="grp" href="#introduction">Introduction</a>
+      <a class="grp" href="#background">Background &amp; motivation</a>
+      <a class="grp" href="#related">Related work</a>
       <a class="grp" href="#method">Method</a>
       <a class="grp" href="#cv">Computer vision</a>
       <a class="grp" href="#testbench">Test bench</a>
@@ -64,11 +65,20 @@
 
     <div class="content">
 
-    <p class="lede" style="margin-top:0">The observation that drives this whole project is simple: two gaps of the same size can require very different forces to open, depending on friction and how tightly the row is packed. This means geometry alone can't tell a robot whether continuing is feasible, but the force measured during the initial spread might. So instead of assuming the contact physics, I'm measuring it directly: how the spreading force scales with compression preload, friction, object count, and object compliance.</p>
-    <p class="note"><strong>Status (November 2026):</strong> benchtop apparatus built; first round of force-versus-gap data collected while varying preload (with weights) and friction (with interchangeable cover surfaces); not yet analyzed. Everything below the abstract is a research <em>plan</em> — the force curve and feasibility boundary are hypotheses and objectives, not findings.</p>
-    <div class="resources">
-      <a href="https://github.com/aiagent520/RoboCode" target="_blank" rel="noopener">Code — RoboCode on GitHub ↗</a>
-    </div>
+    <!-- ============ WHERE THIS PROJECT COMES FROM ============ -->
+    <section class="psec" id="origin">
+      <div class="pbody">
+        <h2 class="part">Where this project comes from</h2>
+        <p>I have always wanted a robot that could put my stuff back on the shelf for me. After the AI camp, where I learned machine learning, simulation, and how to work with different sensors and actuators, and with my FTC experience, I felt ready to actually build one. But as soon as I started researching how, I ran into a problem nobody had solved: there is no reliable way for a robot to tell whether the item in its hand can be inserted into a space on the shelf, especially when the items already there are touching and the space has to be created. I read many papers, and the ones that address it try to solve it with computer vision. Vision can see where a gap might go, but it cannot tell you how much force it will take to open it or stop the robot from damaging something by squeezing in. Amazon's shelf-stowing robot shows the consequence: it still damages books because it pushes them into gaps that never get big enough. So the project changed from "build a shelving robot" to a research question: how much force does it take to open a gap in a row of books that are already pressed together, and can a robot predict that force before it pushes so it knows when to stop?</p>
+        <p>That realization shaped everything that followed.</p>
+      </div>
+      <aside class="pnote">
+        <div class="pb">
+          <div class="bt">Discussion — the turn</div>
+          <p>The turn happened while reading, not while building: every paper I found decides from what the camera sees, and none of them can say what the push will <em>feel</em> like. That missing number — the force — is what the rest of this page is about.</p>
+        </div>
+      </aside>
+    </section>
 
     <!-- ============ ABSTRACT ============ -->
     <section class="psec" id="abstract">
@@ -76,6 +86,10 @@
         <h2 class="part">Abstract</h2>
         <p class="part-sub">From the working draft: <em>Coupled Gap Creation and Insertion for Autonomous Shelving of Objects in Compressed Arrays</em>.</p>
         <p>When a robot places an object onto a crowded shelf, the space it needs usually does not exist yet. To place the object reliably, the robot first has to create space and then insert the object into it. This project develops an empirical force model of gap creation in compressed object arrays by measuring how the spreading force scales with compression, friction, object count, and object compliance, together with a validated feasibility threshold. Three things are built on top of that model: an end-effector mechanism that both creates a gap and inserts an object, a physics-grounded feasibility algorithm that aborts inserts that are impossible or predicted to cause damage, and an end-to-end system that validates all three on real hardware. The system is characterized across the range from rigid to deformable objects and from loosely held to tightly compressed arrays, using a library book-shelving task as the primary testbed.</p>
+        <p class="note"><strong>Status (November 2026):</strong> benchtop apparatus built; first round of force-versus-gap data collected while varying preload (with weights) and friction (with interchangeable cover surfaces); not yet analyzed. Everything below the abstract is a research <em>plan</em> — the force curve and feasibility boundary are hypotheses and objectives, not findings.</p>
+        <div class="resources">
+          <a href="https://github.com/aiagent520/RoboCode" target="_blank" rel="noopener">Code — RoboCode on GitHub ↗</a>
+        </div>
       </div>
       <aside class="pnote">
         <div class="pb">
@@ -86,39 +100,22 @@
       </aside>
     </section>
 
-    <!-- ============ REVIEW OF THE FIELD ============ -->
-    <section class="psec" id="review">
+    <!-- ============ BACKGROUND & MOTIVATION ============ -->
+    <section class="psec" id="background">
       <div class="pbody">
-        <h2 class="part">Review of the field</h2>
-        <p class="part-sub">Where current systems stop, and why the packed-insertion step is still open.</p>
-        <p><strong>Shelf manipulation and collapse prediction.</strong> Motoda et al. built the closest prior system, and it is the only published shelf-replenishment pipeline I have found that runs on a real robot. Their system detects the arrangement from a depth image, predicts where objects would collapse, and inserts using a bimanual robot. The crucial part is what it does not solve: packed-space creation. It inserts only where excess space already exists or where space can be opened by relocating whole objects, and the authors restrict manipulation specifically to avoid object contact. This means the method requires a minimum amount of free space and breaks down in narrow, dense shelves. The decisive difference is the basis for the decision: their system reasons from a vision-predicted collapse map and performs no force measurement at all. That is exactly where this project begins.</p>
-        <p><strong>Pushing and singulation.</strong> This area is well studied, but in the inverse direction: the goal is clearing or repositioning objects to <em>extract</em> a target, not creating space to <em>insert</em> one. In addition, contact is usually learned around rather than modeled. Dong &amp; Rodriguez's tactile dense box-packing is strong insertion work, but it requires a pre-existing gap. This project targets the missing step of creating the gap that such methods assume.</p>
-        <p><strong>Compliant hardware traditions.</strong> The Remote Center of Compliance and the peg-in-hole literature contribute one key idea: a passive elastic element that lets contact forces guide a part into place. That principle is behind the thin (~1&nbsp;mm) compliant lead-in tip here, which bends to seat itself into the seam between two books. The difference is that my target is not a fixed machined hole but a gap between movable, compressed neighbors, and that gap is being formed as the tool goes in. Fin Ray–effect grippers contribute the same idea of structural compliance, applied here not as fingers but as a flat lead-in that guides the spreading plates in behind it. In both traditions, compliance is there to tolerate uncertainty. The contribution here is not the compliance itself but the measured physics of the gap it helps open.</p>
-        <p><strong>Planning and optimization.</strong> Lin et al. formulate bookshelf insertion as a mixed-integer program, but their formulation is purely geometric: rigid rectangles with no contact forces, no compression, and no friction. Yang &amp; Campolo's HapticRRT is the closest work to actually model spreading, but it <em>assumes</em> a smooth analytical contact-stiffness function because the planner needs a differentiable potential. That assumption is precisely what this study tests: do real compressed arrays behave the way such models presume, and where does the assumption break? Ren et al. handle the inverse problem of compliant extraction from clutter, not insertion into it.</p>
-        <p><strong>The gap in the field.</strong> Putting it all together, prior work either avoids the problem (ASRS, Motoda), learns around the contact (pushing/RL), assumes the gap already exists (Dong), treats insertion as pure geometry (Lin), assumes the stiffness rather than measuring it (Yang &amp; Campolo), or solves extraction instead (Ren). What's missing is a measured, physics-grounded model of gap creation in compressed arrays, realized by a single compliant end effector under a feasibility check and validated on real hardware. That is the slot this project aims to fill.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — the benchmark</div>
-          <p>Motoda et al. report <strong>68%</strong> success overall, dropping to <strong>30%</strong> on randomly arranged scenes. This gives a concrete baseline that a force-grounded method can be compared against.</p>
-          <p>Their restriction (never force objects together) marks the exact boundary of the field. This project deliberately crosses that boundary, but it crosses it instrumented.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — the assumption on trial</div>
-          <p>HapticRRT needs contact stiffness to be a smooth analytic function so its planner can differentiate it. Whether real compressed rows actually behave that way is an empirical question that, as far as I can find, no one has measured, which is why it became hypothesis H2 here.</p>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ============ INTRODUCTION ============ -->
-    <section class="psec" id="introduction">
-      <div class="pbody">
-        <h2 class="part">Introduction</h2>
-        <p class="part-sub">The problem, the architectural choices, and what this project claims.</p>
-        <p>When a robot organizes objects, it runs into a recurring problem: the available space does not neatly fit the item being placed. To truly organize, the robot must <em>create</em> space before placing anything, which reduces the core competency to a two-stage requirement: create space, then move the object in. This isn't a hypothetical problem. In Amazon's recent stow system, a specialized robot achieved human-comparable rates but still reported a residual defect category in which an item contacts a neighboring object during insertion and gets damaged. Books were the most notable case, because their pages fold backward on contact. The wider commercial landscape largely <em>avoids</em> tight insertion altogether: automated storage-and-retrieval systems bring entire bins to a human, or they store items uncompressed.</p>
-        <h4>Two architectures, two sequencing strategies</h4>
-        <p>On the hardware side, there are two options: either two manipulators divide the work (one holds the space while the other inserts, which is the bimanual approach), or a single mechanism does both. I pursue the single-system architecture, meaning one end effector that creates the gap and inserts the object in one tightly coupled motion. My reasoning is that once the gap exists, the tool is already there, so insertion can follow without a second device or a separate approach motion.</p>
-        <p>On the sequencing side, there are also two options: either the inserted object wedges its own space open as it enters (create-and-push, which is the failure mode behind the industrial stow damage), or the system opens the space first, evaluates feasibility, and only then inserts. I argue the second is superior for two reasons: it prevents forcing an object into insufficient space, and it lets the robot abandon infeasible attempts instead of jamming. To my knowledge, the combination of a single mechanism <em>plus</em> create → evaluate → insert sequencing has not been characterized in the literature yet.</p>
+        <h2 class="part">Background &amp; motivation</h2>
+        <p class="part-sub">Why packed insertion is a real problem, and the two choices that define the approach.</p>
+        <p>Modern robots are good at picking things up and putting them down where there is room. They are much worse at putting things where there is <em>not</em> room. When a robot organizes objects, it keeps running into the same problem: the space available does not fit the item being placed. To really organize, the robot has to create space first and then move the object in. That reduces the job to two steps: create space → move the object in.</p>
+        <p>This is a real industrial problem, not a made-up one. Amazon's stow robot, which packs items into fabric storage pods, reaches human-comparable speed but still reports a category of failures in which an item hits a neighbour during insertion and is damaged — most often books, whose pages fold backwards on contact [1]. Most other warehouse systems avoid the problem instead of solving it: they bring a whole bin to a person, or they store items loosely so nothing is ever squeezed [1]. Pushing an object into a row that is already pressed together is therefore a real gap in the research.</p>
+        <h4>Two ways to build a create-and-insert robot</h4>
+        <p>Looking across the literature, there are two hardware strategies.</p>
+        <p><strong>Two devices.</strong> Two arms with two tools work independently: one holds or pushes the neighbours aside while the other does the insertion. The two-handed shelf robot of Motoda et al. is the clearest example [2,&nbsp;3].</p>
+        <p><strong>One device.</strong> A single tool makes the space and inserts the object. Amazon's stow tool does this: one end-of-arm tool sweeps items aside with an extendable plank and then feeds the new item in with small conveyors on its jaws [1]. This is the approach I take. Because the tool is already sitting in the gap once the gap is open, the insertion can start right away, with no second device and no second approach. The two functions are still done one after the other; they are just done by one tool in one visit to the shelf.</p>
+        <h4>Two orders of operations</h4>
+        <p>Separately from the hardware, there are two ways to order the steps.</p>
+        <p><strong>Create and push at the same time.</strong> The object itself wedges the space open as it goes in, and there is no check in between. The risk is that the object gets forced into a space that never becomes big enough — exactly the page-folding failure reported in industrial stow [1].</p>
+        <p><strong>Create → check feasibility → insert.</strong> Open the gap first, measure it, decide whether insertion is safe, and only then insert. Recent planning papers move in this direction [12,&nbsp;13,&nbsp;14], but they decide from assumed geometry or an assumed contact stiffness, not from a measured force (see <a href="#related">related work</a>).</p>
+        <p>I argue the second order is better for three reasons. It stops the robot from forcing an object into a space that is too small, which is the main cause of damage. It lets the robot give up early and try something else instead of jamming. And when one tool does both jobs, the gap only has to be found once and the tool is already in place when insertion begins, which should save time — a claim the timing phase of the <a href="#method">protocol</a> tests directly rather than assumes. The design therefore combines a single tool with the create → check → insert order. As far as I can find, this combination has not been characterized before.</p>
         <div class="fig-grid">
           <figure class="fig">
             <img src="assets/research/inserter-proto-1.jpg" alt="Early book-inserter prototype with plywood plates on a linear carriage" loading="lazy">
@@ -141,12 +138,52 @@
       <aside class="pnote">
         <div class="pb">
           <div class="bt">Notation — sequencing</div>
-          <span class="f">create → evaluate → insert<br>&nbsp;&nbsp;vs.<br>create-and-push</span>
-          <p>The evaluate step is the whole bet. It costs a pause in the middle of the gap, and in exchange it buys the ability to abort before damage happens. Phase 5 of the protocol measures whether that pause actually costs anything once the tool no longer has to re-approach.</p>
+          <span class="f">create → check → insert<br>&nbsp;&nbsp;vs.<br>create-and-push</span>
+          <p>The check step is the whole bet. It costs a pause in the middle of the gap, and in exchange it buys the ability to abort before damage happens. Phase 5 of the protocol measures whether that pause actually costs anything once the tool no longer has to re-approach.</p>
         </div>
         <div class="pb">
           <div class="bt">Discussion — why continuous variables</div>
           <p>Collapsing preload into "loose vs. tight" would throw away exactly the information this study exists to find. The only categorical variable I kept is the rigid ↔ compliant transmission regime, because it decides whether the force model applies at all.</p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ RELATED WORK ============ -->
+    <section class="psec" id="related">
+      <div class="pbody">
+        <h2 class="part">Related work and how it shapes the method</h2>
+        <p class="part-sub">Where current systems stop, and why the packed-insertion step is still open.</p>
+        <h4>Shelf manipulation and collapse prediction</h4>
+        <p>The closest prior work is by Motoda et al. [2,&nbsp;3]. Their 2021 paper is about safely removing an object from a packed shelf without toppling its neighbours. Their 2022 shelf-replenishment paper is about inserting: from one depth image, two neural networks identify how the objects are arranged and predict where they would collapse, and a two-handed robot then slides whole neighbours aside and places a new object, supporting the neighbours with one hand while acting with the other. It is the only prior system I have found that attempts shelf replenishment with a real robot, so I treat it as the main point of comparison.</p>
+        <p>The important limitation is that the 2022 system does not actually create space in a packed row. It only inserts where spare room already exists or can be made by moving whole objects without pressing them against each other. The authors restrict every motion to stay inside the objects' bounding boxes specifically to avoid contact, and they say the method needs a minimum free space and breaks down on narrow, dense shelves. In other words, it steps around the problem I target.</p>
+        <p>The deeper difference is what the decision is based on. Motoda's robot decides from a vision-predicted collapse map. It never measures force and never builds a physical model of pushing. It does not say how much force opening a gap takes or how that force grows with squeeze, friction, or the weight of the neighbours. That is exactly where my work starts: I measure the gap-opening force directly and relate it to those physical quantities.</p>
+        <p>A single tool also has practical advantages over two arms. It is cheaper and more compact, which matters in tight spaces such as refrigerators and shelves. It should also fail less often: Motoda et al. report failures where the two arms get in each other's way inside the shelf, which makes the arm-angle calculations (inverse kinematics) hard. One arm removes that whole class of failure.</p>
+        <p>Their work still shapes three of my choices. It shows that "should the robot create space here at all?" deserves to be its own decision step — which is the job of my feasibility check, except that mine is grounded in measured force. Its reading of the shelf from one depth image before acting motivates my own <a href="#cv">detection stage</a>, though I estimate continuous quantities (where the seams are, how the books lean, how far away the shelf is) rather than a single arrangement label. And its testing across different shelf scenes is a useful template, with its reported success rates (68% overall, falling to 30% in randomly arranged scenes) serving as background context — not a direct benchmark, because the objects, shelf, and robot are all different.</p>
+        <h4>Pushing objects in clutter</h4>
+        <p>Pushing is a well-studied robot skill, but almost always in the opposite direction from mine: clearing things away to <em>reach</em> a target, not clearing space to <em>insert</em> one. Dogar and Srinivasa's push-grasping clears a path to a target object [4]; recent work learns to separate objects in packed scenes with reinforcement learning, deliberately to avoid modelling the contacts [5]; Stüber et al. survey the field [6]. None of these model the force-versus-displacement physics of opening a gap in a squeezed row.</p>
+        <h4>Insertion that needs a gap to already exist</h4>
+        <p>Dong and Rodriguez insert boxes into tight packing using tactile sensors [7], but their method needs the gap to already be there. My mechanism supplies the missing step: making the gap that such methods assume.</p>
+        <h4>Contact mechanics and compliant tools</h4>
+        <p>Classic contact-mechanics work models friction between a robot finger and an object [8], not friction between objects held under sideways squeeze, which is what my model covers. On the hardware side I borrow from two traditions of "compliant" (deliberately flexible) tools.</p>
+        <p>The first is passive compliance for self-aligning insertion, best known from the Remote Center of Compliance [16] and the peg-in-hole literature. The idea is that a flexible element lets contact forces guide a part into place without any sensing. That principle is behind my thin (about 1&nbsp;mm) flexible lead-in tip, which bends to absorb small aiming errors and settles into the seam between two books. The difference is the target: a peg-in-hole task has a fixed, rigid hole; my tip enters a gap between movable, squeezed neighbours — an opening that is being made, not pre-machined.</p>
+        <p>The second is the compliant-gripper literature — Fin Ray fingers [9] and 3D-printed force-sensing versions [10]. Those fingers bend around an object to grasp it. I borrow the structural flexibility but use it differently: a flat lead-in that conforms to a seam and guides the spreading plates in behind it. In both traditions the flexibility is there to tolerate uncertainty; the contribution here is not the flexibility itself but the measured physics of the gap it helps open and the decision rule built on that physics.</p>
+        <h4>Industrial validation and perception</h4>
+        <p>Amazon's stow system [1] is the main industrial reference. It confirms the problem matters economically, and it uses one tool to both sweep items aside and insert, with learned perception to estimate free space. For reading book spines and segmenting books on a shelf, Zhou et al. provide deep-learning methods relevant to my <a href="#cv">camera system</a> [11]. The granular-materials literature (for example the Janssen effect in silos) models pressure in piles of small particles but does not carry over to large rectangular objects such as books.</p>
+        <h4>Recent planning and optimization approaches</h4>
+        <p>Since 2022 several papers have addressed insertion into crowded shelves directly, so it is important to say exactly how this project differs.</p>
+        <p>Lin et al. treat bookshelf organization as a mixed-integer optimization problem and solve for inserting one book in a single grasped motion while moving the neighbours as little as possible [12,&nbsp;13]. This is pure geometry: books are rigid rectangles with a position and an angle, and the goal is a collision-free rearrangement. There are no contact forces, no squeeze, no friction, and no special tool. My approach is mechanically different — a purpose-built tool that physically opens the gap.</p>
+        <p>Yang and Campolo's HapticRRT treats crowded-shelf insertion as slow (quasi-static) motion planning and is the closest prior work to model the pushing interaction [14]. But it assumes a smooth mathematical stiffness curve (a tanh shape) because the planner needs one, and its hardware test only checks that the simulated force profiles transfer. That assumption is precisely what this study measures: whether real squeezed rows behave as such models presume, and where they stop doing so. Ren et al. solve the reverse task — pushing into existing gaps in clutter to pull out an occluded object — with a deliberately rough contact model whose collisions are absorbed by compliance rather than modelled precisely [15].</p>
+        <p>Taken together, earlier work either avoids the problem (warehouse systems, Motoda), learns around the contact (pushing/RL), assumes the gap already exists (Dong), treats insertion as pure geometry (Lin), assumes the stiffness instead of measuring it (Yang &amp; Campolo), or solves the reverse task (Ren). What I add is a measured, physics-based model of gap creation in squeezed rows, realized by one flexible tool that opens a gap and inserts under a feasibility check, and tested on real hardware with force, damage, and feasibility outcomes.</p>
+      </div>
+      <aside class="pnote">
+        <div class="pb">
+          <div class="bt">Discussion — the closest system</div>
+          <p>Motoda et al. report <strong>68%</strong> success overall, dropping to <strong>30%</strong> on randomly arranged scenes. I use those numbers as context, not as a benchmark — different objects, shelf, and robot.</p>
+          <p>Their restriction (never force objects together) marks the exact boundary of the field. This project deliberately crosses that boundary, but it crosses it instrumented.</p>
+        </div>
+        <div class="pb">
+          <div class="bt">Discussion — the assumption on trial</div>
+          <p>HapticRRT needs contact stiffness to be a smooth analytic function so its planner can differentiate it. Whether real compressed rows actually behave that way is an empirical question that, as far as I can find, no one has measured, which is why it became hypothesis H2 here.</p>
         </div>
       </aside>
     </section>

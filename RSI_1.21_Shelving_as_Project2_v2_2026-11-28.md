@@ -1,0 +1,20 @@
+# 1.21 — Description of Research Project #2 (shelving robot) — v2, 2026-11-28
+
+Basis: the bookshelf documents of record (experimental protocol, Gap Creation Test Rig
+Variables v3, robot code status), as synthesized and verified in
+`bookshelf/Shelving_Project_Overview_2026-11-28.md`. This is a fresh answer, not an
+edit of the V5 1.5 text. Limit 3,600 characters.
+
+---
+
+When a robot inserts a book into a packed shelf, it first has to push the neighboring books aside to create a gap. My research question is whether the robot can decide, from the first few millimeters of that push, whether the insertion is feasible, instead of discovering halfway in that it is not. Geometry cannot answer this, because two gaps of the same size can require very different forces depending on friction and packing. As far as I can find, the force of gap creation in compressed object arrays has not been measured and modeled in the literature.
+
+The center of the method is a force model in which every term is independently measurable: F(x) = F0 + ks·x + µN, where F0 is the preload already compressing the row, ks·x is the added spring force as the plates push outward, and µN is sliding friction from the weight being dragged. The equation has no free parameters. I fit F_peak = a·F0 + b·(ks·x) + c·(µN) + d, and the physics predicts a = b = c = 1 and d = 0, so a coefficient that is not 1, or an offset that is not 0, is a finding rather than a failure.
+
+I designed and built a benchtop rig where each term can be set independently: coil springs from 0.5 to 4 N/mm set the stiffness, calibrated weights set the preload (0 to 40 N), four cover surfaces from PTFE to rubber set friction (µ roughly 0.05 to 0.8), and compartment weights of 1 to 4 kg set N. The plan is ten experiments, each designed so one claim is tested by one plot: force is linear in travel; the slope equals the spring constant and nothing else; the intercept tracks preload one-for-one; friction scales with µ, with weight, and with only their product; then prediction on 40 unseen mixed settings. About 580 trials, run in randomized order after four calibration procedures, with a sentinel baseline each session to catch drift and the static-friction spike logged separately from the sliding force. The feasibility algorithm falls out of the model: the robot fits intercept and slope from the first 2–3 mm of its own push and extrapolates to the full gap, aborting if the predicted peak exceeds the force limit. On a map of preload versus friction, the model predicts the feasibility boundary is a straight line, which the bench can test directly.
+
+One thing the bench deliberately cannot test is soft objects, because a coil spring is perfectly repeatable. So that question moves to a real shelf: 15 to 20 insertion points with measured weights and friction, plotted as predicted versus measured force. I expect hardcovers to land on the line; paperbacks and magazines are the real test, and the points that do not fit will be the most useful ones.
+
+I conceived the project and did the literature review, mechanical design, electronics, protocol and code myself, with monthly feedback from two mentors. The hardware taught me as much as the plan: the end effector is a ~1 mm compliant tip with spreading plates driven by four large servos, and because the plates bend when supported from one end, force sensing became a research problem of its own. Each trial writes one HDF5 file with raw sensor counts, and a simulation of the rig writes identical files so the analysis pipeline is frozen before real data arrives.
+
+As of November 2026, the bench is finished, the vision stage runs on a Raspberry Pi 5 at about 10 fps on live video (version 2, because version 1 failed on low-contrast gaps), and I have collected the first force-versus-gap sweeps varying preload and friction, not yet analyzed. The model, the feasibility line and the curve shape I expect (breakaway, linear rise, steep rise at full compression) are hypotheses the data will test.
