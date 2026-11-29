@@ -50,8 +50,7 @@
       <a class="grp" href="#pp-system">Phase 1 — initial study</a>
       <a class="grp" href="#pp-results">Phase 1 — results &amp; limits</a>
       <a class="grp" href="#pp-feedback">Phase 1 — feedback &amp; lessons</a>
-      <a class="grp" href="#pp-path">The plan for phase 2</a>
-      <a class="grp" href="#pp-paper">Phase 2 — the full study</a>
+      <a class="grp" href="#pp-phase2">Phase 2 — the full study</a>
     </nav>
 
     <div class="content">
@@ -63,7 +62,7 @@
         <p class="part-sub">What the device does, and exactly how far the project has actually gotten.</p>
         <p>Poor posture pulls the shoulders forward, so the device pushes back in two ways. A <strong>shoulder stretcher</strong> applies a gentle rearward force (ramping to its maximum over a full second, never jerking), and a <strong>resistance exerciser</strong> resists the arm only while it sweeps backward, which turns everyday motion into chest-opening exercise.</p>
         <p>That being said, the interesting problem is neither of those devices — it's the safety layer. A wearable that applies force to a human body must release that force the instant the human does something unplanned, like stumbling, swatting at an insect, or catching a falling object. The project calls this a <em>flail</em>, and the core of the work is a detector that can distinguish a flail from ordinary motion, including from a <em>deliberately fast</em> motion, quickly enough to let go in time.</p>
-        <p class="note"><strong>Status (November 2026):</strong> still no physical prototype — the arm, the shoulder, the IMU sensor, both devices, and the human "muscle" are all simulated in Python. The evidence situation has changed, though. The plan in the <a href="#pp-path">phase 2 plan section</a> has now been carried out and written up as a full study (self-published, not peer-reviewed), with a held-out evaluation, baselines, two real body-worn IMU fall datasets, and a redesigned v2 safety layer. The <a href="#pp-paper">phase 2 section at the bottom</a> has the results.</p>
+        <p class="note"><strong>Status (November 2026):</strong> still no physical prototype — the arm, the shoulder, the IMU sensor, both devices, and the human "muscle" are all simulated in Python. The evidence situation has changed, though. The plan that came out of phase 1 has now been carried out and written up as a full study (self-published, not peer-reviewed), with a held-out evaluation, baselines, two real body-worn IMU fall datasets, and a redesigned v2 safety layer. The <a href="#pp-phase2">phase 2 section</a> has the plan and the results.</p>
         <div class="resources">
           <a href="research-posture-paper.html">Read the full study (HTML) →</a>
           <a href="assets/research/posture-perfector-paper.pdf" target="_blank" rel="noopener">Study PDF ↗</a>
@@ -116,7 +115,7 @@
           <li><strong>The labels are partly circular.</strong> Ground truth is defined from the simulator's true angular velocity, and one of the two features is the <em>measured</em> angular velocity, so high training accuracy is close to built-in. The genuinely open questions are noise robustness and detection <em>latency</em>, not window accuracy.</li>
           <li><strong>0.15&nbsp;s is the analysis window length</strong>, which is a simulated figure. It is not the measured latency of a physical release mechanism, because that mechanism doesn't exist yet.</li>
         </ul>
-        <p>None of this means the project failed. It means the project was, at camp time, at the stage where the demo works and the evidence doesn't exist yet. The next section is the camp's feedback, the one after it is the evidence plan, and the <a href="#pp-paper">update at the end</a> is what happened when that plan was actually carried out.</p>
+        <p>None of this means the project failed. It means the project was, at camp time, at the stage where the demo works and the evidence doesn't exist yet. The next section is the camp's feedback, and <a href="#pp-phase2">phase 2</a> is the plan that came out of it — and what happened when that plan was carried out.</p>
       </div>
       <aside class="pnote">
         <div class="pb">
@@ -149,11 +148,12 @@
       </aside>
     </section>
 
-    <!-- ============ PP PATH ============ -->
-    <section class="psec" id="pp-path">
+    <!-- ============ PP PHASE 2 ============ -->
+    <section class="psec" id="pp-phase2">
       <div class="pbody">
-        <h2 class="part">The plan for phase 2: toward publishable results</h2>
-        <p class="part-sub">The gap between "the demo works" and "the claim holds" — and the plan to close it.</p>
+        <h2 class="part">Phase 2 — the full study</h2>
+        <p class="part-sub">Phase 2 is a mini study of its own: a plan written to close the gap between "the demo works" and "the claim holds", then that plan carried out and written up in full — self-published, not peer-reviewed — with a held-out evaluation, two real fall datasets, baselines, and a redesigned safety layer.</p>
+        <h4>The plan — and what became of each item</h4>
         <ol>
           <li><strong>Held-out evaluation.</strong> Generate fresh scenarios with unseen parameters and multiple random seeds, and report per-class precision/recall, false alarms per minute, and the headline metric: the <strong>detection-latency distribution</strong>, meaning the time from flail onset to force release. <em>Outcome: done in the study, on 420 held-out runs the model never saw.</em></li>
           <li><strong>Baselines.</strong> A plain velocity threshold and logistic regression. If the two-feature model doesn't beat a simple threshold at a matched false-alarm rate, then that's the finding, because it would mean the tremor feature is doing nothing. <em>Outcome: done — and the plain rate threshold turned out to be the most portable detector in the comparison, which is itself a finding.</em></li>
@@ -162,29 +162,18 @@
           <li><strong>A small real-IMU pilot.</strong> A wrist-worn IMU recording scripted normal motions and safely-performed fast motions. Even a small real dataset tests whether the simulated noise model resembles reality. <em>Outcome: superseded by something bigger. The study went straight to two public body-worn IMU fall datasets, including 54.9 hours of real construction-site recordings. A pilot with the actual device is still worth doing.</em></li>
           <li><strong>Related work.</strong> IMU-based fall and seizure detection, and exoskeleton safety-release mechanisms — these are the literatures this detector actually belongs to. <em>Outcome: partly done. The study cites the fall datasets and the device-side motivation it builds on, but a proper related-work section comparing against the fall-detection literature is still missing.</em></li>
         </ol>
-        <p>The claim worth publishing is narrow and testable: <em>a two-feature linear detector on noisy IMU data can release a wearable's forces within X&nbsp;ms of flail onset at Y false alarms per hour</em>, with X and Y measured on data the model never saw, against baselines, and with the latency-accuracy tradeoff mapped. Those placeholders now have values. In simulation, the redesigned v2 detector releases at a median of 122&nbsp;ms at 2.5 false alarms per hour on held-out runs. On real fall data, the headline is harsher — the details are in the <a href="#pp-paper">update below</a>.</p>
-      </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — the real contribution</div>
-          <p>Flail detection accuracy is nearly free, because fast chaotic motion is obvious eventually. The contribution, if there is one, is <strong>latency</strong>: detecting early enough, on noisy filtered estimates, for the release to matter. That's why the latency distribution, not accuracy, leads the evaluation plan.</p>
-        </div>
-      </aside>
-    </section>
+        <p>The claim worth publishing is narrow and testable: <em>a two-feature linear detector on noisy IMU data can release a wearable's forces within X&nbsp;ms of flail onset at Y false alarms per hour</em>, with X and Y measured on data the model never saw, against baselines, and with the latency-accuracy tradeoff mapped. Those placeholders now have values. In simulation, the redesigned v2 detector releases at a median of 122&nbsp;ms at 2.5 false alarms per hour on held-out runs. On real fall data, the headline is harsher — the details are below.</p>
 
-    <!-- ============ PP PAPER UPDATE ============ -->
-    <section class="psec" id="pp-paper">
-      <div class="pbody">
-        <h2 class="part">Phase 2: the plan, carried out</h2>
-        <p class="part-sub">The phase 2 plan above has since been executed and written up as a full study — self-published, not peer-reviewed — with a held-out evaluation, two real fall datasets, baselines, and a redesigned safety layer.</p>
-
-        <p><strong>What the held-out evaluation found in simulation.</strong> The first thing the study did was check the camp-era numbers against data the model never saw. The 99%+ accuracy survived — window accuracy came out at 99.6% — but the metrics that actually matter did not look as clean. Flail precision was 0.67 and recall was 0.77, and when I scored the system the way a safety device should be scored, by events rather than windows, the shipped 0.55 threshold produced 87.5 false alarms per hour on held-out runs. That number alone justifies the whole exercise, because it means the demo threshold was never deployable.</p>
+        <h4>What the held-out evaluation found in simulation</h4>
+        <p>The first thing the study did was check the camp-era numbers against data the model never saw. The 99%+ accuracy survived — window accuracy came out at 99.6% — but the metrics that actually matter did not look as clean. Flail precision was 0.67 and recall was 0.77, and when I scored the system the way a safety device should be scored, by events rather than windows, the shipped 0.55 threshold produced 87.5 false alarms per hour on held-out runs. That number alone justifies the whole exercise, because it means the demo threshold was never deployable.</p>
         <p>Once the threshold was properly calibrated to a budget of at most 5 false alarms per hour, the two-feature detector caught 60% of flail events at a median latency of 171&nbsp;ms. The window-length sweep then showed that shortening the raw window from 150 to 50 samples cut that median to 112&nbsp;ms at the same budget, which confirmed that the latency-accuracy tradeoff is real and tunable.</p>
 
-        <p><strong>What real fall data found.</strong> This is where the project met reality. The study tested the same feature family on two public body-worn IMU datasets: SisFall, with scripted falls from 38 subjects, and UNIVRFall, with lab falls from 29 subjects plus 54.9 hours of continuous real construction-site recordings. All splits were subject-disjoint, meaning no person appears in both training and testing. The two-feature family collapsed: at the same false-alarm budget it caught only 4–5% of SisFall falls before impact and 38% of UNIVRFall falls. Expanding to eight features tripled SisFall sensitivity to 31% and lifted UNIVRFall to 54%, so richer features genuinely help.</p>
+        <h4>What real fall data found</h4>
+        <p>This is where the project met reality. The study tested the same feature family on two public body-worn IMU datasets: SisFall, with scripted falls from 38 subjects, and UNIVRFall, with lab falls from 29 subjects plus 54.9 hours of continuous real construction-site recordings. All splits were subject-disjoint, meaning no person appears in both training and testing. The two-feature family collapsed: at the same false-alarm budget it caught only 4–5% of SisFall falls before impact and 38% of UNIVRFall falls. Expanding to eight features tripled SisFall sensitivity to 31% and lifted UNIVRFall to 54%, so richer features genuinely help.</p>
         <p>That being said, the median warning time stayed stuck at 60–70&nbsp;ms no matter what I changed, and at most 11% of falls were caught within the device's 150&nbsp;ms release requirement in any configuration. Transfer between datasets was poor — 10–14% sensitivity when a threshold chosen on one dataset was applied to the other — although the field false-alarm rates were at least conservative, at 2.1 per hour or less on the construction-site recordings. One incident is worth recording: a zero-padding bug in the data pipeline initially inflated the field false-alarm count by two orders of magnitude before it was caught, which is exactly the kind of silent data-quality failure the v2 design below is built to catch.</p>
 
-        <p><strong>The redesigned v2 safety layer.</strong> The study's last contribution turns its findings into a rebuilt detector: six causal features instead of two, a threshold calibrated on separate validation runs instead of hard-coded, a learning-free rate guard ORed with the model score, and a sensor-validity guard that flags non-finite, all-zero, or frozen sensor windows and fails safe by releasing force. On the same 420 frozen held-out runs, v2 matched the calibrated v1's sensitivity within event-count noise while detecting about 30% earlier — a median of 122&nbsp;ms versus 175&nbsp;ms, and a 90th percentile of 137&nbsp;ms versus 195&nbsp;ms, both at 2.5 false alarms per hour.</p>
+        <h4>The redesigned v2 safety layer</h4>
+        <p>The study's last contribution turns its findings into a rebuilt detector: six causal features instead of two, a threshold calibrated on separate validation runs instead of hard-coded, a learning-free rate guard ORed with the model score, and a sensor-validity guard that flags non-finite, all-zero, or frozen sensor windows and fails safe by releasing force. On the same 420 frozen held-out runs, v2 matched the calibrated v1's sensitivity within event-count noise while detecting about 30% earlier — a median of 122&nbsp;ms versus 175&nbsp;ms, and a 90th percentile of 137&nbsp;ms versus 195&nbsp;ms, both at 2.5 false alarms per hour.</p>
         <p>The fault-injection test is the part I find most meaningful. When sensor dropouts were injected mid-run, v2 flagged 100% of them within 1–49&nbsp;ms and released force, while the original detector raised 34 spurious flail alarms on zeroed sensors and was completely blind to NaN and frozen-sensor faults. Two caveats matter: v2 has only been validated in simulation, and it does nothing about the 60–70&nbsp;ms warning-time wall on real falls, because that wall is a property of windowed magnitude features that v2 still shares.</p>
 
         <div class="resources">
@@ -193,6 +182,10 @@
           <a href="https://github.com/aiagent520/posture-perfector" target="_blank" rel="noopener">Code &amp; results repository ↗</a>        </div>
       </div>
       <aside class="pnote">
+        <div class="pb">
+          <div class="bt">Discussion — the real contribution</div>
+          <p>Flail detection accuracy is nearly free, because fast chaotic motion is obvious eventually. The contribution, if there is one, is <strong>latency</strong>: detecting early enough, on noisy filtered estimates, for the release to matter. That's why the latency distribution, not accuracy, leads the evaluation plan.</p>
+        </div>
         <div class="pb">
           <div class="bt">Discussion — the honest headline</div>
           <p>In simulation, the learned six-feature score adds little beyond its own rate guard, which is exactly what the portability result predicted. So the defensible headline is not "smarter model" — it is <strong>matched sensitivity at lower latency, under a threshold that actually respects the false-alarm budget, plus fault tolerance the original had none of</strong>.</p>
