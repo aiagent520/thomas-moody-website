@@ -97,20 +97,6 @@
     .door .ph img{filter:grayscale(.25) brightness(.66);}
   }
 
-  /* ===== ABOUT ===== */
-  .about{border-top:1px solid var(--line);padding:64px 0;}
-  .about-in{display:grid;grid-template-columns:96px 1fr;gap:26px;align-items:start;max-width:920px;}
-  @media(max-width:560px){.about-in{grid-template-columns:1fr;}}
-  .about .pf{width:96px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--line);}
-  .about .pf img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1);}
-  .about .mlabel{margin-bottom:12px;}
-  .about p{font-size:18px;color:var(--ink);max-width:62ch;}
-  .about p .stub{color:var(--muted);}
-  .about .facts{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
-  .about .facts b{color:var(--ink);font-weight:500;}
-  .about .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
-  .about .tags span{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:5px 11px;}
-
   /* ===== RESOURCES ===== */
   .strip{border-top:1px solid var(--line);padding:64px 0;}
   .strip-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;}
@@ -135,13 +121,12 @@
   <div class="wrap topbar-in">
     <a class="id" href="#top">
       <span class="nm">Thomas Moody</span>
-      <span class="role">Builder · Researcher</span>
+      <span class="role">Builder · Researcher · Lincoln High School</span>
     </a>
     <nav class="topnav">
       <a href="ftc.html">FTC</a>
       <a href="research.html">Robotics Research</a>
       <a href="parkoo.html">Parkoo</a>
-      <a href="#about">About</a>
       <a href="#resources">Resources</a>
       <a href="mailto:thomas.moody678@gmail.com" class="av-contact">Contact</a>
     </nav>
@@ -197,21 +182,6 @@
 
   </section>
 </main>
-
-<!-- ===== ABOUT ===== -->
-<section class="about" id="about"><div class="wrap about-in">
-  <div class="pf"><img src="https://picsum.photos/seed/tm-face/200/200" alt=""></div>
-  <div>
-    <div class="mlabel">About</div>
-    <p>I'm Thomas — I build robots and ship software, and I learn the most when I'm making something that doesn't work yet. The tasks I most want robots to take over are the everyday ones: putting away laundry, washing dishes, putting things back where they belong. Everything on this site is a step toward that.</p>
-    <div class="facts">
-      <span><b>Lincoln High School</b> · Junior, ’28</span>
-      <span><b>Based in</b> Portland, Oregon</span>
-      <span><b>Focus</b> Robotics · Mechanical Engineering · ML</span>
-    </div>
-    <div class="tags"><span>Onshape CAD</span><span>Java</span><span>Python</span><span>Machine learning</span><span>Force-controlled manipulation</span><span>Optimization</span><span>3D printing</span></div>
-  </div>
-</div></section>
 
 <!-- ===== RESOURCES ===== -->
 <section class="strip" id="resources"><div class="wrap">
