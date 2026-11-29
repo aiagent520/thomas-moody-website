@@ -47,10 +47,10 @@
     <nav class="toc" aria-label="On this page">
       <div class="toc-t">On this page</div>
       <a class="grp" href="#pp-overview">Overview &amp; status</a>
-      <a class="grp" href="#pp-system">Phase 1 — initial study</a>
+      <a class="grp" href="#pp-system">Phase 1 — the camp demo</a>
       <a class="grp" href="#pp-results">Phase 1 — results &amp; limits</a>
       <a class="grp" href="#pp-feedback">Phase 1 — feedback &amp; lessons</a>
-      <a class="grp" href="#pp-phase2">Phase 2 — the full study</a>
+      <a class="grp" href="#pp-phase2">Phase 2 — the re-evaluation</a>
     </nav>
 
     <div class="content">
@@ -81,7 +81,7 @@
     <!-- ============ PP SYSTEM ============ -->
     <section class="psec" id="pp-system">
       <div class="pbody">
-        <h2 class="part">Phase 1 — the initial study: simulation &amp; safety detector</h2>
+        <h2 class="part">Phase 1 — the camp demo: simulation &amp; safety detector</h2>
         <p class="part-sub">The physics, the sensing chain, and the two-feature flail detector, as built at camp.</p>
         <h4>Physics and sensing</h4>
         <p>The arm is modeled as a one-degree-of-freedom pendulum (a 1&nbsp;m, 1&nbsp;kg rod about the shoulder), and the shoulder girdle is modeled as a mass–spring–damper pulled toward the slumped position by chest-muscle tension. A PD controller plays the role of the human's muscles, with an optional tremor term for shaky motion. The simulated IMU reports the arm angle plus Gaussian noise, and the estimation chain is deliberately realistic: a 25-sample moving average for angle, and velocity by finite difference over a 50-sample window. This means the velocity estimate is <em>noisy and late</em>, exactly like a real wearable's would be.</p>
@@ -151,7 +151,7 @@
     <!-- ============ PP PHASE 2 ============ -->
     <section class="psec" id="pp-phase2">
       <div class="pbody">
-        <h2 class="part">Phase 2 — the full study</h2>
+        <h2 class="part">Phase 2 — the re-evaluation: held-out data, real falls, and the v2 redesign</h2>
         <p class="part-sub">Phase 2 is a mini study of its own: a plan written to close the gap between "the demo works" and "the claim holds", then that plan carried out and written up in full — self-published, not peer-reviewed — with a held-out evaluation, two real fall datasets, baselines, and a redesigned safety layer.</p>
         <h4>The plan — and what became of each item</h4>
         <ol>
