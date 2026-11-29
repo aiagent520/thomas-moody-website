@@ -78,11 +78,6 @@
   .door .teaser{color:rgba(244,243,239,.82);font-size:15px;margin-top:12px;max-width:36ch;
     opacity:0;max-height:0;transform:translateY(8px);overflow:hidden;transition:.45s ease;}
   .door:hover .teaser{opacity:1;max-height:120px;transform:translateY(0);}
-  .door .go{display:inline-flex;align-items:center;gap:9px;margin-top:0;font-family:'JetBrains Mono',monospace;font-size:12px;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--ink);opacity:0;max-height:0;overflow:hidden;
-    transform:translateY(8px);transition:.45s ease .05s;}
-  .door:hover .go{opacity:1;max-height:40px;margin-top:14px;transform:translateY(0);}
-  .door .go .arr{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#0a1626;font-size:13px;}
   .door .chips{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap;height:28px;overflow:hidden;align-content:flex-start;}
   .door .chip{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--ink);
     background:rgba(7,16,28,.45);border:1px solid var(--line-2);padding:4px 9px;border-radius:20px;backdrop-filter:blur(4px);}
@@ -90,8 +85,7 @@
   @media(max-width:820px){
     .gateway{flex-direction:column;height:auto;gap:10px;}
     .door{flex:none;height:58vh;min-height:360px;}
-    .door .teaser,.door .go{opacity:1;max-height:none;transform:none;}
-    .door .go{margin-top:14px;}
+    .door .teaser{opacity:1;max-height:none;transform:none;}
     .door .chips{height:auto;}
     .gateway:hover .door,.gateway .door:hover{flex-grow:0;}
     .door .ph img{filter:grayscale(.25) brightness(.66);}
@@ -152,7 +146,6 @@
         <p class="teaser">Lead design engineer on a World Championship division semifinalist, third founding member of a student-run team ranked No. 3 worldwide — and every failure that taught me something along the way.</p>
         <div class="chips"><span class="chip">World rank #3</span><span class="chip">Think Award</span><span class="chip">Double intake</span><span class="chip">CAD</span></div>
         <div class="when">2025–26 · 2026–27 seasons</div>
-        <span class="go">Open the build <span class="arr">→</span></span>
       </div>
     </a>
 
@@ -164,7 +157,6 @@
         <p class="teaser">A robot that makes room on a full bookshelf — opens a gap between tightly packed books and slides a new one in. Designed end to end and documented as I go.</p>
         <div class="chips"><span class="chip">Physical AI</span><span class="chip">Force sensing</span><span class="chip">Simulation</span><span class="chip">Feasibility</span></div>
         <div class="when">Aug 2026 — now</div>
-        <span class="go">See the research <span class="arr">→</span></span>
       </div>
     </a>
 
@@ -176,7 +168,6 @@
         <p class="teaser">Parkoo — a free theme-park trip planner I founded and shipped to real users. Wait-time forecasting, trip-cost optimization, 47 million data points — and a research paper that came out of it.</p>
         <div class="chips"><span class="chip">Founder</span><span class="chip">Live · parkoo.io</span><span class="chip">800+ users</span></div>
         <div class="when">Live since July 2026</div>
-        <span class="go">How I shipped it <span class="arr">→</span></span>
       </div>
     </a>
 
