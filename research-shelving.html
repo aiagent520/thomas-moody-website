@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Autonomous Shelving — Robotics Research — Thomas Moody</title>
-<meta name="description" content="Autonomous shelving research: an empirical force model of gap creation in compressed object arrays, a single end effector that creates a gap and inserts an object, and a measured-force feasibility check. Paper-style sections with notes.">
+<meta name="description" content="Autonomous shelving research: an empirical force model of gap creation in compressed object arrays, a single end effector that creates a gap and inserts an object, and a measured-force feasibility check.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,12 +72,6 @@
         <p>I have always wanted a robot that could put my stuff back on the shelf for me. After the AI camp, where I learned machine learning, simulation, and how to work with different sensors and actuators, and with my FTC experience, I felt ready to actually build one. But as soon as I started researching how, I ran into a problem nobody had solved: there is no reliable way for a robot to tell whether the item in its hand can be inserted into a space on the shelf, especially when the items already there are touching and the space has to be created. I read many papers, and the ones that address it try to solve it with computer vision. Vision can see where a gap might go, but it cannot tell you how much force it will take to open it or stop the robot from damaging something by squeezing in. Amazon's shelf-stowing robot shows the consequence: it still damages books because it pushes them into gaps that never get big enough. So the project changed from "build a shelving robot" to a research question: how much force does it take to open a gap in a row of books that are already pressed together, and can a robot predict that force before it pushes so it knows when to stop?</p>
         <p>That realization shaped everything that followed.</p>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — the turn</div>
-          <p>The turn happened while reading, not while building: every paper I found decides from what the camera sees, and none of them can say what the push will <em>feel</em> like. That missing number — the force — is what the rest of this page is about.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ ABSTRACT ============ -->
@@ -91,13 +85,6 @@
           <a href="https://github.com/aiagent520/RoboCode" target="_blank" rel="noopener">Code — RoboCode on GitHub ↗</a>
         </div>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation &amp; discussion</div>
-          <p><strong>In one sentence:</strong> I want to measure the physics of pushing books apart well enough that a robot can tell, from the first few millimetres of force response, whether an insertion will succeed, and stop before anything gets damaged.</p>
-          <p>There are four deliverables: the force model, a one-tool gap-and-insert mechanism, the feasibility check, and an end-to-end demo. Only the first three are claimed as contributions, because the demo is validation rather than a new idea.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ BACKGROUND & MOTIVATION ============ -->
@@ -135,17 +122,6 @@
         </ol>
         <p>One note on framing: rather than sorting conditions into a few discrete categories ("loose vs. tight"), I pose the problem in the continuous physical variables that actually govern it, with compression preload above all. Only one distinction stays categorical: whether force transmits <em>predictably</em> through the row (the rigid regime) or degrades as neighbors conform around the spreader (the compliant regime). Locating that boundary is itself one of the aims of the study.</p>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation — sequencing</div>
-          <span class="f">create → check → insert<br>&nbsp;&nbsp;vs.<br>create-and-push</span>
-          <p>The check step is the whole bet. It costs a pause in the middle of the gap, and in exchange it buys the ability to abort before damage happens. Phase 5 of the protocol measures whether that pause actually costs anything once the tool no longer has to re-approach.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — why continuous variables</div>
-          <p>Collapsing preload into "loose vs. tight" would throw away exactly the information this study exists to find. The only categorical variable I kept is the rigid ↔ compliant transmission regime, because it decides whether the force model applies at all.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ RELATED WORK ============ -->
@@ -175,17 +151,6 @@
         <p>Yang and Campolo's HapticRRT treats crowded-shelf insertion as slow (quasi-static) motion planning and is the closest prior work to model the pushing interaction [14]. But it assumes a smooth mathematical stiffness curve (a tanh shape) because the planner needs one, and its hardware test only checks that the simulated force profiles transfer. That assumption is precisely what this study measures: whether real squeezed rows behave as such models presume, and where they stop doing so. Ren et al. solve the reverse task — pushing into existing gaps in clutter to pull out an occluded object — with a deliberately rough contact model whose collisions are absorbed by compliance rather than modelled precisely [15].</p>
         <p>Taken together, earlier work either avoids the problem (warehouse systems, Motoda), learns around the contact (pushing/RL), assumes the gap already exists (Dong), treats insertion as pure geometry (Lin), assumes the stiffness instead of measuring it (Yang &amp; Campolo), or solves the reverse task (Ren). What I add is a measured, physics-based model of gap creation in squeezed rows, realized by one flexible tool that opens a gap and inserts under a feasibility check, and tested on real hardware with force, damage, and feasibility outcomes.</p>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — the closest system</div>
-          <p>Motoda et al. report <strong>68%</strong> success overall, dropping to <strong>30%</strong> on randomly arranged scenes. I use those numbers as context, not as a benchmark — different objects, shelf, and robot.</p>
-          <p>Their restriction (never force objects together) marks the exact boundary of the field. This project deliberately crosses that boundary, but it crosses it instrumented.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — the assumption on trial</div>
-          <p>HapticRRT needs contact stiffness to be a smooth analytic function so its planner can differentiate it. Whether real compressed rows actually behave that way is an empirical question that, as far as I can find, no one has measured, which is why it became hypothesis H2 here.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ METHOD ============ -->
@@ -195,7 +160,7 @@
         <p class="part-sub">Pre-registered hypotheses, controlled variables, and a six-phase protocol (~1,860 trials plus ~200 calibration trials).</p>
         <h4>Hypotheses</h4>
         <ul>
-          <li><strong>H1 — force law.</strong> Spreading force follows a low-dimensional empirical model in preload, friction, and object count (see the notation bubble). This is falsifiable on held-out conditions.</li>
+          <li><strong>H1 — force law.</strong> Spreading force follows a low-dimensional empirical model in preload, friction, and object count: F<sub>spread</sub>(g) = k · µ<sup>a</sup> · F<sub>comp</sub><sup>b</sup> · n<sup>c</sup> · f(g), with candidate exponents a ≈ b ≈ c ≈ 1 (force roughly proportional to friction × preload × count) and f(g) describing the shape of the curve over gap width, its form selected by information criterion rather than assumed. This is falsifiable on held-out conditions: the model fails if held-out R² &lt; 0.90, or RMSE &gt; 15% of the median paperback damage force.</li>
           <li><strong>H2 — regime boundary.</strong> There is a detectable boundary between rigid transmission (tight trial-to-trial scatter) and compliant absorption (the scatter blows up), and it can be located as a changepoint rather than a smooth trend.</li>
           <li><strong>H3 — early probe.</strong> The first few millimetres of the force–gap curve predict final feasibility well enough to act on (the target is AUC ≥ 0.90 at some truncation depth, using probe forces at most half the damage threshold). This one is a go/no-go gate: if it fails offline, the closed-loop phase doesn't run.</li>
           <li><strong>H4 — curve-based abort beats thresholds.</strong> Identifying the curve online outperforms both a fixed-force and a fixed-slope abort rule <em>at a matched false-abort rate</em>.</li>
@@ -229,18 +194,6 @@
           <li>A clean rejection of H1 is a publishable result, not a failure of the project.</li>
         </ul>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation — the candidate model</div>
-          <span class="f">F_spread(g) =<br>&nbsp;&nbsp;k · µ<sup>a</sup> · F_comp<sup>b</sup> · n<sup>c</sup> · f(g)</span>
-          <p>The candidate exponents are a ≈ b ≈ c ≈ 1, meaning force roughly proportional to friction × preload × count, with f(g) describing the shape of the curve over gap width. The form of f(g) is selected by information criterion, not assumed.</p>
-          <p><strong>Falsification:</strong> held-out R² &lt; 0.90, or RMSE &gt; 15% of the median paperback damage force.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — why pre-register</div>
-          <p>With one person running ~1,860 trials, the biggest risk is quietly tuning the analysis to fit the data. Hash-committing the held-out cells and freezing the analysis code against simulated data first removes that degree of freedom.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ COMPUTER VISION ============ -->
@@ -268,22 +221,6 @@
           <a href="https://github.com/aiagent520/RoboCode/tree/main/10.%20Camera%20vision" target="_blank" rel="noopener">Source — 10. Camera vision ↗</a>
         </div>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Notation — key tunables</div>
-          <ul>
-            <li><code>MIN_SCORE 0.30</code> — confidence floor per border</li>
-            <li><code>MIN_BOOK_WIDTH 9&nbsp;px</code> @ 640 — thinnest expected book</li>
-            <li><code>INSERT_MAX_LEAN 30°</code> — steeper gaps never targeted</li>
-            <li>score = 0.40·edge + 0.40·contrast + 0.20·valley</li>
-            <li>track: 2 hits to appear, 3 misses to drop</li>
-          </ul>
-        </div>
-        <div class="pb">
-          <div class="bt">Discussion — what the first live test changed</div>
-          <p>Version 1 relied on detected line segments, and it missed borders whenever a crack was low-contrast. Version 2 scores <em>every</em> column of the shelf instead, and it adds the lean field and the tracker. All three changes came directly from watching the first live video of the system failing.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ TEST BENCH ============ -->
@@ -298,19 +235,9 @@
         <div class="resources">
           <a href="assets/research/gap-rig-variables.pdf" target="_blank" rel="noopener">Rig variables &amp; experiment plan (PDF) ↗</a>
         </div>
+        <p>Two measurement caveats are worth disclosing. First, the current FSR sensor is adequate for contact detection and for bringing up the pipeline, but it is <em>not</em> good enough for fitting the force law: its repeatability (±10%+, plus drift and hysteresis) exceeds the 15% error budget all by itself. The upgrade path is a beam load cell with an HX711 amplifier, and the firmware hook for it already exists. The HX711 tops out at 80&nbsp;Hz — at 2&nbsp;mm/s quasi-static spreading that works out to ~40 samples per mm, which is sufficient, but it is a disclosed deviation from the protocol's 500&nbsp;Hz spec. Second, position: without feedback, "position" is just the <em>commanded</em> servo position, and under load a hobby servo lags and deflects, which corrupts F(g). Before Phase 1 data counts, position has to come from servo feedback or an external sensor, with a measured mm↔pulse calibration.</p>
         <p class="note">Current state: the bench is built, and the first force-versus-gap sweeps have been collected while varying preload (weights) and friction (cover surfaces). None of it has been analyzed yet.</p>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — sensor limits</div>
-          <p>The current FSR sensor is adequate for contact detection and for bringing up the pipeline, but it is <em>not</em> good enough for fitting the force law: its repeatability (±10%+, plus drift and hysteresis) exceeds the 15% error budget all by itself.</p>
-          <p>The upgrade path is a beam load cell + HX711 amplifier, and the firmware hook for it already exists. The HX711 tops out at 80&nbsp;Hz. At 2&nbsp;mm/s quasi-static spreading that works out to ~40 samples per mm, which is sufficient, but it is a disclosed deviation from the protocol's 500&nbsp;Hz spec.</p>
-        </div>
-        <div class="pb">
-          <div class="bt">Notation — position truth</div>
-          <p>Without feedback, "position" is just the <em>commanded</em> servo position, and under load a hobby servo lags and deflects, which corrupts F(g). Before Phase 1 data counts, position has to come from servo feedback or an external sensor, with a measured mm↔pulse calibration.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ EXPERIMENT DATA ============ -->
@@ -328,13 +255,6 @@
         </ol>
         <p>In the meantime, dated progress — including the raw collection sessions already done — is tracked in the <a href="#journal">journal</a> below.</p>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — why the empty section</div>
-          <p>Posting the section headings before the numbers is intentional. It commits publicly to <em>what</em> will be reported, including the unflattering parts (scatter, false aborts, held-out error), before I know how the numbers look.</p>
-          <p>If H1 is rejected cleanly, that result gets reported here with the same prominence a confirmation would get.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ CONCLUSION ============ -->
@@ -346,12 +266,6 @@
         <p>On the other hand, if the force law fails on held-out conditions, the project would still produce a systematic force–displacement dataset of gap creation in compressed arrays — the first I'm aware of — along with a map of where the rigid-transmission assumption breaks. That is precisely the information planner-side work like HapticRRT currently has to assume. Success here is not inserting every time; it is <em>knowing when not to</em>, and being able to show the false-abort rate that this caution costs.</p>
         <p>The next milestone is analyzing the Phase-1 sweeps that are already collected. Results will appear in the <a href="#data">data section</a> and the <a href="#journal">journal</a> before they appear anywhere else.</p>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — the definition of success</div>
-          <p>A system that never inserts scores a perfect damage rate, and a system that always inserts scores a perfect attempt rate. Both are useless. The only honest score is the pair — infeasibility caught <em>and</em> feasible insertions wrongly abandoned — reported together, always.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ REFERENCES ============ -->
@@ -377,12 +291,6 @@
           <li>D. E. Whitney, "Quasi-Static Assembly of Compliantly Supported Rigid Parts," ASME J. Dyn. Sys., Meas., Control 104(1), 1982 (Remote Center of Compliance).</li>
         </ol>
       </div>
-      <aside class="pnote">
-        <div class="pb">
-          <div class="bt">Discussion — start here</div>
-          <p>Three to read first: Motoda 2022 [3] for the closest system and its limits, Amazon Stow [1] for the industrial failure mode that motivates the feasibility check, and HapticRRT [14] for the stiffness assumption this study puts to the test.</p>
-        </div>
-      </aside>
     </section>
 
     <!-- ============ LESSONS ============ -->
